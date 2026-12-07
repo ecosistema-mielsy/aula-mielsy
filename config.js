@@ -11,8 +11,13 @@ window.AULA_MIELSY = {
   HOJA_ADMIN_URL: '', // opcional: enlace de la hoja de la tienda (solo si la hoja NO está compartida con nadie más)
 
   /* Libros del catálogo. usaPreciosTienda: los precios se leen en vivo de la hoja de la tienda. */
+  /* Cada libro tiene su enlace directo: https://ecosistema-mielsy.github.io/aula-mielsy/#libro-<id>
+     Botones: «Probar gratis» (muestra) · «Comprar» · «Ya lo tengo: entrar».
+     - 365 Fábulas: usaPreciosTienda (sigue vendiéndose en su tienda actual).
+     - Libros nuevos: producto = código de la hoja «Productos» de la central; precios y compra salen de la central. */
   LIBROS: [
     {
+      id: 'fabulas365',
       titulo: '365 Fábulas MIELSY®',
       etiqueta: 'Libro digital',
       descripcion: 'Una fábula para cada día del año, actividades y un recorrido por las 13 dimensiones del bienestar.',
@@ -21,6 +26,19 @@ window.AULA_MIELSY = {
       muestra: 'https://ecosistema-mielsy.github.io/fabulas365/app.html?demo',
       usaPreciosTienda: true
     }
+    /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
+    ,{
+      id: 'aventuras',
+      titulo: 'Aventuras Científicas MIELSY®',
+      etiqueta: 'Libro digital · niños de 9 a 12 años',
+      descripcion: 'Diez aventuras ilustradas con juegos y guías para la familia y el docente.',
+      isbn: '',
+      portada: 'portada-aventuras.webp',
+      muestra: 'https://ecosistema-mielsy.github.io/aventuras/?muestra',
+      lector: 'https://ecosistema-mielsy.github.io/aventuras/',
+      producto: 'AVENTURAS'
+    }
+    */
   ],
   PROXIMOS: [], // por ejemplo: 'Aventuras Científicas MIELSY®' (aparece en «Próximas incorporaciones»)
 

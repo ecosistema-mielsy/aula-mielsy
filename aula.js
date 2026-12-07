@@ -43,6 +43,7 @@ function nombreDispositivo() {
 
 /* ---------- navegación (igual que la v10) ---------- */
 function page(id, update = true) {
+  if (/^libro-/.test(id)) { FOCO = id; id = 'libros'; update = false; }
   if (id !== 'nosotros' && (!$(id) || !$(id).classList.contains('page'))) id = 'inicio';
   const target = id === 'nosotros' ? 'inicio' : id;
   document.querySelectorAll('.page').forEach(x => x.hidden = x.id !== target);
@@ -54,6 +55,7 @@ function page(id, update = true) {
   if (id === 'acceso') renderAccess();
   if (id === 'acceso') $('access-nav').setAttribute('aria-current', 'page'); else $('access-nav').removeAttribute('aria-current');
   if (id === 'nosotros') $('nosotros').scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+  if (FOCO) setTimeout(enfocarLibro, 60);
 }
 /* Dentro de mielsy.org (iframe), las secciones con sesión se abren en una pestaña propia:
    así comparten la sesión y el dispositivo con el lector y no gastan un dispositivo más. */
@@ -72,41 +74,53 @@ const EJEMPLO = { ok: true, ejemplo: true, tipoCambio: 7.8, recurrente: true, pa
   { codigo: 'PROGRAMA', nombre: 'Programa completo MIELSY', precio: 28, aLaVenta: true, incluye: ['libro', 'iebi', 'programa'], vigenciaMeses: 6 }] };
 const quetzales = p => Math.ceil(p.precio * ((CONF && CONF.tipoCambio) || 7.8));
 const usd = n => 'US$' + (n % 1 ? n.toFixed(2) : n);
+let CONFC = null; // configuración de la central de pagos (libros nuevos)
 function planesVenta() { return CONF && CONF.ok ? (CONF.planes || []).filter(p => p.aLaVenta && p.precio > 0 && !['RENOVACION', 'INSTITUCIONAL', 'PRO'].includes(p.codigo)) : []; }
+function planesCentral(prod) { return CONFC && CONFC.ok ? (CONFC.planes || []).filter(p => p.producto === prod && p.aLaVenta && p.precio > 0 && !p.requisito) : []; }
+const idLibro = L => 'libro-' + String(L.id || L.titulo).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function urlCompra(L) { return L.producto ? 'comprar.html?producto=' + encodeURIComponent(L.producto) : (L.tienda || CFG.TIENDA_URL || '').split('#')[0] + '#planes'; }
 function renderCatalog() {
   const box = $('catalogo'); box.replaceChildren();
   for (const L of (CFG.LIBROS || [])) {
-    const tienda = L.tienda || CFG.TIENDA_URL, lector = L.lector || CFG.LECTOR_URL;
+    const lector = L.lector || (L.producto ? '' : CFG.LECTOR_URL);
+    const conf = L.producto ? CONFC : CONF, ps = L.producto ? planesCentral(L.producto) : (L.usaPreciosTienda ? planesVenta() : []);
+    const prodC = L.producto && CONFC && CONFC.ok ? (CONFC.productos || []).find(x => x.producto === L.producto) : null;
+    const aLaVenta = L.producto ? !!(prodC && prodC.activo && ps.length) : true;
     const precios = h('div', { class: 'price-box' });
-    if (L.usaPreciosTienda) {
-      const ps = planesVenta();
-      if (ps.length) {
-        const min = ps.reduce((a, b) => a.precio <= b.precio ? a : b);
-        precios.append(h('p', { class: 'price-from' }, 'Desde ', h('b', {}, usd(min.precio)), CONF.recurrente ? ' · o Q' + quetzales(min) : ''),
-          h('ul', { class: 'plans-mini' }, ps.map(p => h('li', {}, h('span', {}, p.nombre), h('b', {}, usd(p.precio) + (CONF.recurrente ? ' · Q' + quetzales(p) : ''))))));
-        if (CONF.ejemplo) precios.append(h('p', { class: 'muted' }, 'Precios de ejemplo: en la web publicada se leen en vivo de la tienda.'));
-      } else precios.append(h('p', { class: 'muted' }, CONF ? 'Consulta el precio y los planes vigentes en la tienda oficial.' : 'Cargando precios…'));
-    }
-    box.append(h('article', { class: 'card' },
+    if (ps.length && aLaVenta) {
+      const min = ps.reduce((a, b) => a.precio <= b.precio ? a : b), q = p => Math.ceil(p.precio * ((conf && conf.tipoCambio) || 7.8));
+      precios.append(h('p', { class: 'price-from' }, 'Desde ', h('b', {}, usd(min.precio)), conf.recurrente ? ' · o Q' + q(min) : ''),
+        h('ul', { class: 'plans-mini' }, ps.map(p => h('li', {}, h('span', {}, p.nombre), h('b', {}, usd(p.precio) + (conf.recurrente ? ' · Q' + q(p) : ''))))));
+      if (conf.ejemplo) precios.append(h('p', { class: 'muted' }, 'Precios de ejemplo: en la web publicada se leen en vivo.'));
+    } else if (L.producto && CONFC && !aLaVenta) precios.append(h('p', { class: 'muted' }, 'Muy pronto a la venta. Mientras tanto, pruébalo gratis.'));
+    else precios.append(h('p', { class: 'muted' }, conf ? 'Consulta los planes vigentes al pulsar «Comprar».' : 'Cargando precios…'));
+    box.append(h('article', { class: 'card libro-card' + (idLibro(L) === DESTACADO ? ' destacado' : ''), id: idLibro(L) },
       h('div', { class: 'product' },
         L.portada ? h('img', { class: 'cover', src: L.portada, alt: 'Portada de ' + L.titulo, loading: 'lazy', width: '120', height: '183' }) : h('div', { class: 'book', 'aria-hidden': 'true' }, h('span', {}, L.titulo)),
         h('div', {}, h('p', { class: 'tag' }, L.etiqueta || 'Libro digital'), h('h3', {}, L.titulo), h('p', {}, L.descripcion || ''),
           L.isbn ? h('p', { class: 'isbn' }, 'ISBN ' + L.isbn) : null, precios)),
       h('div', { class: 'actions' },
-        h('a', { class: 'btn blue', href: tienda.split('#')[0] + '#planes', target: '_blank', rel: 'noopener' }, 'Ver planes y comprar ›'),
-        L.muestra ? h('a', { class: 'plain', href: L.muestra, target: '_blank', rel: 'noopener' }, 'Leer la muestra gratis') : null,
+        L.muestra ? h('a', { class: 'btn green', href: L.muestra, target: '_blank', rel: 'noopener' }, 'Probar gratis ›') : null,
+        aLaVenta ? h('a', { class: 'btn blue', href: urlCompra(L), target: '_blank', rel: 'noopener' }, 'Comprar ›') : null,
         lector ? h('a', { class: 'plain', href: lector, target: '_blank', rel: 'noopener' }, 'Ya lo tengo: entrar') : null)));
   }
   const prox = CFG.PROXIMOS || [];
   box.append(h('article', { class: 'card' }, h('p', { class: 'tag' }, 'Próximas incorporaciones'), h('h3', {}, 'Más libros MIELSY®'),
     prox.length ? h('ul', { class: 'soon-list' }, prox.map(t => h('li', {}, t))) : h('p', {}, 'Este catálogo está preparado para incorporar nuevas publicaciones interactivas sin cambiar la estructura de Aula Mielsy.'),
     h('p', { class: 'muted' }, 'Los títulos, portadas y precios se publicarán cuando estén confirmados.')));
+  if (FOCO) enfocarLibro();
 }
+/* Enlace directo a un libro: …/aula-mielsy/#libro-<id> abre Libros y resalta ese libro */
+let FOCO = null, DESTACADO = null;
+function enfocarLibro() { const c = FOCO && $(FOCO); if (!c || $('libros').hidden) return; DESTACADO = FOCO; c.classList.add('destacado'); c.scrollIntoView({ block: 'center' }); FOCO = null; }
 async function cargarPrecios() {
   renderCatalog();
-  const r = await api('config');
+  const central = (CFG.LIBROS || []).some(L => L.producto) && CFG.CENTRAL_API_URL;
+  const [r, rc] = await Promise.all([api('config'), central ? fetch(CFG.CENTRAL_API_URL, { method: 'POST', body: JSON.stringify({ action: 'config' }) }).then(x => x.json()).catch(() => ({ ok: false })) : Promise.resolve(null)]);
   CONF = r.ok ? r : (REV ? EJEMPLO : { ok: false });
+  CONFC = rc && rc.ok ? rc : (central ? { ok: false } : null);
   renderCatalog();
+  if (DESTACADO && !$('libros').hidden && $(DESTACADO)) $(DESTACADO).scrollIntoView({ block: 'center' });
 }
 
 /* ---------- cuenta: la misma sesión del lector de 365 Fábulas ---------- */
