@@ -1,0 +1,41 @@
+/* Aula Mielsy® — configuración. Es el único archivo que se edita para agregar libros o publicaciones.
+   API_URL es la MISMA dirección del servidor de la tienda de 365 Fábulas (no se cambia nada de los pagos). */
+window.AULA_MIELSY = {
+  CENTRAL_API_URL: 'https://script.google.com/macros/s/AKfycby2aHTFEx3BG7csPexzW5NVwz3Tx2Zuj8kMgnrF6YHk-_S8EYxJcY14oEw_WRi00UZE/exec', // dirección /exec de la CENTRAL DE PAGOS (se pega cuando esté instalada). Sirve a comprar.html
+  API_URL: 'https://script.google.com/macros/s/AKfycbyjxgtelueHv-_bLwB4vpDvQO5W7nEZkCr-SOAECp9wVPgKfingmFrpuKVz8F9ACqKQ/exec',
+  TIENDA_URL: 'https://ecosistema-mielsy.github.io/fabulas365/index.html',
+  LECTOR_URL: 'https://ecosistema-mielsy.github.io/fabulas365/app.html',
+  IEBI_URL: 'https://ecosistema-mielsy.github.io/app/iebi.html',
+  IEBI_LECTORES_URL: 'https://ecosistema-mielsy.github.io/app/iebi.html?org=ORG365F', // canal «365 Fábulas» en MIELSY Clínico
+  SOPORTE: 'direccion@mielsy.org',
+  HOJA_ADMIN_URL: '', // opcional: enlace de la hoja de la tienda (solo si la hoja NO está compartida con nadie más)
+
+  /* Libros del catálogo. usaPreciosTienda: los precios se leen en vivo de la hoja de la tienda. */
+  LIBROS: [
+    {
+      titulo: '365 Fábulas MIELSY®',
+      etiqueta: 'Libro digital',
+      descripcion: 'Una fábula para cada día del año, actividades y un recorrido por las 13 dimensiones del bienestar.',
+      isbn: '978-9929-8423-2-8',
+      portada: 'portada-365-fabulas.webp',
+      muestra: 'https://ecosistema-mielsy.github.io/fabulas365/app.html?demo',
+      usaPreciosTienda: true
+    }
+  ],
+  PROXIMOS: [], // por ejemplo: 'Aventuras Científicas MIELSY®' (aparece en «Próximas incorporaciones»)
+
+  /* Base científica: publicaciones que se muestran al público */
+  PUBLICACIONES: [
+    { year: 2025, category: 'Bienestar integral', title: 'Redefiniendo el equilibrio dinámico entre trece dimensiones vitales del Bienestar Integral Mielsy', journal: 'Revista Conexiones Científicas, Neuroarte y Bienestar', url: 'https://editorial.mielsy.org/index.php/RCCNB/article/view/e0002' },
+    { year: 2025, category: 'Bienestar integral', title: 'Análisis sobre la influencia del estrés en las dimensiones del Bienestar Integral MIELSY y Método de Neuroterapia Sensorial Integrativa MIELSY para su equilibrio', journal: 'Revista Conexiones Científicas, Neuroarte y Bienestar', url: 'https://editorial.mielsy.org/index.php/RCCNB/article/view/e0013' },
+    { year: 2026, category: 'Evaluación', title: 'Propiedades psicométricas del Instrumento de Evaluación del Bienestar Integral MIELSY de 13 dimensiones', journal: 'Revista Conexiones Científicas, Neuroarte y Bienestar · Dialnet', url: 'https://dialnet.unirioja.es/servlet/articulo?codigo=10886981' },
+    { year: 2026, category: 'Neurodiseño', title: 'Evolución conceptual de Neuroterapia Sensorial Integrativa Mielsy hacia Neurodiseño Mielsy', journal: 'Ciencia Latina Revista Científica Multidisciplinar', url: 'https://ciencialatina.org/index.php/cienciala/article/view/22469' },
+    { year: 2026, category: 'Neurodiseño', title: 'Uso y efectividad de las terapias sensoriales para el bienestar: un estudio bibliométrico', journal: 'Revista Conexiones Científicas, Neuroarte y Bienestar', url: 'https://editorial.mielsy.org/index.php/RCCNB/article/view/e0017' },
+    { year: 2026, category: 'Neurodiseño', title: 'Uso y efectividad de las terapias narrativas para el bienestar integral: un estudio bibliométrico', journal: 'Revista Conexiones Científicas, Neuroarte y Bienestar', url: 'https://editorial.mielsy.org/index.php/RCCNB/article/view/e0018' },
+    { year: 2025, category: 'Educación', title: 'Neuroeducación en la era digital desde el prisma de la literatura científica en Web of Sciences', journal: 'Revista Conexiones Científicas, Neuroarte y Bienestar', url: 'https://editorial.mielsy.org/index.php/RCCNB/article/view/e0004' },
+    { year: 2025, category: 'Neurodiseño', title: 'Definición de Neuroterapia Sensorial Integrativa como innovación terapéutica para el bienestar integral', journal: 'Revista de Ciencias Médicas y de la Vida', url: 'https://editorial.udv.edu.gt/index.php/RCMV/article/view/590' },
+    { year: 2025, category: 'Neurodiseño', title: 'Enfoque socrático MIELSY y la neuroterapia sensorial integrativa, un aporte a la atención primaria de salud', journal: 'Revista Chilena de Atención Primaria y Salud Familiar', url: 'https://rchapsf.uchile.cl/index.php/RCHAPSF/article/view/82057' },
+    { year: 2026, category: 'Educación', title: 'Definición de Estrategia Neuroeducativa para la enseñanza de la Investigación', journal: 'Revista de Ciencias Médicas y de la Vida', url: 'https://editorial.udv.edu.gt/index.php/RCMV/article/view/708' },
+    { year: 2026, category: 'Memorias científicas', title: 'Memorias de la Jornada Científica Internacional de Neurodiseño del Bienestar Integral 2026', journal: 'Editorial MIELSY · compilación', url: 'https://editorial.mielsy.org/index.php/EM/article/view/memorias_jcnbi_2026' }
+  ]
+};
