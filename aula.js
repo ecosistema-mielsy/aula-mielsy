@@ -1,0 +1,342 @@
+'use strict';
+/* Aula Mielsy® — usa la tienda y el servidor que ya cobran (Recurrente y PayPal). No cobra ni cambia nada de los pagos. */
+const CFG = window.AULA_MIELSY || {};
+const REV = !!window.AULA_REVISION;
+const $ = id => document.getElementById(id);
+const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const K_DEV = 'mielsy365.device', K_SES = 'mielsy365.session', K_MAIL = 'mielsy365.email'; // las mismas claves del lector de 365 Fábulas
+const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) { if (attrs[k] == null) continue; if (k === 'class') e.className = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); } kids.flat().forEach(k => k != null && k !== false && e.append(k.nodeType ? k : document.createTextNode(k))); return e; };
+const url = (k, hash) => { const u = CFG[k] || ''; return u ? u.split('#')[0] + (hash || '') : '#'; };
+let toastTimer;
+function notify(s) { $('toast').textContent = s; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 4400); }
+
+/* ---------- servidor de la tienda (solo lectura de precios y acceso con código) ---------- */
+async function api(action, data = {}) {
+  if (!CFG.API_URL) return { ok: false, error: 'RED' };
+  try { const r = await fetch(CFG.API_URL, { method: 'POST', body: JSON.stringify(Object.assign({ action }, data)) }); return (await r.json()) || { ok: false, error: 'ERROR_INTERNO' }; }
+  catch (e) { return { ok: false, error: 'RED' }; }
+}
+const MSG = {
+  RED: 'No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.',
+  EMAIL_INVALIDO: 'Revisa el correo: parece incompleto.',
+  DEMASIADOS_INTENTOS: 'Demasiados intentos seguidos. Espera unos minutos y vuelve a probar.',
+  CODIGO_INCORRECTO: 'El código no coincide. Usa el del correo más reciente.',
+  CODIGO_VENCIDO: 'El código venció o ya se usó. Pide uno nuevo.',
+  SIN_LICENCIA: 'Este correo no tiene una licencia activa. Si acabas de comprar, espera un minuto y vuelve a intentarlo.',
+  TICKET_VENCIDO: 'Pasó demasiado tiempo. Vuelve a pedir un código.',
+  DATOS_INVALIDOS: 'Faltan datos. Recarga la página e inténtalo de nuevo.',
+  LIMITE_DISPOSITIVOS: 'Tu licencia ya está abierta en el máximo de dispositivos. Entra desde el lector para elegir cuál liberar.',
+  ERROR_INTERNO: 'El servidor tuvo un problema. Inténtalo de nuevo en un momento.'
+};
+const msg = c => MSG[c] || MSG.ERROR_INTERNO;
+function deviceId() {
+  let d = LS.get(K_DEV);
+  if (!d || !/^[a-zA-Z0-9_-]{16,64}$/.test(d)) { const a = new Uint8Array(24); crypto.getRandomValues(a); d = 'd' + Array.from(a, x => x.toString(36).padStart(2, '0')).join('').slice(0, 40); LS.set(K_DEV, d); }
+  return d;
+}
+function nombreDispositivo() {
+  const u = navigator.userAgent;
+  const nav = /Edg\//.test(u) ? 'Edge' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /OPR\//.test(u) ? 'Opera' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'Navegador';
+  const so = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? (/Mobile/.test(u) ? 'Android (teléfono)' : 'Android (tableta)') : /Windows/.test(u) ? 'Windows' : /Mac OS X/.test(u) ? (navigator.maxTouchPoints > 1 ? 'iPad' : 'Mac') : /CrOS/.test(u) ? 'Chromebook' : /Linux/.test(u) ? 'Linux' : 'dispositivo';
+  return nav + ' en ' + so;
+}
+
+/* ---------- navegación (igual que la v10) ---------- */
+function page(id, update = true) {
+  if (id !== 'nosotros' && (!$(id) || !$(id).classList.contains('page'))) id = 'inicio';
+  const target = id === 'nosotros' ? 'inicio' : id;
+  document.querySelectorAll('.page').forEach(x => x.hidden = x.id !== target);
+  document.querySelectorAll('.nav [data-page]').forEach(x => { x.classList.toggle('active', x.dataset.page === id); if (x.dataset.page === id) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  if (update && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  if (id === 'ciencia') renderRefs();
+  if (id === 'admin') renderAdminAccess();
+  if (id === 'biblioteca') renderLibrary();
+  if (id === 'acceso') renderAccess();
+  if (id === 'acceso') $('access-nav').setAttribute('aria-current', 'page'); else $('access-nav').removeAttribute('aria-current');
+  if (id === 'nosotros') $('nosotros').scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+}
+/* Dentro de mielsy.org (iframe), las secciones con sesión se abren en una pestaña propia:
+   así comparten la sesión y el dispositivo con el lector y no gastan un dispositivo más. */
+const ENMARCO = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
+const CON_SESION = ['acceso', 'biblioteca', 'admin'];
+function ir(id) { if (ENMARCO && !REV && CON_SESION.includes(id)) { window.open(location.href.split('#')[0] + '#' + id, '_blank', 'noopener'); return; } page(id); }
+document.querySelectorAll('[data-page]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); ir(el.dataset.page); }));
+document.querySelectorAll('[data-page-link]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); ir(el.dataset.pageLink); }));
+window.addEventListener('popstate', () => page(location.hash.slice(1), false));
+document.querySelectorAll('[data-link]').forEach(a => { a.href = url(a.dataset.link, a.dataset.hash); });
+
+/* ---------- catálogo con precios en vivo desde la tienda ---------- */
+let CONF = null;
+const EJEMPLO = { ok: true, ejemplo: true, tipoCambio: 7.8, recurrente: true, paypalClientId: 'x', planes: [
+  { codigo: 'LIBRO', nombre: 'Libro digital', precio: 12, aLaVenta: true, incluye: ['libro'] },
+  { codigo: 'PROGRAMA', nombre: 'Programa completo MIELSY', precio: 28, aLaVenta: true, incluye: ['libro', 'iebi', 'programa'], vigenciaMeses: 6 }] };
+const quetzales = p => Math.ceil(p.precio * ((CONF && CONF.tipoCambio) || 7.8));
+const usd = n => 'US$' + (n % 1 ? n.toFixed(2) : n);
+function planesVenta() { return CONF && CONF.ok ? (CONF.planes || []).filter(p => p.aLaVenta && p.precio > 0 && !['RENOVACION', 'INSTITUCIONAL', 'PRO'].includes(p.codigo)) : []; }
+function renderCatalog() {
+  const box = $('catalogo'); box.replaceChildren();
+  for (const L of (CFG.LIBROS || [])) {
+    const tienda = L.tienda || CFG.TIENDA_URL, lector = L.lector || CFG.LECTOR_URL;
+    const precios = h('div', { class: 'price-box' });
+    if (L.usaPreciosTienda) {
+      const ps = planesVenta();
+      if (ps.length) {
+        const min = ps.reduce((a, b) => a.precio <= b.precio ? a : b);
+        precios.append(h('p', { class: 'price-from' }, 'Desde ', h('b', {}, usd(min.precio)), CONF.recurrente ? ' · o Q' + quetzales(min) : ''),
+          h('ul', { class: 'plans-mini' }, ps.map(p => h('li', {}, h('span', {}, p.nombre), h('b', {}, usd(p.precio) + (CONF.recurrente ? ' · Q' + quetzales(p) : ''))))));
+        if (CONF.ejemplo) precios.append(h('p', { class: 'muted' }, 'Precios de ejemplo: en la web publicada se leen en vivo de la tienda.'));
+      } else precios.append(h('p', { class: 'muted' }, CONF ? 'Consulta el precio y los planes vigentes en la tienda oficial.' : 'Cargando precios…'));
+    }
+    box.append(h('article', { class: 'card' },
+      h('div', { class: 'product' },
+        L.portada ? h('img', { class: 'cover', src: L.portada, alt: 'Portada de ' + L.titulo, loading: 'lazy', width: '120', height: '183' }) : h('div', { class: 'book', 'aria-hidden': 'true' }, h('span', {}, L.titulo)),
+        h('div', {}, h('p', { class: 'tag' }, L.etiqueta || 'Libro digital'), h('h3', {}, L.titulo), h('p', {}, L.descripcion || ''),
+          L.isbn ? h('p', { class: 'isbn' }, 'ISBN ' + L.isbn) : null, precios)),
+      h('div', { class: 'actions' },
+        h('a', { class: 'btn blue', href: tienda.split('#')[0] + '#planes', target: '_blank', rel: 'noopener' }, 'Ver planes y comprar ›'),
+        L.muestra ? h('a', { class: 'plain', href: L.muestra, target: '_blank', rel: 'noopener' }, 'Leer la muestra gratis') : null,
+        lector ? h('a', { class: 'plain', href: lector, target: '_blank', rel: 'noopener' }, 'Ya lo tengo: entrar') : null)));
+  }
+  const prox = CFG.PROXIMOS || [];
+  box.append(h('article', { class: 'card' }, h('p', { class: 'tag' }, 'Próximas incorporaciones'), h('h3', {}, 'Más libros MIELSY®'),
+    prox.length ? h('ul', { class: 'soon-list' }, prox.map(t => h('li', {}, t))) : h('p', {}, 'Este catálogo está preparado para incorporar nuevas publicaciones interactivas sin cambiar la estructura de Aula Mielsy.'),
+    h('p', { class: 'muted' }, 'Los títulos, portadas y precios se publicarán cuando estén confirmados.')));
+}
+async function cargarPrecios() {
+  renderCatalog();
+  const r = await api('config');
+  CONF = r.ok ? r : (REV ? EJEMPLO : { ok: false });
+  renderCatalog();
+}
+
+/* ---------- cuenta: la misma sesión del lector de 365 Fábulas ---------- */
+let CUENTA = null, sesionRevisada = false;
+const MUESTRA_CUENTA = { email: 'lectora@ejemplo.com', licencia: 'Programa completo MIELSY', incluye: ['libro', 'iebi', 'programa'], venceProg: new Date(Date.now() + 150 * 864e5).toISOString() };
+async function comprobarSesion() {
+  if (REV) { CUENTA = MUESTRA_CUENTA; sesionRevisada = true; return; }
+  const t = LS.get(K_SES); sesionRevisada = true;
+  if (!t) { CUENTA = null; return; }
+  const r = await api('sesion', { token: t, deviceId: deviceId() });
+  CUENTA = r.ok ? r.cuenta : null; // si la sesión no vale, el lector la renueva; aquí no se borra nada
+}
+const fecha = iso => { try { return new Date(iso).toLocaleDateString('es-GT', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } };
+function recursos(c) {
+  const inc = new Set(c.incluye || []), out = [];
+  if (inc.has('libro')) out.push(['365 Fábulas MIELSY®', 'Libro digital · de por vida', CFG.LECTOR_URL, 'Leer']);
+  if (inc.has('iebi')) out.push(['Cuestionario IEBI-M13', 'Evaluación del bienestar integral de 13 dimensiones', CFG.IEBI_LECTORES_URL || CFG.IEBI_URL, 'Abrir']);
+  if (inc.has('programa')) out.push(['Programa digital MIELSY®', c.venceProg ? 'Disponible hasta el ' + fecha(c.venceProg) : 'Asignado según tu resultado del IEBI-M13', CFG.LECTOR_URL, 'Abrir']);
+  if (inc.has('pro')) out.push(['Uso profesional', 'Licencia profesional o institucional', CFG.LECTOR_URL, 'Abrir']);
+  return out;
+}
+function renderLibrary() {
+  const list = $('mi-biblioteca'); list.replaceChildren();
+  if (!sesionRevisada) { list.append(h('p', { class: 'muted' }, 'Comprobando tu sesión…')); return; }
+  if (!CUENTA) {
+    $('library-active-count').textContent = '0'; $('library-active-note').textContent = 'Entra con tu correo para verlos.';
+    list.append(h('p', { class: 'muted' }, 'Aún no has entrado con tu correo en este navegador.'), h('button', { class: 'btn gold small', type: 'button', onclick: () => ir('acceso') }, 'Entrar en Mi acceso ›'));
+    return;
+  }
+  const rs = recursos(CUENTA);
+  $('library-active-count').textContent = rs.length; $('library-active-note').textContent = CUENTA.email + (REV ? ' · ejemplo' : '');
+  list.append(...rs.map(([t, d, u, b]) => h('div', { class: 'library-entry' }, h('div', {}, h('strong', {}, t), h('span', {}, d)), h('a', { class: 'btn green small', href: u || '#', target: '_blank', rel: 'noopener' }, b + ' ›'))));
+  if (CUENTA.venceProg) list.append(h('a', { class: 'plain', href: url('TIENDA_URL', '#renovar'), target: '_blank', rel: 'noopener' }, 'Renovar el programa'));
+}
+function renderAccess() {
+  const on = !!CUENTA;
+  $('access-guest').hidden = on && !REV; $('access-member').hidden = !on;
+  $('access-nav').lastChild.textContent = on && !REV ? ' Mi cuenta' : ' Mi acceso';
+  if (on) {
+    $('member-eyebrow').textContent = REV ? 'EJEMPLO · ASÍ SE VE CON LA SESIÓN INICIADA' : 'SESIÓN INICIADA';
+    $('member-email').textContent = CUENTA.email || '';
+    const dd = []; if (CUENTA.licencia) dd.push(['Licencia', CUENTA.licencia + ' · personal e intransferible']);
+    dd.push(['Accesos', recursos(CUENTA).map(r => r[0]).join(' · ') || '—']);
+    if (CUENTA.venceProg) dd.push(['Programa', 'Hasta el ' + fecha(CUENTA.venceProg)]);
+    $('member-data').replaceChildren(...dd.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]));
+  }
+}
+function accessMode(register) {
+  $('login-form').hidden = register; $('code-form').hidden = true; $('register-form').hidden = !register;
+  $('login-tab').classList.toggle('selected', !register); $('register-tab').classList.toggle('selected', register);
+  $('login-tab').setAttribute('aria-pressed', String(!register)); $('register-tab').setAttribute('aria-pressed', String(register));
+  $('access-status').textContent = '';
+}
+$('login-tab').onclick = () => accessMode(false); $('register-tab').onclick = () => accessMode(true);
+let correo = '', reloj;
+function pedirCodigo(email) {
+  $('login-form').hidden = true; $('code-form').hidden = false; $('login-code').value = '';
+  $('code-info').replaceChildren('Si ', h('b', {}, email), ' tiene una licencia activa, recibirá un código de 6 dígitos en uno o dos minutos. Mire también en «Spam» o «Promociones».');
+  let s = 60; const re = $('code-resend'); re.disabled = true; clearInterval(reloj);
+  reloj = setInterval(() => { s--; re.textContent = s > 0 ? `Reenviar código (${s})` : 'Reenviar código'; if (s <= 0) { re.disabled = false; clearInterval(reloj); } }, 1000);
+  $('login-code').focus();
+}
+$('login-form').onsubmit = async e => {
+  e.preventDefault();
+  const email = $('login-email').value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $('access-status').textContent = msg('EMAIL_INVALIDO'); return; }
+  if (REV) { correo = email; pedirCodigo(email); $('access-status').textContent = 'Revisión: no se envía ningún correo.'; return; }
+  const b = $('login-send'); b.disabled = true; $('access-status').textContent = 'Enviando…';
+  const r = await api('enviarCodigo', { email }); b.disabled = false;
+  if (!r.ok) { $('access-status').textContent = msg(r.error); return; }
+  correo = email; LS.set(K_MAIL, email); $('access-status').textContent = ''; pedirCodigo(email);
+};
+$('code-resend').onclick = async () => { if (REV) return; $('code-resend').disabled = true; const r = await api('enviarCodigo', { email: correo }); $('access-status').textContent = r.ok ? 'Código reenviado.' : msg(r.error); };
+$('code-back').onclick = () => { clearInterval(reloj); $('code-form').hidden = true; $('login-form').hidden = false; $('access-status').textContent = ''; };
+$('login-code').oninput = () => { const c = $('login-code'); c.value = c.value.replace(/\D/g, '').slice(0, 6); };
+$('code-form').onsubmit = async e => {
+  e.preventDefault();
+  const code = $('login-code').value; if (!/^\d{6}$/.test(code)) { $('access-status').textContent = 'Escribe los 6 dígitos del código.'; return; }
+  if (REV) { $('access-status').textContent = 'Revisión: en la web publicada aquí se comprueba el código con el servidor.'; return; }
+  const b = $('code-go'); b.disabled = true; $('access-status').textContent = 'Comprobando…';
+  const r = await api('verificarCodigo', { email: correo, code, deviceId: deviceId(), deviceName: nombreDispositivo() }); b.disabled = false;
+  if (!r.ok) {
+    $('access-status').replaceChildren(msg(r.error));
+    if (r.error === 'LIMITE_DISPOSITIVOS') $('access-status').append(' ', h('a', { href: url('LECTOR_URL'), target: '_blank', rel: 'noopener' }, 'Abrir el lector ↗'));
+    return;
+  }
+  clearInterval(reloj); LS.set(K_SES, r.token); CUENTA = r.cuenta; $('access-status').textContent = '';
+  renderAccess(); renderLibrary(); notify('Sesión iniciada. Tus accesos están en Mi biblioteca.');
+};
+
+/* ---------- base científica (lista publicada en config.js) ---------- */
+function refCard(r) {
+  return h('article', { class: 'ref-item' }, h('div', { class: 'ref-top' }, h('span', { class: 'tag' }, r.category + ' · ' + r.year)), h('h3', {}, r.title), h('p', { class: 'muted' }, r.journal),
+    h('div', { class: 'actions' }, /^https:\/\//i.test(r.url) ? h('a', { class: 'plain', href: r.url, target: '_blank', rel: 'noopener noreferrer' }, 'Consultar fuente original ↗') : null));
+}
+function renderRefs() {
+  const all = CFG.PUBLICACIONES || [], select = $('ref-category'), cat = select.value || 'all', q = $('ref-search').value.toLowerCase();
+  select.replaceChildren(new Option('Todos los temas', 'all'), ...[...new Set(all.map(r => r.category))].sort().map(x => new Option(x, x)));
+  select.value = [...select.options].some(o => o.value === cat) ? cat : 'all';
+  const list = all.filter(r => (select.value === 'all' || r.category === select.value) && [r.title, r.category, r.journal].join(' ').toLowerCase().includes(q));
+  $('public-refs').replaceChildren(...list.map(refCard));
+  if (!list.length) $('public-refs').append(h('p', { class: 'callout' }, all.length ? 'No hay publicaciones que coincidan con la búsqueda.' : 'Consulta los perfiles académicos y la revista enlazados arriba.'));
+}
+$('ref-search').oninput = renderRefs; $('ref-category').onchange = renderRefs;
+
+/* ---------- contacto: abre el correo del visitante con el mensaje listo (sin servidor) ---------- */
+$('contact-form').onsubmit = e => {
+  e.preventDefault();
+  const f = e.currentTarget, d = Object.fromEntries(new FormData(f));
+  if (d.website) return;
+  const cuerpo = `Nombre: ${d.name}\nCorreo: ${d.email}\nTeléfono: ${d.dial} ${d.phone}\nMotivo: ${d.topic}\n\n${d.message}\n\n— Enviado desde Aula Mielsy®`;
+  const to = CFG.SOPORTE || 'direccion@mielsy.org';
+  location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Aula Mielsy · ' + d.topic) + '&body=' + encodeURIComponent(cuerpo);
+  $('contact-status').textContent = 'Se abrió tu programa de correo con el mensaje listo. Solo falta pulsar «Enviar». Si no se abrió, escríbenos a ' + to + '.';
+};
+
+/* ---------- administración: panel de ventas real, solo lectura (Panel.gs) ---------- */
+// Excel export: genuine Office Open XML, stored ZIP, no external library.
+const enc=new TextEncoder();
+const xml=v=>String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const crc32=b=>{let c=0xffffffff;for(const x of b){c^=x;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0};
+function zipStore(files){let chunks=[],central=[],offset=0,size=0;for(const [name,value] of Object.entries(files)){const n=enc.encode(name),b=enc.encode(value),crc=crc32(b),h=new Uint8Array(30+n.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint32(14,crc,true);v.setUint32(18,b.length,true);v.setUint32(22,b.length,true);v.setUint16(26,n.length,true);h.set(n,30);chunks.push(h,b);const ch=new Uint8Array(46+n.length),cv=new DataView(ch.buffer);cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint32(16,crc,true);cv.setUint32(20,b.length,true);cv.setUint32(24,b.length,true);cv.setUint16(28,n.length,true);cv.setUint32(42,offset,true);ch.set(n,46);central.push(ch);offset+=h.length+b.length;size+=ch.length}let end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,central.length,true);e.setUint16(10,central.length,true);e.setUint32(12,size,true);e.setUint32(16,offset,true);return new Blob([...chunks,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsx(sheets){const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pn='http://schemas.openxmlformats.org/package/2006/relationships',head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';let files={};files['[Content_Types].xml']=head+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`;files['_rels/.rels']=head+`<Relationships xmlns="${pn}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`;files['xl/workbook.xml']=head+`<workbook xmlns="${ns}" xmlns:r="${rel}"><sheets>${sheets.map(([n],i)=>`<sheet name="${xml(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`;files['xl/_rels/workbook.xml.rels']=head+`<Relationships xmlns="${pn}">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${rel}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${rel}/styles" Target="styles.xml"/></Relationships>`;files['xl/styles.xml']=head+`<styleSheet xmlns="${ns}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF09275D"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;function col(n){let a='';for(n++;n;n=Math.floor((n-1)/26))a=String.fromCharCode(65+(n-1)%26)+a;return a}for(let i=0;i<sheets.length;i++){let [,rows,widths]=sheets[i];let range=`A1:${col(rows[0].length-1)}${rows.length}`;files[`xl/worksheets/sheet${i+1}.xml`]=head+`<worksheet xmlns="${ns}"><dimension ref="${range}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,j)=>`<col min="${j+1}" max="${j+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,j)=>`<row r="${j+1}">${r.map((v,k)=>{const a=col(k)+(j+1);return typeof v==='number'&&Number.isFinite(v)?`<c r="${a}" s="2"><v>${v}</v></c>`:`<c r="${a}" t="inlineStr" s="${j===0?1:0}"><is><t xml:space="preserve">${xml(v??'')}</t></is></c>`}).join('')}</row>`).join('')}</sheetData><autoFilter ref="${range}"/></worksheet>`}return zipStore(files)}
+function downloadBlob(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+
+const SS = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }, del(k) { try { sessionStorage.removeItem(k); } catch (e) {} } };
+const FUENTES = [['central', 'Central de pagos MIELSY', CFG.CENTRAL_API_URL], ['tienda', 'Tienda de 365 Fábulas', CFG.API_URL]].filter(f => f[2]);
+let FUENTE = (FUENTES.find(f => f[0] === SS.get('aula.panel.fuente')) || FUENTES[0] || ['tienda', 'Tienda de 365 Fábulas', ''])[0];
+const fuente = () => FUENTES.find(f => f[0] === FUENTE) || ['tienda', 'Tienda de 365 Fábulas', CFG.API_URL];
+let K_PANEL = 'aula.panel.' + FUENTE;
+async function apiP(action, data = {}) { const u = fuente()[2]; if (!u) return { ok: false, error: 'RED' }; try { const r = await fetch(u, { method: 'POST', body: JSON.stringify(Object.assign({ action }, data)) }); return (await r.json()) || { ok: false, error: 'ERROR_INTERNO' }; } catch (e) { return { ok: false, error: 'RED' }; } }
+function elegirFuente(id) { FUENTE = id; K_PANEL = 'aula.panel.' + id; SS.set('aula.panel.fuente', id); PANEL = null; $('panel-fuente').value = id; }
+$('panel-fuente').replaceChildren(...FUENTES.map(f => new Option(f[1], f[0]))); $('panel-fuente').value = FUENTE;
+$('panel-fuente').onchange = () => { elegirFuente($('panel-fuente').value); $('admin-code-form').hidden = true; $('admin-auth-status').textContent = ''; renderAdminAccess(); };
+const PMSG = { PANEL_SESION: 'La sesión del panel terminó. Solicita un código nuevo.', CODIGO_INCORRECTO: 'Código incorrecto. Usa el del correo más reciente.', CODIGO_VENCIDO: 'El código venció o ya se usó. Solicita uno nuevo.', DEMASIADOS_INTENTOS: 'Demasiados intentos. Espera unos minutos.', PANEL_SIN_CORREO: 'Falta el correo de la dirección (CORREO_SOPORTE) en la hoja Config.', ACCION_DESCONOCIDA: 'El panel todavía no está instalado en el servidor (falta Panel.gs o una nueva versión de la implementación).', RED: MSG.RED };
+const pmsg = c => PMSG[c] || MSG.ERROR_INTERNO;
+let PANEL = null;
+const money = (v, c) => new Intl.NumberFormat('es-GT', { style: 'currency', currency: c, currencyDisplay: 'code', minimumFractionDigits: 2 }).format(v || 0);
+const num = v => new Intl.NumberFormat('es-GT').format(v);
+const pasarelaDe = f => f[4].startsWith('PayPal') ? 'PayPal' : f[4];
+function muestraPanel() {
+  const P = ['LIBRO', 'PROGRAMA', 'RENOVACION'], precio = { LIBRO: 12, PROGRAMA: 28, RENOVACION: 15 }, filas = [];
+  for (let i = 0; i < 46; i++) { const cod = P[i % 3 === 2 ? 2 : (i % 5 ? 0 : 1)], gtq = i % 3 === 0, pas = gtq ? 'Recurrente' : (i % 4 ? 'PayPal GT' : (i % 7 ? 'Recurrente' : 'Transferencia')); const d = new Date(Date.now() - (i % 25) * 864e5 - i * 3e6);
+    filas.push([d.toISOString(), 'PED-EJEMPLO-' + i, '365 Fábulas MIELSY®', cod, pas, gtq ? 'GTQ' : 'USD', gtq ? Math.ceil(precio[cod] * 7.8) : precio[cod], i === 9 ? 'REEMBOLSADO' : 'PAGADO', 'lector' + i + '@ejemplo.com']); }
+  return { ok: true, ejemplo: true, generado: new Date().toISOString(), filas, planes: { LIBRO: 'Libro digital 365 Fábulas MIELSY®', PROGRAMA: 'Programa completo MIELSY', RENOVACION: 'Renovación del Programa MIELSY' }, pendientes: 2, cortesias: 3, canjes: 5, truncado: false };
+}
+function desdeISO() { const n = Number($('period').value); if (!n) return ''; const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - n + 1); return d.toISOString(); }
+async function cargarPanel() {
+  $('admin-origen').textContent = 'Cargando datos de la hoja de la tienda…';
+  const r = REV ? muestraPanel() : await apiP('panelResumen', { token: SS.get(K_PANEL), desde: desdeISO() });
+  if (!r.ok) { if (r.error === 'PANEL_SESION') { SS.del(K_PANEL); renderAdminAccess(); $('admin-auth-status').textContent = pmsg(r.error); return; } $('admin-origen').textContent = pmsg(r.error); return; }
+  PANEL = r;
+  if (REV) { const d = desdeISO(); PANEL.filas = r.filas.filter(f => !d || f[0] >= d); }
+  const prods = [...new Set(PANEL.filas.map(f => f[2]))].sort(), sel = $('filter'), prev = sel.value;
+  sel.replaceChildren(new Option('Todos', 'all'), ...prods.map(p => new Option(p, p))); sel.value = prods.includes(prev) ? prev : 'all';
+  $('admin-origen').textContent = (r.ejemplo ? 'DATOS DE EJEMPLO (vista de revisión). ' : 'Datos reales · ' + fuente()[1] + ' · solo lectura. ') + 'Actualizado: ' + new Date(r.generado).toLocaleString('es-GT');
+  renderPanel();
+}
+function filtradas() { const p = $('filter').value, m = $('method').value; return (PANEL ? PANEL.filas : []).filter(f => (p === 'all' || f[2] === p) && (m === 'all' || pasarelaDe(f) === m)); }
+const sum = (a, c, est) => a.filter(f => f[5] === c && (!est || f[7] === est)).reduce((s, f) => s + Number(f[6]), 0);
+function renderPanel() {
+  if (!PANEL) return;
+  const fs = filtradas(), pag = fs.filter(f => f[7] === 'PAGADO'), reem = fs.filter(f => f[7] === 'REEMBOLSADO');
+  const bU = sum(fs, 'USD'), bG = sum(fs, 'GTQ'), rU = sum(fs, 'USD', 'REEMBOLSADO'), rG = sum(fs, 'GTQ', 'REEMBOLSADO');
+  const m = [['Ventas pagadas', num(fs.length), 'Operaciones, no compradores únicos'], ['Reembolsadas', num(reem.length), 'Incluidas en «Ventas pagadas»'],
+    ['Pendientes de confirmar', num(PANEL.pendientes), 'Pagos aún en revisión (todas las pasarelas)'], ['Accesos sin cobro en línea', num(PANEL.cortesias) + ' / ' + num(PANEL.canjes), 'Cortesías / códigos institucionales canjeados'],
+    ['Ingreso bruto · USD', money(bU, 'USD'), 'PayPal, Recurrente y transferencias'], ['Ingreso bruto · GTQ', money(bG, 'GTQ'), 'Recurrente y transferencias'],
+    ['Neto · USD', money(bU - rU, 'USD'), 'Bruto menos reembolsos'], ['Neto · GTQ', money(bG - rG, 'GTQ'), 'Bruto menos reembolsos']];
+  $('metrics').replaceChildren(...m.map(([l, v, d]) => h('div', { class: 'metric' }, h('span', {}, l), h('b', {}, v), h('small', {}, d))));
+  const n = Math.min(Number($('period').value) || 14, 14), cols = [];
+  for (let i = n - 1; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = d.toDateString(); cols.push({ c: fs.filter(f => new Date(f[0]).toDateString() === k).length, l: d.toLocaleDateString('es-GT', { day: 'numeric', month: 'short' }) }); }
+  const max = Math.max(1, ...cols.map(x => x.c));
+  $('visit-chart').replaceChildren(...cols.map(x => h('div', { class: 'chart-col' }, h('small', {}, String(x.c)), h('div', { class: 'bar-track' }, h('div', { class: 'bar', style: `height:${100 * x.c / max}%` })), h('small', {}, x.l))));
+  $('methods').replaceChildren(...[['Recurrente', ''], ['PayPal', 'paypal'], ['Transferencia', '']].flatMap(([p, c]) => { const k = fs.filter(f => pasarelaDe(f) === p).length;
+    return [h('div', { class: 'methodline' }, h('b', {}, p), h('span', {}, k + (k === 1 ? ' venta' : ' ventas'))), h('div', { class: 'progress ' + c }, h('i', { style: `width:${fs.length ? 100 * k / fs.length : 0}%` }))]; }));
+  const grupos = new Map();
+  for (const f of fs) { const k = f[2] + '\u0000' + f[3]; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(f); }
+  const fila = (prod, plan, a, cls) => h('tr', { class: cls || '' }, h('td', {}, prod), h('td', {}, plan), h('td', { class: 'num' }, num(a.length)),
+    ...[['USD', 0], ['GTQ', 0], ['USD', 1], ['GTQ', 1], ['USD', 2], ['GTQ', 2]].map(([c, t]) => h('td', { class: 'num' }, money(t === 0 ? sum(a, c) : t === 1 ? sum(a, c, 'REEMBOLSADO') : sum(a, c) - sum(a, c, 'REEMBOLSADO'), c))));
+  const filasT = [], porProd = new Map();
+  for (const [k, a] of grupos) { const [p] = k.split('\u0000'); if (!porProd.has(p)) porProd.set(p, []); porProd.get(p).push([k.split('\u0000')[1], a]); }
+  for (const [p, planes] of [...porProd].sort()) {
+    for (const [cod, a] of planes.sort()) filasT.push(fila(p, (PANEL.planes && PANEL.planes[cod]) || cod, a));
+    filasT.push(fila(p, 'Total del libro o programa', planes.flatMap(x => x[1]), 'total-row'));
+  }
+  if (porProd.size > 1) filasT.push(fila('TOTAL', 'Todos', fs, 'total-row'));
+  $('product-rows').replaceChildren(...(filasT.length ? filasT : [h('tr', {}, h('td', { colspan: '9', class: 'empty' }, 'No hay ventas en el período y filtros elegidos.'))]));
+  const ult = fs.slice(0, 300);
+  $('order-rows').replaceChildren(...(ult.length ? ult.map(f => h('tr', {}, h('td', {}, new Date(f[0]).toLocaleString('es-GT', { dateStyle: 'short', timeStyle: 'short' })), h('td', {}, f[2]), h('td', {}, (PANEL.planes && PANEL.planes[f[3]]) || f[3]), h('td', {}, f[4]),
+    h('td', { class: f[7] === 'PAGADO' ? 'status' : '' }, f[7] === 'PAGADO' ? 'Pagado' : 'Reembolsado'), h('td', { class: 'num' }, money(f[6], f[5])), h('td', {}, f[8]), h('td', {}, f[1]))) : [h('tr', {}, h('td', { colspan: '8', class: 'empty' }, 'No hay operaciones en el filtro seleccionado.'))]));
+  $('order-note').textContent = (fs.length > 300 ? 'Se muestran las 300 más recientes; la descarga incluye todas. ' : '') + (PANEL.truncado ? 'El período tiene más de 20 000 operaciones: elige un período más corto para verlas todas.' : '');
+}
+function exportFilas() { return [['Fecha ISO', 'Pedido', 'Libro o programa', 'Plan', 'Pasarela', 'Moneda', 'Importe', 'Estado', 'Correo'], ...filtradas().map(f => [f[0], f[1], f[2], (PANEL.planes && PANEL.planes[f[3]]) || f[3], f[4], f[5], Number(f[6]), f[7] === 'PAGADO' ? 'Pagado' : 'Reembolsado', f[8]])]; }
+function resumenFilas() { const out = [['Libro o programa', 'Plan', 'Moneda', 'Ventas', 'Bruto', 'Reembolsos', 'Neto']], fs = filtradas(), g = new Map();
+  for (const f of fs) { const k = [f[2], (PANEL.planes && PANEL.planes[f[3]]) || f[3], f[5]].join('\u0000'); if (!g.has(k)) g.set(k, []); g.get(k).push(f); }
+  for (const [k, a] of [...g].sort()) { const [p, pl, c] = k.split('\u0000'), b = sum(a, c), r = sum(a, c, 'REEMBOLSADO'); out.push([p, pl, c, a.length, b, r, Math.round((b - r) * 100) / 100]); }
+  return out; }
+const nombreArchivo = ext => 'mielsy-ventas-' + new Date().toISOString().slice(0, 10) + (PANEL && PANEL.ejemplo ? '-EJEMPLO' : '') + '.' + ext;
+$('export').onclick = () => { if (!PANEL) return; const csv = '﻿' + exportFilas().map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n'); downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), nombreArchivo('csv')); };
+$('export-xlsx').onclick = () => { if (!PANEL) return; downloadBlob(xlsx([['Ventas', exportFilas(), [24, 26, 26, 34, 16, 10, 12, 14, 30]], ['Por libro o programa', resumenFilas(), [28, 34, 10, 10, 14, 14, 14]],
+  ['Información', [['Campo', 'Valor'], ['Origen', PANEL.ejemplo ? 'DATOS DE EJEMPLO' : fuente()[1] + ' (Pedidos, Solicitudes, Registro)'], ['Generado', PANEL.generado], ['Período', $('period').selectedOptions[0].textContent], ['Libro o programa', $('filter').value], ['Pasarela', $('method').value], ['Monedas', 'USD y GTQ por separado; no se convierten ni se suman'], ['Neto', 'Bruto menos reembolsos; sin comisiones de las pasarelas']], [24, 70]]]), nombreArchivo('xlsx')); };
+['filter', 'method'].forEach(id => $(id).onchange = renderPanel);
+$('period').onchange = cargarPanel; $('admin-refresh').onclick = cargarPanel;
+function renderAdminAccess() {
+  const on = REV || !!SS.get(K_PANEL);
+  $('admin-gate').hidden = on; $('admin-content').hidden = !on; $('admin-logout').hidden = !on || REV;
+  if (on && !PANEL) cargarPanel();
+}
+$('admin-request-code').onclick = async () => {
+  const b = $('admin-request-code'); b.disabled = true; $('admin-auth-status').textContent = 'Enviando el código…';
+  const r = await apiP('panelEnviarCodigo'); b.disabled = false;
+  if (!r.ok) { $('admin-auth-status').textContent = pmsg(r.error); return; }
+  $('admin-code-form').hidden = false; b.textContent = 'Solicitar nuevo código';
+  $('admin-auth-status').textContent = 'Código enviado al correo de la dirección. Vence en 10 minutos.'; $('admin-code-input').focus();
+};
+$('admin-code-input').oninput = () => { const c = $('admin-code-input'); c.value = c.value.replace(/\D/g, '').slice(0, 6); };
+$('admin-code-form').onsubmit = async e => {
+  e.preventDefault(); const code = $('admin-code-input').value;
+  if (!/^\d{6}$/.test(code)) { $('admin-auth-status').textContent = 'Escribe los 6 dígitos.'; return; }
+  $('admin-auth-status').textContent = 'Comprobando…';
+  const r = await apiP('panelEntrar', { code });
+  if (!r.ok) { $('admin-auth-status').textContent = pmsg(r.error); $('admin-code-input').select(); return; }
+  SS.set(K_PANEL, r.token); $('admin-code-form').reset(); $('admin-code-form').hidden = true; $('admin-auth-status').textContent = '';
+  PANEL = null; renderAdminAccess(); notify('Panel de ventas abierto.');
+};
+$('admin-fuente-btn').onclick = () => { const otra = FUENTES.find(f => f[0] !== FUENTE); if (!otra) { notify('Solo hay una hoja configurada.'); return; } elegirFuente(otra[0]); renderAdminAccess(); if (!SS.get(K_PANEL)) $('admin-auth-status').textContent = 'Para ver ' + otra[1] + ', solicita su código.'; };
+$('admin-logout').onclick = async () => { const t = SS.get(K_PANEL); SS.del(K_PANEL); PANEL = null; if (t) apiP('panelSalir', { token: t }); renderAdminAccess(); $('admin-auth-status').textContent = 'Sesión administrativa cerrada.'; window.scrollTo(0, 0); };
+
+/* ---------- arranque ---------- */
+renderRefs();
+page(location.hash.slice(1) || 'inicio', false);
+cargarPrecios();
+comprobarSesion().then(() => { renderAccess(); renderLibrary(); });
