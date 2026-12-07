@@ -202,6 +202,11 @@ function refCard(r) {
   return h('article', { class: 'ref-item' }, h('div', { class: 'ref-top' }, h('span', { class: 'tag' }, r.category + ' · ' + r.year)), h('h3', {}, r.title), h('p', { class: 'muted' }, r.journal),
     h('div', { class: 'actions' }, /^https:\/\//i.test(r.url) ? h('a', { class: 'plain', href: r.url, target: '_blank', rel: 'noopener noreferrer' }, 'Consultar fuente original ↗') : null));
 }
+async function cargarPublicas() {
+  if (!CFG.CENTRAL_API_URL || REV) return;
+  try { const r = await fetch(CFG.CENTRAL_API_URL, { method: 'POST', body: JSON.stringify({ action: 'publicaciones' }) }).then(x => x.json());
+    if (r && r.ok && Array.isArray(r.publicaciones) && r.publicaciones.length) { CFG.PUBLICACIONES = r.publicaciones; renderRefs(); } } catch (e) { /* se queda la lista de config.js */ }
+}
 function renderRefs() {
   const all = CFG.PUBLICACIONES || [], select = $('ref-category'), cat = select.value || 'all', q = $('ref-search').value.toLowerCase();
   select.replaceChildren(new Option('Todos los temas', 'all'), ...[...new Set(all.map(r => r.category))].sort().map(x => new Option(x, x)));
@@ -212,15 +217,19 @@ function renderRefs() {
 }
 $('ref-search').oninput = renderRefs; $('ref-category').onchange = renderRefs;
 
-/* ---------- contacto: abre el correo del visitante con el mensaje listo (sin servidor) ---------- */
-$('contact-form').onsubmit = e => {
+/* ---------- contacto: se envía directo a la dirección por la central (sin abrir el correo del visitante) ---------- */
+const CMSG = { FALTA_NOMBRE: 'Escribe tu nombre completo.', EMAIL_INVALIDO: 'Revisa tu correo: parece incompleto.', FALTA_MOTIVO: 'Elige el motivo de tu consulta.', MENSAJE_CORTO: 'Escribe un mensaje un poco más largo (al menos 10 letras).', FALTA_CONSENTIMIENTO: 'Marca la casilla de autorización para poder responderte.', DEMASIADOS_INTENTOS: 'Ya recibimos varios mensajes desde este correo. Espera un rato antes de enviar otro.', RED: 'No hay conexión. Revisa tu internet e inténtalo de nuevo.' };
+$('contact-form').onsubmit = async e => {
   e.preventDefault();
-  const f = e.currentTarget, d = Object.fromEntries(new FormData(f));
+  const f = e.currentTarget, d = Object.fromEntries(new FormData(f)), b = $('send-contact'), st = $('contact-status');
   if (d.website) return;
-  const cuerpo = `Nombre: ${d.name}\nCorreo: ${d.email}\nTeléfono: ${d.dial} ${d.phone}\nMotivo: ${d.topic}\n\n${d.message}\n\n— Enviado desde Aula Mielsy®`;
-  const to = CFG.SOPORTE || 'direccion@mielsy.org';
-  location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Aula Mielsy · ' + d.topic) + '&body=' + encodeURIComponent(cuerpo);
-  $('contact-status').textContent = 'Se abrió tu programa de correo con el mensaje listo. Solo falta pulsar «Enviar». Si no se abrió, escríbenos a ' + to + '.';
+  if (REV) { st.textContent = 'Revisión: en la web publicada el mensaje se envía directo a la dirección y se guarda en la hoja.'; return; }
+  if (!CFG.CENTRAL_API_URL) { st.textContent = 'Escríbenos a ' + (CFG.SOPORTE || 'direccion@mielsy.org') + '.'; return; }
+  b.disabled = true; st.textContent = 'Enviando…';
+  let r; try { r = await fetch(CFG.CENTRAL_API_URL, { method: 'POST', body: JSON.stringify(Object.assign({ action: 'contacto' }, d)) }).then(x => x.json()); } catch (err) { r = { ok: false, error: 'RED' }; }
+  b.disabled = false;
+  if (r && r.ok) { f.reset(); st.textContent = '¡Gracias! Recibimos tu mensaje y te responderemos a tu correo lo antes posible.'; notify('Mensaje enviado.'); }
+  else st.textContent = CMSG[r && r.error] || 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbenos a ' + (CFG.SOPORTE || 'direccion@mielsy.org') + '.';
 };
 
 /* ---------- administración: panel de ventas real, solo lectura (Panel.gs) ---------- */
@@ -251,7 +260,9 @@ function muestraPanel() {
   const P = ['LIBRO', 'PROGRAMA', 'RENOVACION'], precio = { LIBRO: 12, PROGRAMA: 28, RENOVACION: 15 }, filas = [];
   for (let i = 0; i < 46; i++) { const cod = P[i % 3 === 2 ? 2 : (i % 5 ? 0 : 1)], gtq = i % 3 === 0, pas = gtq ? 'Recurrente' : (i % 4 ? 'PayPal GT' : (i % 7 ? 'Recurrente' : 'Transferencia')); const d = new Date(Date.now() - (i % 25) * 864e5 - i * 3e6);
     filas.push([d.toISOString(), 'PED-EJEMPLO-' + i, '365 Fábulas MIELSY®', cod, pas, gtq ? 'GTQ' : 'USD', gtq ? Math.ceil(precio[cod] * 7.8) : precio[cod], i === 9 ? 'REEMBOLSADO' : 'PAGADO', 'lector' + i + '@ejemplo.com']); }
-  return { ok: true, ejemplo: true, generado: new Date().toISOString(), filas, planes: { LIBRO: 'Libro digital 365 Fábulas MIELSY®', PROGRAMA: 'Programa completo MIELSY', RENOVACION: 'Renovación del Programa MIELSY' }, pendientes: 2, cortesias: 3, canjes: 5, truncado: false };
+  const vpd = {}; for (let i = 0; i < 30; i++) { const d = new Date(Date.now() - i * 864e5); vpd[d.toLocaleDateString('en-CA', { timeZone: 'America/Guatemala' })] = 18 + (i * 13) % 29; }
+  const actividad = { visitas: Object.values(vpd).reduce((a, b) => a + b, 0), visitasPorDia: vpd, clics: 271, clicsPorProducto: { FABULAS365: 201, AVENTURAS: 0, IEBI: 70 }, clicsPorDetalle: { comprar: 112, muestra: 64, lector: 25, iebi: 70 }, intentos: 61 };
+  return { ok: true, ejemplo: true, generado: new Date().toISOString(), filas, actividad, planes: { LIBRO: 'Libro digital 365 Fábulas MIELSY®', PROGRAMA: 'Programa completo MIELSY', RENOVACION: 'Renovación del Programa MIELSY' }, pendientes: 2, cortesias: 3, canjes: 5, truncado: false };
 }
 function desdeISO() { const n = Number($('period').value); if (!n) return ''; const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - n + 1); return d.toISOString(); }
 async function cargarPanel() {
@@ -271,17 +282,28 @@ function renderPanel() {
   if (!PANEL) return;
   const fs = filtradas(), pag = fs.filter(f => f[7] === 'PAGADO'), reem = fs.filter(f => f[7] === 'REEMBOLSADO');
   const bU = sum(fs, 'USD'), bG = sum(fs, 'GTQ'), rU = sum(fs, 'USD', 'REEMBOLSADO'), rG = sum(fs, 'GTQ', 'REEMBOLSADO');
-  const m = [['Ventas pagadas', num(fs.length), 'Operaciones, no compradores únicos'], ['Reembolsadas', num(reem.length), 'Incluidas en «Ventas pagadas»'],
+  const A = PANEL.actividad, sinA = '—';
+  const m = [['Visitas al Aula', A ? num(A.visitas) : sinA, A ? 'Aperturas de páginas en el período' : 'Se ven al elegir «Central de pagos»'], ['Clics a libros y programas', A ? num(A.clics) : sinA, 'Comprar, muestra, entrar, IEBI-M13'],
+    ['Compras iniciadas', A ? num(A.intentos) : sinA, 'Pedidos abiertos, pagados o no'], ['Conversión', A && A.intentos ? Math.round(100 * fs.filter(f => f[7] === 'PAGADO').length / A.intentos) + ' %' : sinA, 'Ventas pagadas ÷ compras iniciadas'],
+    ['Ventas pagadas', num(fs.length), 'Operaciones, no compradores únicos'], ['Reembolsadas', num(reem.length), 'Incluidas en «Ventas pagadas»'],
     ['Pendientes de confirmar', num(PANEL.pendientes), 'Pagos aún en revisión (todas las pasarelas)'], ['Accesos sin cobro en línea', num(PANEL.cortesias) + ' / ' + num(PANEL.canjes), 'Cortesías / códigos institucionales canjeados'],
     ['Ingreso bruto · USD', money(bU, 'USD'), 'PayPal, Recurrente y transferencias'], ['Ingreso bruto · GTQ', money(bG, 'GTQ'), 'Recurrente y transferencias'],
     ['Neto · USD', money(bU - rU, 'USD'), 'Bruto menos reembolsos'], ['Neto · GTQ', money(bG - rG, 'GTQ'), 'Bruto menos reembolsos']];
   $('metrics').replaceChildren(...m.map(([l, v, d]) => h('div', { class: 'metric' }, h('span', {}, l), h('b', {}, v), h('small', {}, d))));
   const n = Math.min(Number($('period').value) || 14, 14), cols = [];
-  for (let i = n - 1; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = d.toDateString(); cols.push({ c: fs.filter(f => new Date(f[0]).toDateString() === k).length, l: d.toLocaleDateString('es-GT', { day: 'numeric', month: 'short' }) }); }
+  const diaClave = d => d.toLocaleDateString('en-CA', { timeZone: 'America/Guatemala' });
+  for (let i = n - 1; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = d.toDateString();
+    cols.push({ c: A ? (A.visitasPorDia[diaClave(d)] || 0) : fs.filter(f => new Date(f[0]).toDateString() === k).length, l: d.toLocaleDateString('es-GT', { day: 'numeric', month: 'short' }) }); }
+  $('chart-nota').textContent = A ? 'Aperturas del Aula por día · últimos días del período' : 'Ventas pagadas por día (las visitas se registran en la central de pagos)';
   const max = Math.max(1, ...cols.map(x => x.c));
   $('visit-chart').replaceChildren(...cols.map(x => h('div', { class: 'chart-col' }, h('small', {}, String(x.c)), h('div', { class: 'bar-track' }, h('div', { class: 'bar', style: `height:${100 * x.c / max}%` })), h('small', {}, x.l))));
   $('methods').replaceChildren(...[['Recurrente', ''], ['PayPal', 'paypal'], ['Transferencia', '']].flatMap(([p, c]) => { const k = fs.filter(f => pasarelaDe(f) === p).length;
     return [h('div', { class: 'methodline' }, h('b', {}, p), h('span', {}, k + (k === 1 ? ' venta' : ' ventas'))), h('div', { class: 'progress ' + c }, h('i', { style: `width:${fs.length ? 100 * k / fs.length : 0}%` }))]; }));
+  const DEST = { comprar: 'Comprar / ver planes', muestra: 'Muestra gratis', lector: 'Entrar al libro', iebi: 'IEBI-M13' };
+  const barras = (obj, nombres) => { const e = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]), t = e.reduce((s, x) => s + x[1], 0);
+    return e.length ? e.flatMap(([k, v]) => [h('div', { class: 'methodline' }, h('b', {}, (nombres && nombres[k]) || k), h('span', {}, v + (v === 1 ? ' clic' : ' clics'))), h('div', { class: 'progress' }, h('i', { style: `width:${100 * v / t}%` }))]) : [h('p', { class: 'muted' }, A ? 'Sin clics en el período.' : 'Elija «Central de pagos» para ver los clics.')]; };
+  const NOMPROD = { FABULAS365: '365 Fábulas MIELSY®', AVENTURAS: 'Aventuras Científicas MIELSY®', IEBI: 'IEBI-M13' };
+  $('act-destino').replaceChildren(...barras(A && A.clicsPorDetalle, DEST)); $('act-producto').replaceChildren(...barras(A && A.clicsPorProducto, NOMPROD));
   const grupos = new Map();
   for (const f of fs) { const k = f[2] + '\u0000' + f[3]; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(f); }
   const fila = (prod, plan, a, cls) => h('tr', { class: cls || '' }, h('td', {}, prod), h('td', {}, plan), h('td', { class: 'num' }, num(a.length)),
@@ -313,8 +335,51 @@ $('period').onchange = cargarPanel; $('admin-refresh').onclick = cargarPanel;
 function renderAdminAccess() {
   const on = REV || !!SS.get(K_PANEL);
   $('admin-gate').hidden = on; $('admin-content').hidden = !on; $('admin-logout').hidden = !on || REV;
-  if (on && !PANEL) cargarPanel();
+  $('pub-admin').hidden = !REV && FUENTE !== 'central';
+  if (on && !PANEL) { cargarPanel(); if (REV || FUENTE === 'central') cargarPubs(); }
 }
+/* ---------- publicaciones científicas: moderación de la dirección ---------- */
+let PUBS = [];
+const MUESTRA_PUBS = () => (CFG.PUBLICACIONES || []).map((p, i) => ({ id: 'E' + i, anio: p.year, tema: p.category, titulo: p.title, revista: p.journal, url: p.url, estado: 'APROBADA', origen: 'Inicial' }))
+  .concat([{ id: 'EN1', anio: 2025, tema: 'Editorial', titulo: 'Revista Conexiones Científicas, Neuroarte y Bienestar: apertura y perspectivas', revista: 'Revista Conexiones Científicas, Neuroarte y Bienestar', url: 'https://editorial.mielsy.org/index.php/RCCNB/article/view/e0001', estado: 'PENDIENTE', origen: 'Ejemplo' }]);
+async function cargarPubs() {
+  const r = REV ? { ok: true, publicaciones: PUBS.length ? PUBS : MUESTRA_PUBS() } : await apiP('panelPublicaciones', { token: SS.get(K_PANEL) });
+  if (!r.ok) { $('pub-resumen').textContent = pmsg(r.error); return; }
+  PUBS = r.publicaciones; renderPubs();
+}
+function renderPubs() {
+  const f = $('pub-filtro').value, cuenta = e => PUBS.filter(p => p.estado === e).length;
+  $('pub-resumen').textContent = `${cuenta('PENDIENTE')} pendientes · ${cuenta('APROBADA')} aprobadas (se ven en Base científica) · ${cuenta('DESCARTADA')} descartadas`;
+  const lista = PUBS.filter(p => f === 'TODAS' || p.estado === f).sort((a, b) => (b.anio || 0) - (a.anio || 0));
+  const etiqueta = { PENDIENTE: ['Pendiente de revisión', ''], APROBADA: ['Aprobada', 'approved'], DESCARTADA: ['Descartada', 'rejected'] };
+  $('admin-refs').replaceChildren(...(lista.length ? lista.map(p => h('article', { class: 'ref-item' },
+    h('div', { class: 'ref-top' }, h('span', { class: 'tag' }, (p.tema || 'Otros') + ' · ' + (p.anio || '')), h('span', { class: 'ref-status ' + etiqueta[p.estado][1] }, etiqueta[p.estado][0] + (p.origen === 'OpenAlex' ? ' · encontrada en OpenAlex' : ''))),
+    h('h3', {}, p.titulo), h('p', { class: 'muted' }, p.revista),
+    h('div', { class: 'actions' }, h('a', { class: 'plain', href: p.url, target: '_blank', rel: 'noopener noreferrer' }, 'Consultar fuente original ↗'),
+      ...[['APROBADA', 'Aprobar: es mía', 'btn green small'], ['DESCARTADA', 'Descartar', 'plain'], ['PENDIENTE', 'Volver a pendiente', 'plain']].filter(x => x[0] !== p.estado)
+        .map(([e, l, c]) => h('button', { class: c, type: 'button', onclick: () => decidirPub(p, e) }, l))))) : [h('p', { class: 'muted' }, 'No hay publicaciones en esta lista.')]));
+}
+async function decidirPub(p, estado) {
+  if (!REV) { const r = await apiP('panelDecidir', { token: SS.get(K_PANEL), id: p.id, estado }); if (!r.ok) { notify(pmsg(r.error)); return; } }
+  p.estado = estado; renderPubs(); notify(estado === 'APROBADA' ? 'Aprobada: ya se muestra en Base científica.' : estado === 'DESCARTADA' ? 'Descartada.' : 'Devuelta a pendientes.');
+  if (estado === 'APROBADA' || !REV) cargarPublicas();
+}
+$('pub-filtro').onchange = renderPubs;
+$('pub-buscar').onclick = async () => {
+  if (REV) { notify('Revisión: en la web publicada aquí se buscan sus publicaciones en OpenAlex.'); return; }
+  const b = $('pub-buscar'); b.disabled = true; $('pub-resumen').textContent = 'Buscando en OpenAlex…';
+  const r = await apiP('panelBuscarPublicaciones', { token: SS.get(K_PANEL) }); b.disabled = false;
+  if (!r.ok) { $('pub-resumen').textContent = r.error === 'OPENALEX_NO_RESPONDE' ? 'OpenAlex no respondió. Inténtelo más tarde.' : pmsg(r.error); return; }
+  notify(r.nuevas ? r.nuevas + ' publicaciones nuevas para revisar.' : 'No hay publicaciones nuevas.'); $('pub-filtro').value = 'PENDIENTE'; cargarPubs();
+};
+/* ---------- cierre por inactividad: 30 minutos ---------- */
+const INACTIVIDAD_MIN = 30; let ultimaActividad = Date.now();
+['click', 'keydown', 'mousemove', 'scroll', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { ultimaActividad = Date.now(); }, { passive: true }));
+setInterval(() => {
+  if (REV || !SS.get(K_PANEL) || Date.now() - ultimaActividad < INACTIVIDAD_MIN * 60000) return;
+  const t = SS.get(K_PANEL); SS.del(K_PANEL); PANEL = null; apiP('panelSalir', { token: t }); renderAdminAccess();
+  $('admin-auth-status').textContent = 'La sesión administrativa se cerró tras ' + INACTIVIDAD_MIN + ' minutos sin actividad.';
+}, 60000);
 $('admin-request-code').onclick = async () => {
   const b = $('admin-request-code'); b.disabled = true; $('admin-auth-status').textContent = 'Enviando el código…';
   const r = await apiP('panelEnviarCodigo'); b.disabled = false;
@@ -335,8 +400,28 @@ $('admin-code-form').onsubmit = async e => {
 $('admin-fuente-btn').onclick = () => { const otra = FUENTES.find(f => f[0] !== FUENTE); if (!otra) { notify('Solo hay una hoja configurada.'); return; } elegirFuente(otra[0]); renderAdminAccess(); if (!SS.get(K_PANEL)) $('admin-auth-status').textContent = 'Para ver ' + otra[1] + ', solicita su código.'; };
 $('admin-logout').onclick = async () => { const t = SS.get(K_PANEL); SS.del(K_PANEL); PANEL = null; if (t) apiP('panelSalir', { token: t }); renderAdminAccess(); $('admin-auth-status').textContent = 'Sesión administrativa cerrada.'; window.scrollTo(0, 0); };
 
+/* ---------- visitas y clics: se anotan en la central, sin datos personales ---------- */
+function anotar(tipo, datos) {
+  if (REV || !CFG.CENTRAL_API_URL) return;
+  const body = JSON.stringify(Object.assign({ action: 'registrar', tipo }, datos));
+  try { if (navigator.sendBeacon && navigator.sendBeacon(CFG.CENTRAL_API_URL, new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
+  try { fetch(CFG.CENTRAL_API_URL, { method: 'POST', body, mode: 'no-cors', keepalive: true }); } catch (e) {}
+}
+function anotarVisita(pagina) { if (pagina === 'admin') return; const k = 'aula.visto.' + pagina; if (SS.get(k)) return; SS.set(k, '1'); anotar('visita', { pagina }); }
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+  const u = a.href; let detalle = '', producto = '';
+  if (/comprar\.html/.test(u)) { detalle = 'comprar'; producto = (u.match(/producto=([A-Z0-9_]+)/i) || [])[1] || ((u.match(/plan=([A-Z0-9_]+)/i) || [])[1] ? 'PLAN' : ''); }
+  else if (/fabulas365\/index\.html|#planes|#comprar|#renovar/.test(u)) { detalle = 'comprar'; producto = 'FABULAS365'; }
+  else if (/[?&]demo/.test(u)) { detalle = 'muestra'; producto = /fabulas365/.test(u) ? 'FABULAS365' : ''; }
+  else if (/iebi\.html/.test(u)) { detalle = 'iebi'; producto = 'IEBI'; }
+  else if (/fabulas365\/app\.html/.test(u)) { detalle = 'lector'; producto = 'FABULAS365'; }
+  if (detalle) anotar('clic', { detalle, producto: producto.toUpperCase(), pagina: location.hash.slice(1) || 'inicio' });
+}, true);
+const _page = page; page = function (id, update) { _page(id, update); anotarVisita(location.hash.slice(1) || 'inicio'); };
+
 /* ---------- arranque ---------- */
-renderRefs();
+renderRefs(); cargarPublicas();
 page(location.hash.slice(1) || 'inicio', false);
 cargarPrecios();
 comprobarSesion().then(() => { renderAccess(); renderLibrary(); });
