@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Comprar · Aula Mielsy®</title><link rel="icon" href="logo-mielsy.webp"/>
+<style>
+:root{--navy:#09275d;--blue:#0756bb;--purple:#7218a7;--green:#36780e;--gold:#e5a519;--text:#183155;--muted:#58677c;--line:#e1e5ef;--paper:#f8f9fc}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 'Segoe UI',Arial,sans-serif;color:var(--text);background:var(--paper)}
+h1,h2,h3{color:var(--navy);margin:0 0 12px}h1,h2{font-family:Georgia,'Times New Roman',serif}h1{font-size:clamp(28px,4vw,44px);line-height:1.15}
+header{background:linear-gradient(110deg,#061a4c,#063a91 75%,#09285f);border-bottom:3px solid #edb83f}
+.navwrap{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 4%;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:700 27px Georgia,serif}.brand img{height:46px;width:46px;background:#fff;border-radius:50%;padding:3px}.brand em{color:#ffd263;font-style:normal}
+.back{color:#fff;font-weight:600;font-size:14px}
+main{max-width:1100px;margin:auto;padding:26px 4% 50px}
+.intro{padding:28px 32px;border:1px solid #d2dff4;border-left:6px solid var(--blue);border-radius:18px;background:linear-gradient(112deg,#fff,#edf5ff);margin-bottom:22px}
+.eyebrow{color:var(--purple);font-size:12px;text-transform:uppercase;letter-spacing:1.8px;font-weight:750;margin:0 0 8px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 13px #1d315b0a;padding:22px;border-top:4px solid var(--blue)}
+.card.sel{outline:3px solid #f3b523;outline-offset:2px}
+.price{font:700 30px Georgia,serif;color:var(--navy);margin:6px 0 2px}.price small{font:600 14px 'Segoe UI',Arial;color:var(--muted)}
+.muted{color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #ffffff65;border-radius:13px;padding:12px 19px;font-weight:700;line-height:1.25;text-decoration:none;color:#fff;cursor:pointer;
+box-shadow:inset 0 2px 2px #ffffff75,inset 0 -2px 2px #00000025,0 4px 0 var(--base),0 7px 13px #13275828;transition:transform .12s,filter .12s;background:linear-gradient(180deg,var(--light),var(--dark));font-size:15px;font-family:inherit}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn:active{transform:translateY(3px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.blue{--light:#1995ee;--dark:#07469e;--base:#042d6b}.green{--light:#68a91c;--dark:#286506;--base:#184600}.gold{--light:#ffe18a;--dark:#f5a700;--base:#bd7600;color:#182645}
+.checkout{margin-top:24px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+.field{display:grid;gap:5px;font-size:14px;font-weight:650;margin-bottom:14px}.field input{padding:11px 12px;border:1px solid #cfd9e9;border-radius:8px;font:inherit;color:var(--navy)}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:14px}.chk input{margin-top:4px}
+.fb{margin:12px 0 0;font-size:14px;color:#2b5a14}.fb.bad{color:#9d3344}
+.lock{opacity:.45;pointer-events:none;filter:grayscale(.6)}
+.mon{display:flex;gap:8px;margin:10px 0}.mon button{flex:1;padding:10px;border:1px solid #cfd9e9;border-radius:10px;background:#fff;font:700 18px Georgia,serif;color:var(--navy);cursor:pointer}
+.mon button small{display:block;font:600 12px 'Segoe UI',Arial;color:var(--muted)}.mon button[aria-checked=true]{border:2px solid var(--green);background:#f3f9eb}
+.pay h3{font-size:18px}.pay+.pay{margin-top:16px}
+.done{text-align:center;padding:30px}.done .big{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:#e9f4db;color:var(--green);font-size:32px;font-weight:700}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid #c9d6ea;border-top-color:var(--blue);border-radius:50%;animation:g 1s linear infinite;vertical-align:-3px}@keyframes g{to{transform:rotate(360deg)}}
+.footer{padding:26px 4%;background:#08265d;color:#e4ebfa;border-top:4px solid #eab435;font-size:13px;line-height:1.65}.footer div{max-width:1100px;margin:auto}.footer strong{color:#ffdc88;display:block}
+@media(max-width:760px){.checkout{grid-template-columns:1fr}.intro{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><div class="navwrap"><a class="brand" href="index.html"><img alt="" src="logo-mielsy.webp"/> <span>Aula <em>Mielsy</em>®</span></a><a class="back" href="index.html#libros">← Volver al catálogo</a></div></header>
+<main>
+<section class="intro"><p class="eyebrow">Compra segura · Central de pagos MIELSY®</p><h1 id="titulo">Cargando…</h1><p id="desc" class="muted"></p></section>
+<div class="plans" id="planes"></div>
+<section class="checkout" hidden id="checkout">
+  <div class="card"><h2 id="coPlan" style="font-size:24px"></h2><p class="price" id="coPrecio"></p>
+    <label class="field">Correo con el que entrarás<input autocomplete="email" id="coEmail" placeholder="correo@ejemplo.com" type="email"/></label>
+    <label class="field">Confirma el correo<input autocomplete="email" id="coEmail2" placeholder="Escríbelo de nuevo" type="email"/></label>
+    <label class="chk"><input id="coTerms" type="checkbox"/><span>Acepto que la licencia es personal, para mi uso y el de mi familia en hasta <b id="coDevs">3</b> dispositivos, y que no compartiré mi acceso ni el contenido.</span></label>
+    <p class="muted">Este correo será tu llave de acceso. Puede ser distinto al de la tarjeta o la cuenta con la que pagas.</p>
+    <p aria-live="polite" class="fb" id="coFb" role="status"></p></div>
+  <div class="card" style="border-top-color:var(--green)">
+    <div class="pay" hidden id="reWrap"><h3>Tarjeta o transferencia · Recurrente</h3><div aria-label="Moneda" class="mon" id="reMon" role="radiogroup"><button data-m="USD" role="radio" type="button"></button><button data-m="GTQ" role="radio" type="button"></button></div>
+      <p class="muted" id="reNota"></p><button class="btn green" id="reBtn" type="button">Pagar con tarjeta o transferencia ›</button></div>
+    <div class="pay" hidden id="ppWrap"><h3>PayPal · dólares</h3><div id="ppBox"></div></div>
+    <p class="muted" style="margin-top:16px">El pago se procesa en una plataforma segura; nunca vemos los datos de tu tarjeta. Tu acceso se activa solo al confirmarse el pago.</p></div>
+</section>
+<section class="card" hidden id="doneBox" style="margin-top:24px"></section>
+</main>
+<footer class="footer"><div><strong>Aviso importante · Información educativa y preventiva</strong>Esta información no sustituye la atención médica ni psicológica, ni constituye ningún tipo de atención médica o psicológica oficial. Los contenidos tienen fines literarios, educativos, informativos y de promoción del bienestar.<br/>© Instituto MIELSY® · Central de pagos MIELSY®</div></footer>
+<script src="config.js"></script>
+<script>
+'use strict';
+const CFG = window.AULA_MIELSY || {}, API = CFG.CENTRAL_API_URL || '';
+const $ = s => document.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) { if (attrs[k] == null) continue; if (k === 'class') e.className = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); } kids.flat().forEach(k => k != null && e.append(k.nodeType ? k : document.createTextNode(k))); return e; };
+async function api(action, data = {}) { if (!API) return { ok: false, error: 'SIN_CENTRAL' }; try { const r = await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ action }, data)) }); return (await r.json()) || { ok: false, error: 'ERROR_INTERNO' }; } catch (e) { return { ok: false, error: 'RED' }; } }
+const ERR = { SIN_CENTRAL: 'La central de pagos todavía no está conectada a esta página.', RED: 'No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.', EMAIL_INVALIDO: 'Revisa el correo: parece incompleto.', PLAN_NO_DISPONIBLE: 'Este plan todavía no está a la venta.', DEMASIADOS_INTENTOS: 'Demasiados intentos. Espera unos minutos.', PAYPAL_NO_RESPONDE: 'PayPal no respondió. Inténtalo de nuevo en un momento.', PASARELA_NO_CONFIGURADA: 'El pago con tarjeta todavía no está disponible.', PASARELA_NO_RESPONDE: 'La plataforma de pago no respondió. Inténtalo de nuevo en un momento.', PEDIDO_NO_ENCONTRADO: 'No encontramos ese pedido. Si se hizo un cargo, escríbenos.', RENOVACION_SIN_LIBRO: 'Este plan es solo para quien ya compró el producto anterior con este mismo correo.', PAGO_NO_COMPLETADO: 'El pago no se completó. No se hizo ningún cargo.', PAGO_NO_VALIDO: 'No pudimos validar el pago. Escríbenos con tu número de recibo.', ERROR_INTERNO: 'Hubo un problema en el servidor. Si se hizo el cargo, tu acceso se activará en unos minutos; si no, escríbenos.' };
+const err = c => ERR[c] || ERR.ERROR_INTERNO;
+const q = new URLSearchParams(location.search);
+let CONF = null, PROD = null, PLAN = null, MONEDA = null;
+const usd = n => 'US$' + (n % 1 ? n.toFixed(2) : n);
+const quetzales = p => Math.ceil(p.precio * (CONF.tipoCambio || 7.8));
+function validar() {
+  const a = $('#coEmail').value.trim().toLowerCase(), b = $('#coEmail2').value.trim().toLowerCase(); let m = '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a)) m = 'Escribe el correo con el que entrarás.'; else if (a !== b) m = 'Los dos correos no coinciden.'; else if (!$('#coTerms').checked) m = 'Acepta los términos de la licencia para continuar.';
+  $('#ppWrap').classList.toggle('lock', !!m); $('#reWrap').classList.toggle('lock', !!m); $('#reBtn').disabled = !!m;
+  $('#coFb').className = 'fb'; $('#coFb').textContent = m || 'Todo listo: elige cómo pagar.'; return !m;
+}
+['#coEmail', '#coEmail2', '#coTerms'].forEach(s => $(s).addEventListener('input', validar));
+function pintarMonedas(p) {
+  if (!MONEDA) MONEDA = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'America/Guatemala'; } catch (e) { return false; } })() ? 'GTQ' : (CONF.recurrenteMoneda || 'USD');
+  const [bu, bq] = $('#reMon').querySelectorAll('button');
+  bu.replaceChildren(usd(p.precio), h('small', {}, 'Pagar en dólares')); bq.replaceChildren('Q' + quetzales(p), h('small', {}, 'Pagar en quetzales'));
+  [bu, bq].forEach(b => { b.setAttribute('aria-checked', String(b.dataset.m === MONEDA)); b.onclick = () => { MONEDA = b.dataset.m; pintarMonedas(p); }; });
+  $('#reNota').textContent = (MONEDA === 'GTQ' ? 'Se cobra Q' + quetzales(p) + '.00' : 'Se cobra US$' + p.precio.toFixed(2)) + ' · Visa, Mastercard o transferencia desde tu banco';
+}
+let ppLoaded = null;
+function cargarPayPal() { if (ppLoaded) return ppLoaded; ppLoaded = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(CONF.paypalClientId) + '&currency=' + (CONF.moneda || 'USD') + '&intent=capture&components=buttons'; s.onload = ok; s.onerror = () => { ppLoaded = null; ko(); }; document.head.append(s); }); return ppLoaded; }
+async function elegir(p) {
+  PLAN = p; document.querySelectorAll('.plans .card').forEach(c => c.classList.toggle('sel', c.dataset.plan === p.codigo));
+  $('#checkout').hidden = false; $('#doneBox').hidden = true;
+  $('#coPlan').textContent = p.nombre; $('#coPrecio').replaceChildren(usd(p.precio), h('small', {}, CONF.recurrente ? ' · o Q' + quetzales(p) : ' USD')); $('#coDevs').textContent = p.dispositivos || 3;
+  $('#reWrap').hidden = !CONF.recurrente; $('#ppWrap').hidden = !CONF.paypalClientId;
+  if (CONF.recurrente) pintarMonedas(p);
+  validar(); $('#checkout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!CONF.paypalClientId || $('#ppBox').dataset.ready) return;
+  $('#ppBox').replaceChildren(h('p', { class: 'muted' }, h('span', { class: 'spin' }), ' Cargando PayPal…'));
+  try { await cargarPayPal(); } catch (e) { $('#ppBox').replaceChildren(h('p', { class: 'fb bad' }, 'No se pudo cargar PayPal. Desactiva el bloqueador de anuncios para este sitio o recarga la página.')); return; }
+  $('#ppBox').replaceChildren(); $('#ppBox').dataset.ready = '1';
+  paypal.Buttons({ style: { layout: 'vertical', shape: 'pill', color: 'gold', label: 'pay' },
+    onClick: (d, a) => validar() ? a.resolve() : a.reject(),
+    createOrder: async () => { const r = await api('crearOrden', { plan: PLAN.codigo, email: $('#coEmail').value.trim().toLowerCase() }); if (!r.ok) { $('#coFb').className = 'fb bad'; $('#coFb').textContent = err(r.error); throw new Error(r.error); } return r.orderID; },
+    onApprove: async d => { $('#coFb').className = 'fb'; $('#coFb').replaceChildren(h('span', { class: 'spin' }), ' Confirmando tu pago y activando tu acceso…');
+      let r = await api('capturarOrden', { orderID: d.orderID }); if (!r.ok && r.error === 'RED') r = await api('capturarOrden', { orderID: d.orderID });
+      if (r.ok) return listo(r.email); if (r.error === 'PAGO_PENDIENTE') return pendiente(r.email || $('#coEmail').value); $('#coFb').className = 'fb bad'; $('#coFb').textContent = err(r.error); },
+    onCancel: () => { $('#coFb').className = 'fb'; $('#coFb').textContent = 'Pago cancelado. No se hizo ningún cargo.'; },
+    onError: () => { $('#coFb').className = 'fb bad'; $('#coFb').textContent = 'PayPal no pudo completar la operación. No se hizo ningún cargo; inténtalo de nuevo.'; } }).render('#ppBox');
+}
+$('#reBtn').onclick = async () => {
+  if (!validar()) return; $('#reBtn').disabled = true; $('#coFb').className = 'fb'; $('#coFb').replaceChildren(h('span', { class: 'spin' }), ' Abriendo el pago seguro…');
+  const r = await api('crearCheckout', { plan: PLAN.codigo, email: $('#coEmail').value.trim().toLowerCase(), moneda: MONEDA || 'USD' });
+  if (!r.ok) { $('#reBtn').disabled = false; $('#coFb').className = 'fb bad'; $('#coFb').textContent = err(r.error); return; }
+  location.href = r.url;
+};
+function mostrar(...nodos) { $('#checkout').hidden = true; const d = $('#doneBox'); d.hidden = false; d.replaceChildren(h('div', { class: 'done' }, ...nodos)); d.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+function listo(email) {
+  const acc = (PROD && PROD.urlAcceso) || 'index.html#biblioteca', link = acc.includes('#') ? acc : acc + (acc.includes('?') ? '&' : '?') + 'email=' + encodeURIComponent(email);
+  mostrar(h('div', { class: 'big' }, '✓'), h('h2', {}, '¡Gracias! Tu acceso está activo'), h('p', {}, 'Enviamos un correo de bienvenida a ', h('b', {}, email), '. Para entrar te pediremos un código que llegará a ese mismo correo.'),
+    h('a', { class: 'btn gold', href: link }, (PROD && PROD.boton) || 'Entrar ›'));
+}
+function pendiente(email, banco) { mostrar(h('div', { class: 'big', style: 'background:#fff5dc;color:#9b6500' }, '…'), h('h2', {}, 'Tu pago está en revisión'), h('p', {}, (banco ? 'Si pagaste por transferencia, puede tardar un poco. ' : 'La plataforma de pago está revisando tu pago. ') + 'Cuando se confirme, recibirás el correo de bienvenida en ', h('b', {}, email), '. No necesitas pagar de nuevo.')); }
+async function revisarRegreso() {
+  if (q.get('pago') === 'cancelado') { history.replaceState(null, '', location.pathname + (PROD ? '?producto=' + PROD.producto : '')); mostrar(h('h2', {}, 'Pago cancelado'), h('p', {}, 'No se hizo ningún cargo. Puedes intentarlo de nuevo cuando quieras.')); return true; }
+  if (q.get('pago') !== 'ok' || !q.get('ped')) return false;
+  const ped = q.get('ped'); mostrar(h('div', { class: 'big' }, h('span', { class: 'spin' })), h('h2', {}, 'Confirmando tu pago…'), h('p', {}, 'Un momento: estamos activando tu acceso.'));
+  let r; for (let i = 0; i < 8; i++) { r = await api('verificarPago', { ped }); if (r.ok) break; if (!['PAGO_PENDIENTE', 'RED', 'PASARELA_NO_RESPONDE'].includes(r.error)) break; await new Promise(ok => setTimeout(ok, 3000)); }
+  history.replaceState(null, '', location.pathname + (PROD ? '?producto=' + PROD.producto : ''));
+  if (r.ok) listo(r.email); else if (r.error === 'PAGO_PENDIENTE') pendiente(r.email || 'tu correo', true); else mostrar(h('h2', {}, 'No pudimos confirmar el pago'), h('p', { class: 'fb bad' }, err(r.error)));
+  return true;
+}
+(async function inicio() {
+  const r = await api('config');
+  if (!r.ok) { $('#titulo').textContent = 'Compra no disponible'; $('#desc').textContent = err(r.error); return; }
+  CONF = r;
+  const planQ = (q.get('plan') || '').toUpperCase(), prodQ = (q.get('producto') || '').toUpperCase();
+  const planDirecto = planQ && r.planes.find(p => p.codigo === planQ);
+  const prodId = prodQ || (planDirecto && planDirecto.producto) || '';
+  PROD = (r.productos || []).find(x => x.producto === prodId) || null;
+  if (await revisarRegreso()) { $('#titulo').textContent = PROD ? PROD.nombre : 'Tu compra'; return; }
+  if (!PROD || !PROD.activo) { $('#titulo').textContent = 'Producto no disponible'; $('#desc').textContent = 'Este producto todavía no está a la venta. Vuelve al catálogo para ver los disponibles.'; return; }
+  $('#titulo').textContent = PROD.nombre; $('#desc').textContent = PROD.descripcion || ''; document.title = 'Comprar ' + PROD.nombre + ' · Aula Mielsy®';
+  const ps = r.planes.filter(p => p.producto === PROD.producto && p.aLaVenta && p.precio > 0);
+  if (!ps.length) { $('#desc').textContent = 'Los planes de este producto se publicarán pronto.'; return; }
+  $('#planes').replaceChildren(...ps.map(p => h('article', { class: 'card', 'data-plan': p.codigo }, h('h3', {}, p.nombre), h('p', { class: 'price' }, usd(p.precio), h('small', {}, r.recurrente ? ' · o Q' + quetzales(p) : ' USD')),
+    h('p', { class: 'muted' }, p.descripcion || ''), p.vigenciaMeses ? h('p', { class: 'muted' }, 'Vigencia: ' + p.vigenciaMeses + ' meses') : null, h('button', { class: 'btn blue', type: 'button', onclick: () => elegir(p) }, 'Elegir este plan ›'))));
+  if (planDirecto && planDirecto.aLaVenta) elegir(planDirecto);
+})();
+</script></body></html>
