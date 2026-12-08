@@ -1,0 +1,113 @@
+/* Colección 13 Volúmenes · Fábulas MIELSY® — texturas y estilo comunes
+   Pergamino (páginas e instrucciones) · Nácar (IEBI y resultados) · Madera (estante) · Manuscrito iluminado (experiencias)
+   Todas las texturas se dibujan con CSS y SVG: no hay imágenes de fondo que descargar. */
+:root{
+  --navy:#09275d;--blue:#3b6b93;--gold:#cf9e4a;--gold-d:#9c6f22;--lav:#b6adcb;--green:#5e7f37;
+  --ink:#3a2a14;--ink2:#5b4630;--paper:#f3e6cb;--paper2:#ead8b2;--wine:#8e2430;
+  --serif:Georgia,'Iowan Old Style','Palatino Linotype',Palatino,serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --r:18px;--sombra:0 18px 40px -18px rgba(58,38,10,.55),0 2px 6px rgba(58,38,10,.18);
+  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .08 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibras:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .05' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --vetas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='5' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .08 0 0 0 0 .02 0 0 0 .75 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.55;font-size:17px;
+  background:#e9dcc0;background-image:var(--grano),var(--fibras),radial-gradient(120% 80% at 50% 0%,#f6ecd6 0%,#e7d4ac 70%,#d8bf8e 100%);background-attachment:fixed}
+img{max-width:100%;display:block}
+a{color:var(--navy)}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:.005em;color:#2c1d08}
+h1{font-size:clamp(30px,4.6vw,56px);line-height:1.08;margin:.2em 0}
+h2{font-size:clamp(24px,3vw,36px);line-height:1.15;margin:.2em 0 .4em}
+h3{font-size:1.2rem;margin:.2em 0 .3em}
+.envoltura{max-width:1180px;margin:0 auto;padding:0 18px}
+.oculto{display:none!important}
+.dim{font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--c,#5e7f37);margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* ---------- Pergamino: papel con fibras, bordes rasgados y viñeta ---------- */
+.pergamino{position:relative;padding:clamp(22px,4vw,44px);color:var(--ink);isolation:isolate}
+.pergamino::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:6px;
+  background-color:var(--paper);background-image:var(--grano),var(--fibras),
+  radial-gradient(130% 100% at 50% 50%,rgba(255,250,235,.9) 35%,rgba(205,160,90,.35) 85%,rgba(140,90,30,.55) 100%);
+  filter:url(#rasgado);box-shadow:var(--sombra)}
+.pergamino.sin-rasgar::before{filter:none;border-radius:var(--r)}
+.sello{position:absolute;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#f7d9c4;font-family:var(--serif);font-size:24px;
+  background:radial-gradient(circle at 35% 30%,#c4473f,#8e2430 55%,#5b1219 100%);box-shadow:inset 0 -4px 8px rgba(0,0,0,.35),inset 0 3px 6px rgba(255,255,255,.25),0 6px 12px rgba(80,10,10,.35)}
+.sello::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px dashed rgba(255,220,200,.35)}
+
+/* ---------- Nácar: iridiscente para el IEBI y los resultados ---------- */
+.nacar{position:relative;border-radius:26px;padding:clamp(22px,4vw,40px);overflow:hidden;isolation:isolate;color:#2b2140;
+  background:linear-gradient(135deg,#fbf6ff 0%,#efe4fb 30%,#e2f0fb 55%,#fbe9f1 80%,#f8f2ff 100%);
+  box-shadow:0 20px 50px -22px rgba(80,40,120,.55),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.6)}
+.nacar::before{content:"";position:absolute;inset:-40%;z-index:-1;opacity:.55;
+  background:conic-gradient(from 0deg,#ffd6e8,#d9c8ff,#c4ecff,#d6ffe9,#fff1c9,#ffd6e8);filter:blur(40px);animation:nacar 18s linear infinite}
+.nacar::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 48%,transparent 60%);
+  transform:translateX(-60%);animation:brillo 7s ease-in-out infinite}
+@keyframes nacar{to{transform:rotate(360deg)}}
+@keyframes brillo{0%,55%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+
+/* ---------- Madera tallada: el estante de los 13 volúmenes ---------- */
+.madera{position:relative;border-radius:22px;padding:clamp(18px,3vw,34px);color:#f6e7cc;isolation:isolate;
+  background-color:#6b3d1d;background-image:var(--vetas),linear-gradient(180deg,#8a5428,#5c3217 60%,#4a2611);
+  box-shadow:inset 0 2px 0 rgba(255,220,170,.25),inset 0 -10px 30px rgba(0,0,0,.35),0 24px 50px -24px rgba(40,20,5,.8)}
+.madera h2,.madera h3{color:#fbe8c6;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+.repisa{height:18px;margin:-4px -10px 26px;border-radius:6px;background-image:var(--vetas),linear-gradient(180deg,#9b6330,#5a3016);
+  box-shadow:0 10px 18px -6px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,170,.35)}
+
+/* ---------- Manuscrito iluminado: experiencias y actividades ---------- */
+.iluminado{position:relative;border-radius:14px;padding:clamp(20px,3.5vw,36px);background-color:#fbf3df;background-image:var(--grano);
+  border:3px double var(--gold);box-shadow:0 0 0 6px #fbf3df,0 0 0 8px rgba(156,111,34,.55),var(--sombra)}
+.iluminado::before,.iluminado::after{content:"";position:absolute;width:54px;height:54px;pointer-events:none;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23b8862e' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 56V18Q4 4 18 4h38'/%3E%3Cpath d='M12 48q2-22 22-34' opacity='.7'/%3E%3Ccircle cx='18' cy='18' r='5' fill='%23cf9e4a'/%3E%3Cpath d='M28 10q6 4 2 10M10 28q4 6 10 2' /%3E%3C/g%3E%3C/svg%3E")}
+.iluminado::before{top:6px;left:6px}
+.iluminado::after{bottom:6px;right:6px;transform:rotate(180deg)}
+.capitular::first-letter{float:left;font-family:var(--serif);font-size:3.4em;line-height:.85;padding:.06em .1em 0 0;color:var(--wine);
+  text-shadow:1px 1px 0 #e8c27a,2px 2px 0 rgba(0,0,0,.15)}
+
+/* ---------- Botones con relieve ---------- */
+.btn{--c1:#e9c27a;--c2:#b8862e;--tx:#2a1a04;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;
+  font:700 16px/1.1 var(--sans);color:var(--tx);text-decoration:none;background:linear-gradient(180deg,var(--c1),var(--c2));
+  box-shadow:0 2px 0 rgba(255,255,255,.55) inset,0 -3px 0 rgba(0,0,0,.18) inset,0 8px 16px -8px rgba(80,50,10,.8);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -1px 0 rgba(0,0,0,.2) inset,0 3px 8px -4px rgba(80,50,10,.8)}
+.btn.azul{--c1:#3f74b3;--c2:#09275d;--tx:#fff}
+.btn.verde{--c1:#86a85a;--c2:#4c6b2b;--tx:#fff}
+.btn.vino{--c1:#b6404a;--c2:#7a1d27;--tx:#fff}
+.btn.claro{--c1:#fffaf0;--c2:#efe1c2;--tx:#3a2a14}
+.btn.chico{min-height:38px;padding:7px 14px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.enlace{background:none;border:0;padding:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit}
+
+/* ---------- Fénix MIELSY: la voz que acompaña ---------- */
+.fenix{display:flex;gap:14px;align-items:flex-start;margin:14px 0}
+.fenix .ave{flex:0 0 54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:28px;
+  background:radial-gradient(circle at 35% 30%,#ffe9b8,#f0b44c 60%,#b8641a);box-shadow:0 6px 14px -6px rgba(150,80,10,.9),inset 0 2px 0 rgba(255,255,255,.6)}
+.fenix .globo{position:relative;background:#fffaf0;border:1px solid rgba(184,134,46,.45);border-radius:16px;padding:10px 14px;font-family:var(--serif);font-style:italic;color:#4a3410;box-shadow:0 6px 14px -10px rgba(80,50,10,.6)}
+.fenix .globo::before{content:"";position:absolute;left:-8px;top:18px;width:14px;height:14px;background:#fffaf0;border-left:1px solid rgba(184,134,46,.45);border-bottom:1px solid rgba(184,134,46,.45);transform:rotate(45deg)}
+
+/* ---------- Barra superior y sonido ---------- */
+.barra{position:sticky;top:0;z-index:30;backdrop-filter:blur(8px);background:rgba(250,242,224,.82);border-bottom:1px solid rgba(156,111,34,.3)}
+.barra .envoltura{display:flex;align-items:center;gap:12px;min-height:60px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#2c1d08;font-family:var(--serif);font-weight:700}
+.marca img{width:38px;height:38px;border-radius:50%}
+.barra nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.barra nav a,.barra nav button{font:600 15px var(--sans);color:#3a2a14;text-decoration:none;padding:8px 10px;border-radius:10px;background:none;border:0;cursor:pointer}
+.barra nav a:hover,.barra nav button:hover{background:rgba(207,158,74,.18)}
+.sonido[aria-pressed=true]{background:rgba(94,127,55,.18)!important}
+@media (max-width:760px){.barra nav .opc{display:none}}
+@media (max-width:600px){.marca span{display:none}.barra nav{flex-wrap:nowrap;gap:0}.barra nav a,.barra nav button{padding:6px 8px;font-size:14px;white-space:nowrap}}
+
+/* ---------- Avisos y formularios ---------- */
+.aviso{border-radius:12px;padding:10px 14px;background:#fff6dd;border:1px solid #e6c77c;color:#5b4206;font-size:15px}
+.aviso.mal{background:#fde8e8;border-color:#e3a0a0;color:#7b1f1f}
+.aviso.bien{background:#eaf4df;border-color:#a9c98b;color:#2f4d14}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=email],input[type=text],input[type=number],textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #cdb68a;background:#fffdf7;font:inherit;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.girando{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:gira .8s linear infinite;vertical-align:-3px}
+@keyframes gira{to{transform:rotate(360deg)}}
+.pie{margin:60px 0 0;padding:26px 0 40px;font-size:14px;color:#5b4630;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

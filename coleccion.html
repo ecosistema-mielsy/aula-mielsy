@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volúmenes de las 13 dimensiones del bienestar · Fábulas MIELSY®</title>
+<meta name="description" content="Haz gratis tu evaluación IEBI-M13, descubre tus 3 dimensiones prioritarias y elige el volumen de Fábulas MIELSY® que necesitas. US$2 cada uno.">
+<link rel="icon" href="logo-mielsy.webp">
+<link rel="stylesheet" href="coleccion-estilo.css">
+<style>
+section{margin:56px 0}
+.heroe{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;margin-top:30px}
+.heroe .lema{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:#5b4630}
+.abanico{position:relative;height:420px}
+.abanico img{position:absolute;width:46%;border-radius:6px;box-shadow:0 26px 40px -20px rgba(40,20,5,.85);transition:transform .4s}
+.abanico img:nth-child(1){left:2%;top:40px;transform:rotate(-12deg)}
+.abanico img:nth-child(2){left:27%;top:0;z-index:2;transform:rotate(-2deg)}
+.abanico img:nth-child(3){left:52%;top:34px;transform:rotate(10deg)}
+.abanico:hover img:nth-child(1){transform:rotate(-16deg) translateX(-10px)}
+.abanico:hover img:nth-child(3){transform:rotate(14deg) translateX(10px)}
+.camino{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:paso}
+.paso{position:relative;padding:26px 18px 20px}
+.paso .numero{position:absolute;top:-18px;left:18px}
+.paso h3{margin-top:14px}
+.uso{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.uso ol,.uso ul{padding-left:1.2em;margin:.4em 0}
+.uso li{margin:.35em 0}
+details{background:rgba(255,250,240,.7);border:1px solid rgba(184,134,46,.35);border-radius:14px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+.iebi{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+.medallon{width:min(100%,320px);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;text-align:center;padding:30px;
+  background:conic-gradient(from 0deg,#5e7f37,#3b6b93,#c4473f,#7b5aa6,#e9a23b,#9b6f4a,#cf9e4a,#e58fb0,#d6437a,#2b8c8c,#c46a3a,#4e9a3a,#2f7fc1,#5e7f37);box-shadow:0 20px 50px -20px rgba(60,30,90,.7)}
+.medallon div{width:72%;aspect-ratio:1;border-radius:50%;background:#fbf6ff;display:grid;place-items:center;padding:16px;font-family:var(--serif);font-size:1.1rem;box-shadow:inset 0 0 20px rgba(120,80,160,.25)}
+.prioridades{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.prio{position:relative;border-radius:18px;padding:18px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 30px -18px rgba(60,30,90,.6);display:grid;gap:10px;align-content:start}
+.prio .orden{position:absolute;top:-14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--sans);color:#fff;background:#3b2a6b}
+.prio img{width:120px;border-radius:5px;box-shadow:0 12px 20px -12px rgba(40,20,5,.8)}
+.zona{display:inline-block;border-radius:999px;padding:3px 10px;font:700 12px var(--sans);color:#fff}
+.estante{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 20px}
+.libro{display:grid;gap:8px;align-content:start;text-align:center}
+.libro .lomo{position:relative;perspective:900px}
+.libro .lomo img{width:100%;aspect-ratio:3/4.2;object-fit:cover;border-radius:3px 8px 8px 3px;transform:rotateY(-14deg);transform-origin:left center;transition:transform .35s;
+  box-shadow:-6px 0 0 -2px rgba(0,0,0,.35),14px 18px 26px -14px rgba(0,0,0,.85)}
+.libro:hover .lomo img{transform:rotateY(-4deg) translateY(-6px)}
+.libro .cinta{position:absolute;top:10px;left:-6px;z-index:2;background:linear-gradient(180deg,#c4473f,#8e2430);color:#fff;font:800 12px var(--sans);padding:4px 10px 4px 12px;border-radius:2px 6px 6px 2px;box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.libro .dimn{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#f0cf91}
+.libro h3{font-size:1.02rem;color:#fff6e4;margin:0}
+.libro .acc{display:grid;gap:6px}
+.libro .precio{font:700 14px var(--sans);color:#fbe8c6}
+.para-ti .lomo img{box-shadow:0 0 0 4px #f0cf91,-6px 0 0 -2px rgba(0,0,0,.35),14px 18px 26px -14px rgba(0,0,0,.85)}
+#resultado:focus{outline:none}
+.mas{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+@media (max-width:900px){.heroe,.iebi,.uso{grid-template-columns:1fr}.camino{grid-template-columns:1fr 1fr}.prioridades{grid-template-columns:1fr}.abanico{height:330px}}
+@media (max-width:520px){.camino{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rasgado"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="9"/></filter></svg>
+<header class="barra"><div class="envoltura">
+  <a class="marca" href="index.html"><img src="logo-mielsy.webp" alt=""><span>Aula MIELSY®</span></a>
+  <nav>
+    <a class="opc" href="#como">Cómo usarlos</a>
+    <a href="#iebi">IEBI-M13 gratis</a>
+    <a href="#estante">Los 13 volúmenes</a>
+    <button class="sonido" type="button" aria-pressed="false" title="Lluvia suave y un acorde que respira">🎵 Sonido</button>
+  </nav>
+</div></header>
+
+<main class="envoltura">
+  <section class="heroe" aria-labelledby="t1">
+    <div class="pergamino">
+      <p class="dim" style="font:700 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8e2430">Colección interactiva · Editorial MIELSY</p>
+      <h1 id="t1">Volúmenes de las 13 dimensiones del bienestar</h1>
+      <p class="lema">Trece libros, una fábula para cada día. Empieza por mirarte: tu resultado te dirá qué volumen abrir primero.</p>
+      <div class="fenix"><div class="ave" aria-hidden="true">🕊️</div><p class="globo">Soy Fénix MIELSY. Antes de elegir un libro, detente un momento. ¿Qué parte de tu vida pide hoy un poco más de cuidado? Vamos a descubrirlo juntos.</p></div>
+      <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn vino" href="#iebi">Empezar por mirarme · gratis</a><a class="btn claro" href="#estante">Ver los 13 volúmenes</a></p>
+    </div>
+    <div class="abanico" id="abanico" aria-hidden="true"></div>
+  </section>
+
+  <section id="como" aria-labelledby="t2">
+    <h2 id="t2">Cómo comprar y usar estos volúmenes para un mejor resultado</h2>
+    <div class="camino">
+      <div class="paso pergamino sin-rasgar"><span class="sello numero">1</span><h3>Mírate gratis</h3><p>Responde el IEBI-M13 (15 a 20 minutos). Es gratis y confidencial.</p></div>
+      <div class="paso pergamino sin-rasgar"><span class="sello numero">2</span><h3>Descubre tus 3 prioridades</h3><p>Al terminar vuelves aquí y ves en pantalla las 3 dimensiones que más necesitan cuidado.</p></div>
+      <div class="paso pergamino sin-rasgar"><span class="sello numero">3</span><h3>Explora gratis</h3><p>Abre la muestra del volumen: el día 1, una experiencia interactiva completa y la Actividad MIELSY.</p></div>
+      <div class="paso pergamino sin-rasgar"><span class="sello numero">4</span><h3>Compra el tuyo</h3><p>Cada volumen se compra por separado: <b id="precio-paso">US$2</b>. Es tuyo de por vida.</p></div>
+    </div>
+    <div class="uso" style="margin-top:26px">
+      <div class="iluminado">
+        <h3>Para vivirlo mejor</h3>
+        <p class="capitular">Cada fábula es un pequeño ritual: se lee, se siente y se lleva a la vida. Así le sacas más provecho:</p>
+        <ol>
+          <li><b>Una fábula por día.</b> Cada volumen trae 28 fábulas: cuatro semanas de acompañamiento.</li>
+          <li><b>Respira antes de leer.</b> Usa el botón «Respira antes de leer» y, si quieres, el sonido ambiente.</li>
+          <li><b>Lee despacio, en voz alta si puedes.</b> Después lee el Mensaje MIELSY y la reescritura narrativa.</li>
+          <li><b>Escribe sobre la página.</b> Con el lápiz y el resaltador del lector, como en un libro de papel.</li>
+          <li><b>Haz la experiencia de la semana</b> y la Actividad MIELSY de tu dimensión.</li>
+          <li><b>Vuelve a mirarte.</b> Al terminar los 28 días, repite el IEBI-M13 y elige tu siguiente volumen.</li>
+        </ol>
+      </div>
+      <div>
+        <details open><summary>¿Cómo se paga?</summary><p>Con tarjeta o transferencia en Guatemala (Recurrente), en dólares o quetzales, o con PayPal desde cualquier país. Precio: <b id="precio-faq">US$2 · Q16</b> por volumen, pago único, sin suscripción.</p></details>
+        <details><summary>¿Cómo entro después de pagar?</summary><p>Te llega un correo con el botón para abrir tu volumen. Para entrar solo necesitas tu correo: te enviamos un código de un solo uso. Funciona en hasta 3 dispositivos.</p></details>
+        <details><summary>¿Puedo comprar varios?</summary><p>Sí. Cada volumen se compra por separado y todos quedan en la misma cuenta (tu correo). Empieza por tu primera prioridad.</p></details>
+        <details><summary>¿Y si quiero todas las dimensiones?</summary><p>El libro <a href="index.html#libro-fabulas365">365 Fábulas MIELSY®</a> reúne una fábula para cada día del año en las 13 dimensiones.</p></details>
+        <details><summary>¿El IEBI-M13 reemplaza una consulta?</summary><p>No. Es una evaluación educativa y preventiva del bienestar. Si estás en crisis o en peligro, llama a los servicios de emergencia de tu país.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="iebi" aria-labelledby="t3">
+    <div class="nacar">
+      <div class="iebi">
+        <div>
+          <p style="font:700 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6b4c9a">Paso 1 · gratis</p>
+          <h2 id="t3">IEBI-M13: vuelve a mirarte</h2>
+          <p>55 preguntas sobre cómo el estrés toca 13 dimensiones de tu vida. Tus respuestas son confidenciales. Al terminar vuelves a esta página y ves tus 3 dimensiones con mayor prioridad, con el volumen que corresponde a cada una.</p>
+          <p style="font-size:15px">Solo usamos tu correo para verificar que eres tú. No enviamos informe por correo.</p>
+          <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn azul" id="ir-iebi" href="#">Hacer mi IEBI-M13 gratis</a></p>
+        </div>
+        <div class="medallon" aria-hidden="true"><div>13 dimensiones,<br>un solo bienestar</div></div>
+      </div>
+      <div id="resultado" class="oculto" style="margin-top:30px" tabindex="-1"></div>
+    </div>
+  </section>
+
+  <section id="estante" aria-labelledby="t4">
+    <div class="madera">
+      <h2 id="t4">Los 13 volúmenes</h2>
+      <p style="color:#f3dfbd">Cada uno, <b id="precio-est">US$2</b>. Explora gratis antes de decidir.</p>
+      <div class="repisa"></div>
+      <div class="estante" id="libros"></div>
+      <div class="repisa" style="margin-top:26px;margin-bottom:0"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t5">
+    <div class="pergamino mas">
+      <div style="flex:1 1 320px"><h2 id="t5">¿Ya compraste un volumen?</h2><p>Ábrelo con tu correo. Si compraste varios, todos están en la misma cuenta.</p></div>
+      <div style="flex:1 1 320px" id="cuenta"></div>
+    </div>
+  </section>
+</main>
+<p class="pie">Instituto MIELSY® · Editorial MIELSY · Guatemala · <a href="index.html">Volver al Aula MIELSY</a><br>Recurso educativo y de bienestar: no sustituye la atención profesional de salud.</p>
+
+<script src="config.js"></script>
+<script src="coleccion-datos.js"></script>
+<script src="coleccion-comun.js"></script>
+<script>
+(function () {
+'use strict';
+const C = window.COL13, h = C.h, $ = C.$;
+const precio = 'US$' + C.PRECIO_USD + ' · Q' + C.precioQ();
+['#precio-paso', '#precio-faq', '#precio-est'].forEach(s => $(s).textContent = precio);
+$('#ir-iebi').href = C.IEBI_URL;
+$('#ir-iebi').onclick = () => C.registrar('clic', 'COLECCION13', 'coleccion', 'iebi');
+const portada = v => C.ASSETS + 'v' + String(v.n).padStart(2, '0') + '/portada.webp';
+$('#abanico').append(...[3, 1, 10].map(n => h('img', { src: portada(C.vol(n)), alt: '' })));
+
+/* ---------- resultado del IEBI ---------- */
+function pintarResultado() {
+  const r = C.resultado(), box = $('#resultado');
+  if (!r || !Array.isArray(r.prioridades) || !r.prioridades.length) { box.classList.add('oculto'); return []; }
+  const fecha = new Date(r.fecha);
+  box.classList.remove('oculto');
+  box.replaceChildren(
+    h('h2', {}, 'Tus 3 dimensiones con mayor prioridad'),
+    h('div', { class: 'fenix' }, h('div', { class: 'ave', 'aria-hidden': 'true' }, '🕊️'), h('p', { class: 'globo' }, 'Gracias por mirarte con honestidad. Estas tres dimensiones piden cuidado primero. Empieza por la número 1: un volumen, una fábula por día.')),
+    h('div', { class: 'prioridades' }, r.prioridades.slice(0, 3).map((d, k) => {
+      const v = C.vol(d), z = C.ZONA[(r.zD || [])[d - 1]] || C.ZONA.A;
+      return h('div', { class: 'prio' }, h('span', { class: 'orden' }, String(k + 1)),
+        h('div', { style: 'display:flex;gap:14px;align-items:center' }, h('img', { src: portada(v), alt: 'Portada del ' + v.titulo }),
+          h('div', {}, h('p', { style: 'margin:0;font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#6b4c9a' }, 'D' + d + ' · ' + v.dim),
+            h('h3', {}, v.titulo), h('span', { class: 'zona', style: 'background:' + z.c }, z.n + ' · ' + z.t),
+            r.D ? h('p', { style: 'margin:6px 0 0;font-size:14px' }, 'Puntaje ' + r.D[d - 1] + ' de 20 (más alto = más estrés)') : null)),
+        h('div', { style: 'display:grid;gap:8px' },
+          h('a', { class: 'btn verde chico', href: C.LECTOR(d), onclick: () => C.registrar('clic', 'VOL' + String(d).padStart(2, '0'), 'coleccion', 'muestra-resultado') }, 'Explorar gratis'),
+          h('a', { class: 'btn vino chico', href: C.COMPRAR(d), onclick: () => C.registrar('clic', 'VOL' + String(d).padStart(2, '0'), 'coleccion', 'comprar-resultado') }, 'Comprar · ' + precio)));
+    })),
+    r.plan && r.plan.nombre ? h('div', { class: 'iluminado', style: 'margin-top:26px' },
+      h('h3', {}, 'Tu plan MIELSY de 30 días sugerido'),
+      h('p', {}, 'Según tu resultado, el plan que mejor te acompaña es ', h('b', {}, r.plan.nombre), '. No está incluido en la evaluación gratuita: si lo quieres, lo obtienes aparte. Incluye una nueva evaluación IEBI-M13, el plan día a día en Mi Plan MIELSY y la reevaluación del día 30.'),
+      h('p', {}, h('a', { class: 'btn azul chico', href: r.comprarPlanUrl || C.IEBI_PAGO_URL, onclick: () => C.registrar('clic', 'IEBI', 'coleccion', 'plan-30-dias') }, 'Quiero mi plan de 30 días'))) : null,
+    h('p', { style: 'font-size:14px;margin-top:16px' }, 'Evaluación del ' + fecha.toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) + '. Este resultado se guarda solo en este dispositivo. ',
+      h('a', { href: C.IEBI_URL }, 'Repetir mi evaluación'), ' · ',
+      h('button', { class: 'enlace', type: 'button', onclick: () => { C.LS.del('mielsy.coleccion.resultado'); pintarResultado(); pintarEstante(); } }, 'Borrar este resultado')),
+    h('p', { style: 'font-size:13px' }, 'El IEBI-M13 es una evaluación educativa y preventiva: no sustituye la atención médica o psicológica. Si estás en crisis o en peligro, llama a los servicios de emergencia de tu país.'));
+  return r.prioridades.slice(0, 3);
+}
+
+/* ---------- estante ---------- */
+function pintarEstante() {
+  const r = C.resultado(), prio = r && r.prioridades ? r.prioridades.slice(0, 3) : [];
+  $('#libros').replaceChildren(...C.VOLS.map(v => {
+    const k = prio.indexOf(v.n), suyo = C.tieneVolumen(v.n);
+    return h('article', { class: 'libro' + (k > -1 ? ' para-ti' : '') },
+      h('a', { class: 'lomo', href: C.LECTOR(v.n), 'aria-label': 'Explorar ' + v.titulo }, k > -1 ? h('span', { class: 'cinta' }, 'Para ti · ' + (k + 1)) : null, h('img', { src: portada(v), alt: 'Portada del ' + v.titulo, loading: 'lazy' })),
+      h('p', { class: 'dimn' }, 'Volumen ' + v.n + ' · ' + v.dim), h('h3', {}, v.titulo),
+      h('p', { style: 'margin:0;font-family:var(--serif);font-style:italic;color:#f3dfbd;font-size:14px' }, v.frase),
+      h('div', { class: 'acc' }, suyo ? h('a', { class: 'btn verde chico', href: C.LECTOR(v.n) }, '✓ Abrir mi volumen')
+        : [h('a', { class: 'btn claro chico', href: C.LECTOR(v.n), onclick: () => C.registrar('clic', 'VOL' + String(v.n).padStart(2, '0'), 'coleccion', 'muestra') }, 'Explorar gratis'),
+           h('a', { class: 'btn vino chico', href: C.COMPRAR(v.n), onclick: () => C.registrar('clic', 'VOL' + String(v.n).padStart(2, '0'), 'coleccion', 'comprar') }, 'Comprar · ' + precio)]));
+  }));
+}
+
+/* ---------- cuenta ---------- */
+function pintarCuenta() {
+  const s = C.sesion(), box = $('#cuenta');
+  if (!s) { box.replaceChildren(C.formAcceso(() => { pintarCuenta(); pintarEstante(); })); return; }
+  const mios = C.VOLS.filter(v => C.tieneVolumen(v.n));
+  box.replaceChildren(h('p', {}, 'Entraste como ', h('b', {}, s.email), '.'),
+    mios.length ? h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px' }, mios.map(v => h('a', { class: 'btn verde chico', href: C.LECTOR(v.n) }, 'Volumen ' + v.n + ' · ' + v.dim)))
+      : h('p', { class: 'aviso' }, 'Tu cuenta todavía no tiene volúmenes de esta colección.'),
+    h('p', {}, h('button', { class: 'enlace', type: 'button', onclick: async () => { await C.salir(); pintarCuenta(); pintarEstante(); } }, 'Salir')));
+}
+
+const bs = document.querySelector('.sonido'); bs.onclick = () => C.sonido.alternar(bs);
+if (C.REVISION) {   // vista de revisión: botón para ver un resultado de ejemplo sin el servidor
+  $('#ir-iebi').after(h('button', { class: 'btn claro', type: 'button', onclick: () => {
+    C.LS.set('mielsy.coleccion.resultado', { fecha: new Date().toISOString(), prioridades: [3, 7, 13], D: [10, 12, 17, 9, 8, 11, 16, 10, 9, 11, 8, 9, 15], zD: ['A', 'A', 'R', 'V', 'V', 'A', 'R', 'A', 'V', 'A', 'V', 'V', 'A'], zona: 'A',
+      plan: { plan: 'AB', nombre: 'Plan 30 días · Variables A+B · Colapso Sistémico' }, comprarPlanUrl: C.IEBI_PAGO_URL });
+    pintarResultado(); pintarEstante(); $('#resultado').scrollIntoView({ behavior: 'smooth' }); } }, 'Ver un resultado de ejemplo'));
+  document.querySelector('main').prepend(h('p', { class: 'aviso', style: 'margin-top:16px' }, 'Vista de revisión: los 13 volúmenes se abren completos y sin compra. Los botones de compra y el IEBI llevan a las páginas reales, que funcionarán después de instalar.'));
+}
+pintarResultado(); pintarEstante(); pintarCuenta();
+if (C.sesion()) C.refrescarCuenta().then(() => { pintarEstante(); pintarCuenta(); });
+if (location.hash === '#resultado' && C.resultado()) setTimeout(() => { const el = $('#resultado'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.focus({ preventScroll: true }); C.sonido.campana(784); }, 300);
+if (location.hash === '#planes') setTimeout(() => $('#estante').scrollIntoView({ behavior: 'smooth' }), 200);
+C.registrar('visita', 'COLECCION13', 'coleccion');
+})();
+</script>
+</body>
+</html>

@@ -25,6 +25,17 @@ window.AULA_MIELSY = {
       portada: 'portada-365-fabulas.webp',
       muestra: 'https://ecosistema-mielsy.github.io/fabulas365/app.html?demo',
       usaPreciosTienda: true
+    },
+    {
+      id: 'coleccion13',
+      titulo: 'Colección 13 Volúmenes · Fábulas MIELSY®',
+      etiqueta: '13 libros digitales · US$2 cada uno',
+      descripcion: 'Un volumen para cada dimensión del bienestar. Empieza gratis con el IEBI-M13: tu resultado te dice qué volumen abrir primero.',
+      isbn: '',
+      portada: 'https://ecosistema-mielsy.github.io/coleccion13/v01/portada.webp',
+      muestra: 'coleccion.html',
+      lector: 'coleccion.html#estante',
+      tienda: 'coleccion.html'   // «Comprar» lleva al estante de la colección: cada volumen se compra por separado
     }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
     ,{
