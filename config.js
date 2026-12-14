@@ -2,7 +2,7 @@
    API_URL es la MISMA dirección del servidor de la tienda de 365 Fábulas (no se cambia nada de los pagos). */
 window.AULA_MIELSY = {
   CENTRAL_API_URL: 'https://script.google.com/macros/s/AKfycby2aHTFEx3BG7csPexzW5NVwz3Tx2Zuj8kMgnrF6YHk-_S8EYxJcY14oEw_WRi00UZE/exec', // dirección /exec de la CENTRAL DE PAGOS (se pega cuando esté instalada). Sirve a comprar.html
-  API_URL: 'https://script.google.com/macros/s/AKfycbyjxgtelueHv-_bLwB4vpDvQO5W7nEZkCr-SOAECp9wVPgKfingmFrpuKVz8F9ACqKQ/exec',
+  API_URL: 'https://script.google.com/macros/s/AKfycby2aHTFEx3BG7csPexzW5NVwz3Tx2Zuj8kMgnrF6YHk-_S8EYxJcY14oEw_WRi00UZE/exec?producto=FABULAS365',
   TIENDA_URL: 'https://ecosistema-mielsy.github.io/fabulas365/index.html',
   LECTOR_URL: 'https://ecosistema-mielsy.github.io/fabulas365/app.html',
   IEBI_URL: 'https://ecosistema-mielsy.github.io/app/iebi.html',
