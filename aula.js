@@ -43,7 +43,9 @@ function nombreDispositivo() {
 
 /* ---------- navegación (igual que la v10) ---------- */
 function page(id, update = true) {
-  if (/^libro-/.test(id)) { FOCO = id; id = 'libros'; update = false; }
+  if (/^libro-/.test(id)) { FOCO = id; ESP = 'todos'; TIPO = 'todos'; id = 'libros'; update = false; }
+  else if (espacios().some(e => e.id === id)) { ESP = id; TIPO = 'todos'; id = 'libros'; update = false; renderCatalog(); }
+  else if (id === 'cursos') { ESP = 'todos'; TIPO = 'curso'; id = 'libros'; update = false; renderCatalog(); }
   if (id !== 'nosotros' && (!$(id) || !$(id).classList.contains('page'))) id = 'inicio';
   const target = id === 'nosotros' ? 'inicio' : id;
   document.querySelectorAll('.page').forEach(x => x.hidden = x.id !== target);
@@ -79,15 +81,51 @@ function planesVenta() { return CONF && CONF.ok ? (CONF.planes || []).filter(p =
 function planesCentral(prod) { return CONFC && CONFC.ok ? (CONFC.planes || []).filter(p => p.producto === prod && p.aLaVenta && p.precio > 0 && !p.requisito) : []; }
 const idLibro = L => 'libro-' + String(L.id || L.titulo).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function urlCompra(L) { return L.producto ? 'comprar.html?producto=' + encodeURIComponent(L.producto) : (L.tienda || CFG.TIENDA_URL || '').split('#')[0] + '#planes'; }
+/* ---------- espacios del catálogo (v1.3): Infantil · General · Empresarial · Investigación ---------- */
+const ESPACIOS_DEF = [
+  { id: 'infantil', nombre: 'MIELSY Infantil', lema: 'Libros y juegos de razonamiento para niñas y niños' },
+  { id: 'general', nombre: 'MIELSY General', lema: 'Bienestar, superación personal y juegos de lógica para adultos' },
+  { id: 'empresarial', nombre: 'MIELSY Empresarial', lema: 'Libros y programas para equipos y organizaciones' },
+  { id: 'investigacion', nombre: 'MIELSY Investigación', lema: 'Libros, cursos y diplomados para investigar con propósito' }];
+const TIPOS = [['libro', 'Libros'], ['curso', 'Cursos y diplomados'], ['juego', 'Juegos'], ['programa', 'Programas']];
+let ESP = 'todos', TIPO = 'todos';
+const espacios = () => CFG.ESPACIOS || ESPACIOS_DEF;
+const espDe = L => [].concat(L.espacio || 'general');
+const tipoDe = L => { const t = String(L.tipo || 'libro'); return t === 'diplomado' ? 'curso' : t; };
+function renderFiltros(items) {
+  const bar = $('catalogo-filtros'); if (!bar) return;
+  const min = CFG.MIN_POR_ESPACIO || 2, visibles = espacios().filter(e => items.filter(L => espDe(L).includes(e.id)).length >= min);
+  if (ESP !== 'todos' && !visibles.some(e => e.id === ESP)) { const e = espacios().find(x => x.id === ESP); if (e && items.some(L => espDe(L).includes(e.id))) visibles.push(e); else ESP = 'todos'; }
+  const enEsp = items.filter(L => ESP === 'todos' || espDe(L).includes(ESP)), tipos = TIPOS.filter(t => enEsp.some(L => tipoDe(L) === t[0]));
+  if (TIPO !== 'todos' && !tipos.some(t => t[0] === TIPO)) TIPO = 'todos';
+  const chip = (txt, act, fn, cls) => h('button', { class: 'chip' + (cls ? ' ' + cls : '') + (act ? ' on' : ''), type: 'button', 'aria-pressed': act ? 'true' : 'false', onclick: fn }, txt);
+  const esp = espacios().find(e => e.id === ESP);
+  bar.replaceChildren(
+    visibles.length ? h('div', { class: 'esp-row', role: 'group', 'aria-label': 'Espacios MIELSY' },
+      chip('Todo el catálogo', ESP === 'todos', () => { ESP = 'todos'; TIPO = 'todos'; history.replaceState(null, '', '#libros'); renderCatalog(); }),
+      visibles.map(e => chip(e.nombre, ESP === e.id, () => { ESP = e.id; TIPO = 'todos'; history.replaceState(null, '', '#' + e.id); renderCatalog(); }, 'esp esp-' + e.id))) : null,
+    esp ? h('p', { class: 'esp-lema' }, esp.lema) : null,
+    tipos.length > 1 ? h('div', { class: 'tipo-row', role: 'group', 'aria-label': 'Tipo' },
+      chip('Todo', TIPO === 'todos', () => { TIPO = 'todos'; renderCatalog(); }, 'small'),
+      tipos.map(t => chip(t[1], TIPO === t[0], () => { TIPO = t[0]; renderCatalog(); }, 'small'))) : null);
+  return enEsp.filter(L => TIPO === 'todos' || tipoDe(L) === TIPO);
+}
 function renderCatalog() {
   const box = $('catalogo'); box.replaceChildren();
-  for (const L of (CFG.LIBROS || [])) {
-    const lector = L.lector || (L.producto ? '' : CFG.LECTOR_URL);
+  const lista = renderFiltros(CFG.LIBROS || []) || (CFG.LIBROS || []);
+  for (const L of lista) {
+    if (L.pagina) { // ficha que lleva a una sección del Aula (p. ej. el programa de bienestar)
+      box.append(h('article', { class: 'card libro-card', id: idLibro(L) }, h('div', { class: 'product' }, h('div', {}, h('p', { class: 'tag' }, L.etiqueta || 'Programa'), h('h3', {}, L.titulo), h('p', {}, L.descripcion || ''))),
+        h('div', { class: 'actions' }, h('button', { class: 'btn green', type: 'button', onclick: () => ir(L.pagina) }, L.boton || 'Conocer ›'))));
+      continue;
+    }
+    const lector = L.lector || (L.producto || L.sinVenta ? '' : CFG.LECTOR_URL);
     const conf = L.producto ? CONFC : CONF, ps = L.producto ? planesCentral(L.producto) : (L.usaPreciosTienda ? planesVenta() : []);
     const prodC = L.producto && CONFC && CONFC.ok ? (CONFC.productos || []).find(x => x.producto === L.producto) : null;
-    const aLaVenta = L.producto ? !!(prodC && prodC.activo && ps.length) : true;
+    const aLaVenta = L.sinVenta ? false : L.producto ? !!(prodC && prodC.activo && ps.length) : true;
     const precios = h('div', { class: 'price-box' });
-    if (ps.length && aLaVenta) {
+    if (L.sinVenta) precios.append(h('p', { class: 'muted' }, L.notaVenta || 'Acceso libre a la muestra y a las actividades.'));
+    else if (ps.length && aLaVenta) {
       const min = ps.reduce((a, b) => a.precio <= b.precio ? a : b), q = p => Math.ceil(p.precio * ((conf && conf.tipoCambio) || 7.8));
       precios.append(h('p', { class: 'price-from' }, 'Desde ', h('b', {}, usd(min.precio)), conf.recurrente ? ' · o Q' + q(min) : ''),
         h('ul', { class: 'plans-mini' }, ps.map(p => h('li', {}, h('span', {}, p.nombre), h('b', {}, usd(p.precio) + (conf.recurrente ? ' · Q' + q(p) : ''))))));
@@ -104,8 +142,9 @@ function renderCatalog() {
         aLaVenta ? h('a', { class: 'btn blue', href: urlCompra(L), target: '_blank', rel: 'noopener' }, 'Comprar ›') : null,
         lector ? h('a', { class: 'plain', href: lector, target: '_blank', rel: 'noopener' }, 'Ya lo tengo: entrar') : null)));
   }
+  if (!lista.length) box.append(h('article', { class: 'card' }, h('h3', {}, 'Muy pronto'), h('p', {}, 'Estamos preparando nuevos títulos para este espacio.')));
   const prox = CFG.PROXIMOS || [];
-  box.append(h('article', { class: 'card' }, h('p', { class: 'tag' }, 'Próximas incorporaciones'), h('h3', {}, 'Más libros MIELSY®'),
+  if (ESP === 'todos' && TIPO === 'todos') box.append(h('article', { class: 'card' }, h('p', { class: 'tag' }, 'Próximas incorporaciones'), h('h3', {}, 'Más libros MIELSY®'),
     prox.length ? h('ul', { class: 'soon-list' }, prox.map(t => h('li', {}, t))) : h('p', {}, 'Este catálogo está preparado para incorporar nuevas publicaciones interactivas sin cambiar la estructura de Aula Mielsy.'),
     h('p', { class: 'muted' }, 'Los títulos, portadas y precios se publicarán cuando estén confirmados.')));
   if (FOCO) enfocarLibro();

@@ -15,6 +15,12 @@ window.AULA_MIELSY = {
      Botones: «Probar gratis» (muestra) · «Comprar» · «Ya lo tengo: entrar».
      - 365 Fábulas: usaPreciosTienda (sigue vendiéndose en su tienda actual).
      - Libros nuevos: producto = código de la hoja «Productos» de la central; precios y compra salen de la central. */
+  /* Espacios del catálogo. Cada ficha lleva espacio ('infantil', 'general', 'empresarial', 'investigacion'
+     o varios: ['infantil', 'general']) y tipo ('libro', 'curso', 'diplomado', 'juego', 'programa').
+     Un espacio aparece como botón cuando tiene al menos MIN_POR_ESPACIO fichas.
+     Enlaces directos: …/aula-mielsy/#infantil · #general · #empresarial · #investigacion · #libro-<id>
+     Otros campos: sinVenta: true (gratis, sin precios ni «Comprar») · pagina: 'bienestar' (lleva a una sección del Aula). */
+  MIN_POR_ESPACIO: 2,
   LIBROS: [
     {
       id: 'fabulas365',
@@ -24,7 +30,8 @@ window.AULA_MIELSY = {
       isbn: '978-9929-8423-2-8',
       portada: 'portada-365-fabulas.webp',
       muestra: 'https://ecosistema-mielsy.github.io/fabulas365/app.html?demo',
-      usaPreciosTienda: true
+      usaPreciosTienda: true,
+      espacio: 'general', tipo: 'libro'
     },
     {
       id: 'coleccion13',
@@ -35,7 +42,16 @@ window.AULA_MIELSY = {
       portada: 'https://ecosistema-mielsy.github.io/coleccion13/v01/portada.webp',
       muestra: 'coleccion.html',
       lector: 'coleccion.html#estante',
+      espacio: 'general', tipo: 'libro',
       tienda: 'coleccion.html'   // «Comprar» lleva al estante de la colección: cada volumen se compra por separado
+    },
+    {
+      id: 'bienestar30',
+      titulo: 'Bienestar integral · 30 días',
+      etiqueta: 'Programa',
+      descripcion: 'Evaluación IEBI-M13, recorrido personalizado de 30 días y medición posterior.',
+      pagina: 'bienestar', boton: 'Conocer el programa ›',
+      espacio: 'general', tipo: 'programa'
     }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
     ,{
@@ -47,7 +63,8 @@ window.AULA_MIELSY = {
       portada: 'portada-aventuras.webp',
       muestra: 'https://ecosistema-mielsy.github.io/aventuras/?muestra',
       lector: 'https://ecosistema-mielsy.github.io/aventuras/',
-      producto: 'AVENTURAS'
+      producto: 'AVENTURAS',
+      espacio: 'infantil', tipo: 'libro'
     }
     */
   ],
