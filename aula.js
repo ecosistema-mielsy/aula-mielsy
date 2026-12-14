@@ -256,7 +256,7 @@ function xlsx(sheets){const ns='http://schemas.openxmlformats.org/spreadsheetml/
 function downloadBlob(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 
 const SS = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }, del(k) { try { sessionStorage.removeItem(k); } catch (e) {} } };
-const FUENTES = [['central', 'Central de pagos MIELSY', CFG.CENTRAL_API_URL], ['tienda', 'Tienda de 365 Fábulas', CFG.API_URL]].filter(f => f[2]);
+const FUENTES = [['central', 'Central de pagos MIELSY', CFG.CENTRAL_API_URL], ['tienda', 'Tienda de 365 Fábulas', (CFG.API_URL || '').split('?')[0] === CFG.CENTRAL_API_URL ? '' : CFG.API_URL]].filter(f => f[2]);
 let FUENTE = (FUENTES.find(f => f[0] === SS.get('aula.panel.fuente')) || FUENTES[0] || ['tienda', 'Tienda de 365 Fábulas', ''])[0];
 const fuente = () => FUENTES.find(f => f[0] === FUENTE) || ['tienda', 'Tienda de 365 Fábulas', CFG.API_URL];
 let K_PANEL = 'aula.panel.' + FUENTE;
