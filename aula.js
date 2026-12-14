@@ -100,14 +100,14 @@ function renderFiltros(items) {
   if (TIPO !== 'todos' && !tipos.some(t => t[0] === TIPO)) TIPO = 'todos';
   const chip = (txt, act, fn, cls) => h('button', { class: 'chip' + (cls ? ' ' + cls : '') + (act ? ' on' : ''), type: 'button', 'aria-pressed': act ? 'true' : 'false', onclick: fn }, txt);
   const esp = espacios().find(e => e.id === ESP);
-  bar.replaceChildren(
+  bar.replaceChildren(...[
     visibles.length ? h('div', { class: 'esp-row', role: 'group', 'aria-label': 'Espacios MIELSY' },
       chip('Todo el catálogo', ESP === 'todos', () => { ESP = 'todos'; TIPO = 'todos'; history.replaceState(null, '', '#libros'); renderCatalog(); }),
       visibles.map(e => chip(e.nombre, ESP === e.id, () => { ESP = e.id; TIPO = 'todos'; history.replaceState(null, '', '#' + e.id); renderCatalog(); }, 'esp esp-' + e.id))) : null,
     esp ? h('p', { class: 'esp-lema' }, esp.lema) : null,
     tipos.length > 1 ? h('div', { class: 'tipo-row', role: 'group', 'aria-label': 'Tipo' },
       chip('Todo', TIPO === 'todos', () => { TIPO = 'todos'; renderCatalog(); }, 'small'),
-      tipos.map(t => chip(t[1], TIPO === t[0], () => { TIPO = t[0]; renderCatalog(); }, 'small'))) : null);
+      tipos.map(t => chip(t[1], TIPO === t[0], () => { TIPO = t[0]; renderCatalog(); }, 'small'))) : null].filter(Boolean));
   return enEsp.filter(L => TIPO === 'todos' || tipoDe(L) === TIPO);
 }
 function renderCatalog() {
