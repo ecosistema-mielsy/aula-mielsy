@@ -179,6 +179,10 @@ function recursos(c) {
   if (inc.has('iebi')) out.push(['Cuestionario IEBI-M13', 'Evaluación del bienestar integral de 13 dimensiones', CFG.IEBI_LECTORES_URL || CFG.IEBI_URL, 'Abrir']);
   if (inc.has('programa')) out.push(['Programa digital MIELSY®', c.venceProg ? 'Disponible hasta el ' + fecha(c.venceProg) : 'Asignado según tu resultado del IEBI-M13', CFG.LECTOR_URL, 'Abrir']);
   if (inc.has('pro')) out.push(['Uso profesional', 'Licencia profesional o institucional', CFG.LECTOR_URL, 'Abrir']);
+  // Trece Puertas: Fábulas MIELSY® (COL13): cada volumen comprado aparece aquí (palabras de acceso vol01…vol13)
+  const DIM13 = ['Física', 'Mental', 'Emocional', 'Espiritual', 'Creativa', 'Profesional', 'Económica', 'Familiar', 'Amor y Pareja', 'Social', 'Cultural', 'Medioambiental', 'Digital'];
+  [...inc].filter(x => /^vol\d\d$/.test(x)).sort().forEach(x => { const n = parseInt(x.slice(3), 10);
+    if (n >= 1 && n <= 13) out.push(['Trece Puertas · Volumen ' + n + ' · ' + DIM13[n - 1], 'Fábulas MIELSY® · de por vida', 'volumen.html?v=' + n, 'Leer']); });
   return out;
 }
 function renderLibrary() {
