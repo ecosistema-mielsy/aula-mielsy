@@ -3,15 +3,15 @@
 window.AULA_MIELSY = {
   CENTRAL_API_URL: 'https://script.google.com/macros/s/AKfycby2aHTFEx3BG7csPexzW5NVwz3Tx2Zuj8kMgnrF6YHk-_S8EYxJcY14oEw_WRi00UZE/exec', // dirección /exec de la CENTRAL DE PAGOS (se pega cuando esté instalada). Sirve a comprar.html
   API_URL: 'https://script.google.com/macros/s/AKfycby2aHTFEx3BG7csPexzW5NVwz3Tx2Zuj8kMgnrF6YHk-_S8EYxJcY14oEw_WRi00UZE/exec?producto=FABULAS365',
-  TIENDA_URL: 'https://ecosistema-mielsy.github.io/fabulas365/index.html',
-  LECTOR_URL: 'https://ecosistema-mielsy.github.io/fabulas365/app.html',
+  TIENDA_URL: 'fabulas365/index.html',
+  LECTOR_URL: 'fabulas365/app.html',
   IEBI_URL: 'https://ecosistema-mielsy.github.io/app/iebi.html',
   IEBI_LECTORES_URL: 'https://ecosistema-mielsy.github.io/app/iebi.html?org=ORG365F', // canal «365 Fábulas» en MIELSY Clínico
   SOPORTE: 'direccion@mielsy.org',
   HOJA_ADMIN_URL: '', // opcional: enlace de la hoja de la tienda (solo si la hoja NO está compartida con nadie más)
 
   /* Libros del catálogo. usaPreciosTienda: los precios se leen en vivo de la hoja de la tienda. */
-  /* Cada libro tiene su enlace directo: https://ecosistema-mielsy.github.io/aula-mielsy/#libro-<id>
+  /* Cada libro tiene su enlace directo: https://aula.mielsy.org/#libro-<id>
      Botones: «Probar gratis» (muestra) · «Comprar» · «Ya lo tengo: entrar».
      - 365 Fábulas: usaPreciosTienda (sigue vendiéndose en su tienda actual).
      - Libros nuevos: producto = código de la hoja «Productos» de la central; precios y compra salen de la central. */
@@ -29,7 +29,7 @@ window.AULA_MIELSY = {
       descripcion: 'Una fábula para cada día del año, actividades y un recorrido por las 13 dimensiones del bienestar.',
       isbn: '978-9929-8423-2-8',
       portada: 'portada-365-fabulas.webp',
-      muestra: 'https://ecosistema-mielsy.github.io/fabulas365/app.html?demo',
+      muestra: 'fabulas365/app.html?demo',
       usaPreciosTienda: true,
       espacio: 'general', tipo: 'libro'
     },

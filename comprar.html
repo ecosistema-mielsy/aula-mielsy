@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<html lang="es"><head><meta charset="utf-8"/><script src="mudanza.js"></script><link rel="manifest" href="manifest.webmanifest"/><meta name="theme-color" content="#0d2a5c"/><link rel="apple-touch-icon" href="iconos/apple-touch-icon.png"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Comprar · Aula Mielsy®</title><link rel="icon" href="logo-mielsy.webp"/>
 <style>
 :root{--navy:#09275d;--blue:#0756bb;--purple:#7218a7;--green:#36780e;--gold:#e5a519;--text:#183155;--muted:#58677c;--line:#e1e5ef;--paper:#f8f9fc}
@@ -148,4 +148,4 @@ function anotarVisita(producto) { try { if (sessionStorage.getItem('aula.visto.c
     h('p', { class: 'muted' }, p.descripcion || ''), p.vigenciaMeses ? h('p', { class: 'muted' }, 'Vigencia: ' + p.vigenciaMeses + ' meses') : null, h('button', { class: 'btn blue', type: 'button', onclick: () => elegir(p) }, 'Elegir este plan ›'))));
   if (planDirecto && planDirecto.aLaVenta) elegir(planDirecto);
 })();
-</script></body></html>
+</script><script src="pwa.js" defer></script></body></html>
