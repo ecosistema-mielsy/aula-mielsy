@@ -33,17 +33,17 @@ window.AULA_MIELSY = {
       usaPreciosTienda: true,
       espacio: 'general', tipo: 'libro'
     },
-    {
+       {
       id: 'coleccion13',
-      titulo: 'Colección 13 Volúmenes · Fábulas MIELSY®',
-      etiqueta: '13 libros digitales · US$2 cada uno',
-      descripcion: 'Un volumen para cada dimensión del bienestar. Empieza gratis con el IEBI-M13: tu resultado te dice qué volumen abrir primero.',
+      titulo: 'Trece Puertas: Fábulas MIELSY®',
+      etiqueta: 'Colección · 13 volúmenes · US$2 cada uno',
+      descripcion: 'Un volumen para cada dimensión del bienestar. Empieza gratis con el IEBI-M13: tu resultado te dice qué puerta abrir primero.',
       isbn: '',
-      portada: 'https://ecosistema-mielsy.github.io/coleccion13/v01/portada.webp',
+      portada: 'portada-coleccion13.webp',
       muestra: 'coleccion.html',
       lector: 'coleccion.html#estante',
-      espacio: 'general', tipo: 'libro',
-      tienda: 'coleccion.html'   // «Comprar» lleva al estante de la colección: cada volumen se compra por separado
+      producto: 'COL13',
+      espacio: 'general', tipo: 'libro'
     },
     {
       id: 'bienestar30',

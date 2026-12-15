@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script src="./mudanza.js"></script><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0d2a5c">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Volumen · Colección 13 Volúmenes · Fábulas MIELSY®</title>
+<title>Volumen · Trece Puertas: Fábulas MIELSY®</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="logo-mielsy.webp">
+<link rel="icon" href="./logo-mielsy.webp">
 <link rel="stylesheet" href="coleccion-estilo.css">
 <style>
 body{overscroll-behavior-y:none}
@@ -68,9 +69,9 @@ body{overscroll-behavior-y:none}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rasgado"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="9"/></filter></svg>
 <header class="barra"><div class="envoltura">
-  <a class="marca" href="coleccion.html"><img src="logo-mielsy.webp" alt=""><span>Colección 13 Volúmenes</span></a>
+  <a class="marca" href="coleccion.html"><img src="logo-mielsy.webp" alt=""><span>Trece Puertas</span></a>
   <nav>
-    <a class="opc" href="coleccion.html#estante">Los 13 volúmenes</a>
+    <a class="opc" href="coleccion.html#estante">Las trece puertas</a>
     <a class="opc" href="coleccion.html#iebi">IEBI-M13 gratis</a>
     <button class="sonido" type="button" aria-pressed="false" title="Lluvia suave y un acorde que respira">🎵 Sonido</button>
     <button id="btn-sesion" type="button">Entrar</button>
@@ -113,7 +114,7 @@ const P = V.paginas.map((p, i) => ({ i: i + 1, w: p[0], h: p[1], m: !!(p[2] & 1)
 const EXP = P.filter(p => p.e).map((p, k) => ({ k: k + 1, i: p.i }));
 const ASSET = n => C.ASSETS + VV + '/' + n;
 const st = { modo: 'muestra', clave: null, wm: '', pag: C.LS.get('mielsy.col13.pag.' + VV, 1), vista: 'leer', herramienta: null, color: '#c4473f', cache: new Map() };
-document.title = V.titulo + ' · Fábulas MIELSY®';
+document.title = V.titulo + ' · Trece Puertas: Fábulas MIELSY®';
 document.documentElement.style.setProperty('--c', V.color);
 $('#dim').textContent = 'Volumen ' + N + ' · Dimensión ' + V.dim;
 $('#titulo').textContent = V.titulo;
@@ -330,5 +331,6 @@ const bs = document.querySelector('.sonido'); bs.onclick = () => C.sonido.altern
 })();
 })();
 </script>
+<script src="./pwa.js" defer></script>
 </body>
 </html>

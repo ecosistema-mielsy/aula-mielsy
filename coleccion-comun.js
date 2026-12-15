@@ -1,13 +1,15 @@
-/* Colección 13 Volúmenes · Fábulas MIELSY® — funciones comunes (Aula MIELSY)
+/* Trece Puertas: Fábulas MIELSY® — funciones comunes (Aula MIELSY)
    Usa la MISMA central de pagos del Aula (config.js → CENTRAL_API_URL). No cambia nada del cobro. */
 (function () {
 'use strict';
 const AULA = window.AULA_MIELSY || {};
+const IEBI_BASE = (AULA.IEBI_URL || '').split('?')[0];
 const C = window.COL13 = Object.assign(window.COL13 || {}, {
-  CENTRAL: AULA.CENTRAL_API_URL || '',
-  IEBI_URL: 'https://ecosistema-mielsy.github.io/app/iebi.html?org=ORGCOL13',   // canal gratuito de la colección (MIELSY Clínico 2.10)
-  IEBI_PAGO_URL: 'https://ecosistema-mielsy.github.io/app/iebi.html',          // evaluación con plan de 30 días (pago aparte)
-  COMPRAR: n => 'comprar.html?producto=VOL' + String(n).padStart(2, '0'),
+  ID: 'COL13',                                                   // producto en la central de pagos (Producto_COL13.gs)
+  CENTRAL: AULA.CENTRAL_API_URL ? AULA.CENTRAL_API_URL.split('?')[0] + '?producto=COL13' : '',
+  IEBI_URL: IEBI_BASE + '?org=ORGCOL13',                         // canal gratuito de la colección (MIELSY Clínico 2.10)
+  IEBI_PAGO_URL: IEBI_BASE,                                      // evaluación con plan de 30 días (pago aparte)
+  COMPRAR: n => 'comprar.html?producto=COL13&plan=VOL' + String(n).padStart(2, '0'),
   LECTOR: n => 'volumen.html?v=' + n,
   LIBRO365: 'index.html#libro-fabulas365',
   SOPORTE: AULA.SOPORTE || 'direccion@mielsy.org',
@@ -32,46 +34,49 @@ C.vibrar = ms => { try { navigator.vibrate && navigator.vibrate(ms || 8); } catc
 C.vol = n => (C.VOLS || []).find(v => v.n === Number(n));
 C.registrar = (tipo, producto, pagina, detalle) => {   // visitas y clics (hoja «Actividad» de la central), sin datos personales
   if (!C.CENTRAL || C.REVISION || /[?&]revision/.test(location.search)) return;
-  const body = JSON.stringify({ action: 'registrar', tipo, producto: producto || 'COLECCION13', pagina: pagina || '', detalle: detalle || '' });
+  const body = JSON.stringify({ action: 'registrar', tipo, producto: producto || 'COL13', pagina: pagina || '', detalle: detalle || '' });
   try { if (navigator.sendBeacon && navigator.sendBeacon(C.CENTRAL, new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
   try { fetch(C.CENTRAL, { method: 'POST', body, mode: 'no-cors', keepalive: true }); } catch (e) {}
 };
 
-/* ---------- central de pagos: sesión del comprador ---------- */
-const K_SES = 'mielsy.central.sesion', K_DEV = 'mielsy.central.dispositivo';
+/* ---------- central de pagos: la MISMA cuenta del Aula y de 365 Fábulas ----------
+   Claves compartidas (texto plano, como en aula.js): mielsy365.device · mielsy365.session (token) · mielsy365.email */
+const K_SES = 'mielsy365.session', K_DEV = 'mielsy365.device', K_MAIL = 'mielsy365.email', K_INC = 'mielsy.col13.incluye';
+const RAW = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
 C.dispositivo = () => {
-  let d = C.LS.get(K_DEV, '');
-  if (!/^[a-zA-Z0-9_-]{16,64}$/.test(d)) { const a = new Uint8Array(16); crypto.getRandomValues(a); d = 'd' + Array.from(a, x => x.toString(16).padStart(2, '0')).join(''); C.LS.set(K_DEV, d); }
+  let d = RAW.get(K_DEV) || '';
+  if (!/^[a-zA-Z0-9_-]{16,64}$/.test(d)) { const a = new Uint8Array(16); crypto.getRandomValues(a); d = 'd' + Array.from(a, x => x.toString(16).padStart(2, '0')).join(''); RAW.set(K_DEV, d); }
   return d;
 };
 C.nombreDispositivo = () => { const u = navigator.userAgent; return (/iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : 'Navegador') + ' · ' + new Date().toLocaleDateString('es'); };
-C.sesion = () => C.LS.get(K_SES, null);
+C.sesion = () => { const t = RAW.get(K_SES); return t ? { token: t, email: RAW.get(K_MAIL) || '', incluye: C.LS.get(K_INC, []) } : null; };
+const guardarSesion = r => { RAW.set(K_SES, r.token); if (r.cuenta) { RAW.set(K_MAIL, r.cuenta.email); C.LS.set(K_INC, r.cuenta.incluye || []); } };
 C.api = async (action, data = {}, conSesion) => {
   if (!C.CENTRAL) return { ok: false, error: 'SIN_SERVIDOR' };
   const body = Object.assign({ action }, data);
   if (conSesion) { const s = C.sesion(); if (!s) return { ok: false, error: 'SESION_INVALIDA' }; body.token = s.token; body.deviceId = C.dispositivo(); }
   try { const r = await fetch(C.CENTRAL, { method: 'POST', body: JSON.stringify(body) }); const j = await r.json();
-    if (conSesion && j && j.error === 'SESION_INVALIDA') C.LS.del(K_SES);
+    if (conSesion && j && j.error === 'SESION_INVALIDA') { RAW.del(K_SES); C.LS.del(K_INC); }
     return j || { ok: false, error: 'ERROR_INTERNO' }; }
   catch (e) { return { ok: false, error: 'RED' }; }
 };
 C.enviarCodigo = email => C.api('enviarCodigo', { email });
 C.verificarCodigo = async (email, code) => {
   const r = await C.api('verificarCodigo', { email, code, deviceId: C.dispositivo(), deviceName: C.nombreDispositivo() });
-  if (r.ok) C.LS.set(K_SES, { token: r.token, email: r.cuenta.email, incluye: r.cuenta.incluye || [], desde: Date.now() });
+  if (r.ok) guardarSesion(r);
   return r;
 };
 C.liberar = async (ticket, liberar) => {
   const r = await C.api('liberarDispositivo', { ticket, liberar });
-  if (r.ok) C.LS.set(K_SES, { token: r.token, email: r.cuenta.email, incluye: r.cuenta.incluye || [], desde: Date.now() });
+  if (r.ok) guardarSesion(r);
   return r;
 };
 C.refrescarCuenta = async () => {
   const r = await C.api('sesion', {}, true);
-  if (r.ok) { const s = C.sesion() || {}; s.email = r.cuenta.email; s.incluye = r.cuenta.incluye || []; C.LS.set(K_SES, s); }
+  if (r.ok) { RAW.set(K_MAIL, r.cuenta.email); C.LS.set(K_INC, r.cuenta.incluye || []); }
   return r;
 };
-C.salir = async () => { await C.api('cerrarSesion', {}, true); C.LS.del(K_SES); };
+C.salir = async () => { await C.api('cerrarSesion', {}, true); RAW.del(K_SES); C.LS.del(K_INC); };
 C.tieneVolumen = n => { const s = C.sesion(); return !!(s && (s.incluye || []).includes('vol' + String(n).padStart(2, '0'))); };
 C.MSG = {
   EMAIL_INVALIDO: 'Revise su correo: parece que falta algo.', CODIGO_INCORRECTO: 'El código no coincide. Revíselo e inténtelo de nuevo.',
@@ -87,7 +92,7 @@ C.msg = c => C.MSG[c] || C.MSG.ERROR_INTERNO;
 /* ---------- formulario de acceso (correo + código), reutilizable ---------- */
 C.formAcceso = (alEntrar, opciones = {}) => {
   const h = C.h, fb = h('p', { class: 'aviso oculto', role: 'status' });
-  const email = h('input', { type: 'email', autocomplete: 'email', placeholder: 'su-correo@ejemplo.com', value: opciones.email || '' });
+  const email = h('input', { type: 'email', autocomplete: 'email', placeholder: 'su-correo@ejemplo.com', value: opciones.email || RAW.get(K_MAIL) || '' });
   const code = h('input', { type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '6', placeholder: '6 dígitos' });
   const paso2 = h('div', { class: 'oculto' }, h('label', {}, 'Código que le enviamos'), code);
   const b = h('button', { class: 'btn azul', type: 'submit' }, 'Enviarme un código');
@@ -161,5 +166,18 @@ C.sonido = {
 
 /* ---------- resultado del IEBI guardado por iebi.html (mismo sitio) ---------- */
 C.resultado = () => C.LS.get('mielsy.coleccion.resultado', null);
+/* El IEBI (otro sitio) devuelve el resultado en la dirección: …/coleccion.html#resultado=<datos>.
+   Se guarda en este navegador y la dirección queda limpia (#resultado). */
+C.leerResultadoDeLaDireccion = () => {
+  const m = location.hash.match(/^#resultado=([A-Za-z0-9_-]+)/);
+  if (!m) return false;
+  try {
+    const b = m[1].replace(/-/g, '+').replace(/_/g, '/'), txt = decodeURIComponent(escape(atob(b + '==='.slice((b.length + 3) % 4)))), o = JSON.parse(txt);
+    if (Array.isArray(o.p) && o.p.length) C.LS.set('mielsy.coleccion.resultado', { fecha: o.f || new Date().toISOString(), prioridades: o.p.map(Number).slice(0, 3),
+      D: Array.isArray(o.d) ? o.d.map(Number) : null, zD: String(o.z || '').split(''), zona: o.g || '', plan: o.pl ? { plan: o.pl, nombre: o.pn || '' } : null, comprarPlanUrl: C.IEBI_PAGO_URL });
+  } catch (e) {}
+  try { history.replaceState(null, '', location.pathname + location.search + '#resultado'); } catch (e) {}
+  return true;
+};
 C.ZONA = { R: { n: 'Rojo', t: 'Necesita atención ahora', c: '#b23b3b' }, A: { n: 'Amarillo', t: 'Conviene cuidarla', c: '#b8860b' }, V: { n: 'Verde', t: 'Fortaleza para mantener', c: '#5e7f37' } };
 })();

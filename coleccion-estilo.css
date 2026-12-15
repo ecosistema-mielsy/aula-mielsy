@@ -83,7 +83,8 @@ h3{font-size:1.2rem;margin:.2em 0 .3em}
 
 /* ---------- Fénix MIELSY: la voz que acompaña ---------- */
 .fenix{display:flex;gap:14px;align-items:flex-start;margin:14px 0}
-.fenix .ave{flex:0 0 54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:28px;
+.fenix .ave img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.fenix .ave{flex:0 0 58px;height:58px;overflow:hidden;border:2px solid #e9c27a;border-radius:50%;display:grid;place-items:center;font-size:28px;
   background:radial-gradient(circle at 35% 30%,#ffe9b8,#f0b44c 60%,#b8641a);box-shadow:0 6px 14px -6px rgba(150,80,10,.9),inset 0 2px 0 rgba(255,255,255,.6)}
 .fenix .globo{position:relative;background:#fffaf0;border:1px solid rgba(184,134,46,.45);border-radius:16px;padding:10px 14px;font-family:var(--serif);font-style:italic;color:#4a3410;box-shadow:0 6px 14px -10px rgba(80,50,10,.6)}
 .fenix .globo::before{content:"";position:absolute;left:-8px;top:18px;width:14px;height:14px;background:#fffaf0;border-left:1px solid rgba(184,134,46,.45);border-bottom:1px solid rgba(184,134,46,.45);transform:rotate(45deg)}

@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script src="./mudanza.js"></script><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0d2a5c">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Volúmenes de las 13 dimensiones del bienestar · Fábulas MIELSY®</title>
-<meta name="description" content="Haz gratis tu evaluación IEBI-M13, descubre tus 3 dimensiones prioritarias y elige el volumen de Fábulas MIELSY® que necesitas. US$2 cada uno.">
-<link rel="icon" href="logo-mielsy.webp">
+<title>Trece Puertas: Fábulas MIELSY®</title>
+<meta name="description" content="Trece Puertas: Fábulas MIELSY®. Un volumen para cada dimensión del bienestar. Haz gratis el IEBI-M13, descubre tus 3 dimensiones prioritarias y abre primero la puerta que necesitas. US$2 cada volumen.">
+<link rel="icon" href="./logo-mielsy.webp">
 <link rel="stylesheet" href="coleccion-estilo.css">
 <style>
 section{margin:56px 0}
 .heroe{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;margin-top:30px}
 .heroe .lema{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:#5b4630}
+.fenix-grande{margin:0;justify-self:center}.fenix-grande img{width:min(100%,440px);border-radius:14px;box-shadow:0 0 0 6px #fbf3df,0 0 0 8px rgba(156,111,34,.6),0 30px 50px -24px rgba(40,20,5,.8)}
 .abanico{position:relative;height:420px}
 .abanico img{position:absolute;width:46%;border-radius:6px;box-shadow:0 26px 40px -20px rgba(40,20,5,.85);transition:transform .4s}
 .abanico img:nth-child(1){left:2%;top:40px;transform:rotate(-12deg)}
@@ -61,7 +63,7 @@ summary{cursor:pointer;font-weight:700}
   <nav>
     <a class="opc" href="#como">Cómo usarlos</a>
     <a href="#iebi">IEBI-M13 gratis</a>
-    <a href="#estante">Los 13 volúmenes</a>
+    <a href="#estante">Las trece puertas</a>
     <button class="sonido" type="button" aria-pressed="false" title="Lluvia suave y un acorde que respira">🎵 Sonido</button>
   </nav>
 </div></header>
@@ -70,12 +72,13 @@ summary{cursor:pointer;font-weight:700}
   <section class="heroe" aria-labelledby="t1">
     <div class="pergamino">
       <p class="dim" style="font:700 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8e2430">Colección interactiva · Editorial MIELSY</p>
-      <h1 id="t1">Volúmenes de las 13 dimensiones del bienestar</h1>
-      <p class="lema">Trece libros, una fábula para cada día. Empieza por mirarte: tu resultado te dirá qué volumen abrir primero.</p>
-      <div class="fenix"><div class="ave" aria-hidden="true">🕊️</div><p class="globo">Soy Fénix MIELSY. Antes de elegir un libro, detente un momento. ¿Qué parte de tu vida pide hoy un poco más de cuidado? Vamos a descubrirlo juntos.</p></div>
-      <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn vino" href="#iebi">Empezar por mirarme · gratis</a><a class="btn claro" href="#estante">Ver los 13 volúmenes</a></p>
+      <h1 id="t1">Trece Puertas: <span style="display:block;font-size:.6em;color:#8e2430">Fábulas MIELSY®</span></h1>
+      <p class="serif" style="font-size:1.35rem;margin:0 0 .4em;color:#5b4630">Un volumen para cada dimensión del bienestar</p>
+      <p class="lema">Trece puertas, una fábula para cada día. Empieza por mirarte: tu resultado te dirá qué puerta abrir primero.</p>
+      <div class="fenix"><div class="ave" aria-hidden="true"><img src="./fenix-mielsy-ave.webp" alt=""></div><p class="globo">Soy Fénix MIELSY, el Fénix del Equilibrio. Antes de abrir una puerta, detente un momento. ¿Qué parte de tu vida pide hoy un poco más de cuidado? Vamos a descubrirlo juntos.</p></div>
+      <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn vino" href="#iebi">Empezar por mirarme · gratis</a><a class="btn claro" href="#estante">Ver las trece puertas</a></p>
     </div>
-    <div class="abanico" id="abanico" aria-hidden="true"></div>
+    <figure class="fenix-grande"><img src="./fenix-mielsy.webp" alt="Fénix MIELSY, el Fénix del Equilibrio: un ave de plumas doradas, violetas y verdes con las alas abiertas"></figure>
   </section>
 
   <section id="como" aria-labelledby="t2">
@@ -127,7 +130,7 @@ summary{cursor:pointer;font-weight:700}
 
   <section id="estante" aria-labelledby="t4">
     <div class="madera">
-      <h2 id="t4">Los 13 volúmenes</h2>
+      <h2 id="t4">Las trece puertas</h2>
       <p style="color:#f3dfbd">Cada uno, <b id="precio-est">US$2</b>. Explora gratis antes de decidir.</p>
       <div class="repisa"></div>
       <div class="estante" id="libros"></div>
@@ -154,9 +157,9 @@ const C = window.COL13, h = C.h, $ = C.$;
 const precio = 'US$' + C.PRECIO_USD + ' · Q' + C.precioQ();
 ['#precio-paso', '#precio-faq', '#precio-est'].forEach(s => $(s).textContent = precio);
 $('#ir-iebi').href = C.IEBI_URL;
-$('#ir-iebi').onclick = () => C.registrar('clic', 'COLECCION13', 'coleccion', 'iebi');
+$('#ir-iebi').onclick = () => C.registrar('clic', 'COL13', 'coleccion', 'iebi');
 const portada = v => C.ASSETS + 'v' + String(v.n).padStart(2, '0') + '/portada.webp';
-$('#abanico').append(...[3, 1, 10].map(n => h('img', { src: portada(C.vol(n)), alt: '' })));
+
 
 /* ---------- resultado del IEBI ---------- */
 function pintarResultado() {
@@ -166,7 +169,7 @@ function pintarResultado() {
   box.classList.remove('oculto');
   box.replaceChildren(
     h('h2', {}, 'Tus 3 dimensiones con mayor prioridad'),
-    h('div', { class: 'fenix' }, h('div', { class: 'ave', 'aria-hidden': 'true' }, '🕊️'), h('p', { class: 'globo' }, 'Gracias por mirarte con honestidad. Estas tres dimensiones piden cuidado primero. Empieza por la número 1: un volumen, una fábula por día.')),
+    h('div', { class: 'fenix' }, h('div', { class: 'ave', 'aria-hidden': 'true' }, h('img', { src: './fenix-mielsy-ave.webp', alt: '' })), h('p', { class: 'globo' }, 'Gracias por mirarte con honestidad. Estas tres dimensiones piden cuidado primero. Empieza por la número 1: un volumen, una fábula por día.')),
     h('div', { class: 'prioridades' }, r.prioridades.slice(0, 3).map((d, k) => {
       const v = C.vol(d), z = C.ZONA[(r.zD || [])[d - 1]] || C.ZONA.A;
       return h('div', { class: 'prio' }, h('span', { class: 'orden' }, String(k + 1)),
@@ -207,7 +210,7 @@ function pintarEstante() {
 /* ---------- cuenta ---------- */
 function pintarCuenta() {
   const s = C.sesion(), box = $('#cuenta');
-  if (!s) { box.replaceChildren(C.formAcceso(() => { pintarCuenta(); pintarEstante(); })); return; }
+  if (!s) { box.replaceChildren(C.formAcceso(() => { pintarCuenta(); pintarEstante(); }, { email: new URLSearchParams(location.search).get('email') || '' })); return; }
   const mios = C.VOLS.filter(v => C.tieneVolumen(v.n));
   box.replaceChildren(h('p', {}, 'Entraste como ', h('b', {}, s.email), '.'),
     mios.length ? h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px' }, mios.map(v => h('a', { class: 'btn verde chico', href: C.LECTOR(v.n) }, 'Volumen ' + v.n + ' · ' + v.dim)))
@@ -223,12 +226,15 @@ if (C.REVISION) {   // vista de revisión: botón para ver un resultado de ejemp
     pintarResultado(); pintarEstante(); $('#resultado').scrollIntoView({ behavior: 'smooth' }); } }, 'Ver un resultado de ejemplo'));
   document.querySelector('main').prepend(h('p', { class: 'aviso', style: 'margin-top:16px' }, 'Vista de revisión: los 13 volúmenes se abren completos y sin compra. Los botones de compra y el IEBI llevan a las páginas reales, que funcionarán después de instalar.'));
 }
+C.leerResultadoDeLaDireccion();
 pintarResultado(); pintarEstante(); pintarCuenta();
 if (C.sesion()) C.refrescarCuenta().then(() => { pintarEstante(); pintarCuenta(); });
 if (location.hash === '#resultado' && C.resultado()) setTimeout(() => { const el = $('#resultado'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.focus({ preventScroll: true }); C.sonido.campana(784); }, 300);
+if (new URLSearchParams(location.search).get('email')) setTimeout(() => $('#cuenta').scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);   // enlace del correo de bienvenida
 if (location.hash === '#planes') setTimeout(() => $('#estante').scrollIntoView({ behavior: 'smooth' }), 200);
-C.registrar('visita', 'COLECCION13', 'coleccion');
+C.registrar('visita', 'COL13', 'coleccion');
 })();
 </script>
+<script src="./pwa.js" defer></script>
 </body>
 </html>

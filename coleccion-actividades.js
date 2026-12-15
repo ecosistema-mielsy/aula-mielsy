@@ -1,4 +1,4 @@
-/* Colección 13 Volúmenes · Fábulas MIELSY® — la Actividad MIELSY de cada volumen.
+/* Trece Puertas: Fábulas MIELSY® — la Actividad MIELSY de cada volumen.
    Cada dimensión tiene una actividad distinta (sensorial y narrativa). Lo que la persona hace se guarda en este dispositivo. */
 (function () {
 'use strict';
@@ -47,7 +47,7 @@ C.actividad = function (n, cont) {
   const a = ACT[n]; if (!a) return;
   const st = leer(n), guardar = () => escribir(n, st);
   cont.replaceChildren(
-    h('div', { class: 'fenix' }, h('div', { class: 'ave', 'aria-hidden': 'true' }, '🕊️'), h('p', { class: 'globo' }, a.intro)),
+    h('div', { class: 'fenix' }, h('div', { class: 'ave', 'aria-hidden': 'true' }, h('img', { src: './fenix-mielsy-ave.webp', alt: '' })), h('p', { class: 'globo' }, a.intro)),
     h('div', { class: 'act-zona' }),
     h('p', { class: 'aviso bien act-listo oculto', role: 'status' }));
   const z = cont.querySelector('.act-zona');
