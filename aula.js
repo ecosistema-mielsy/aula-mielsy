@@ -124,7 +124,7 @@ function renderCatalog() {
     const prodC = L.producto && CONFC && CONFC.ok ? (CONFC.productos || []).find(x => x.producto === L.producto) : null;
     const aLaVenta = L.sinVenta ? false : L.producto ? !!(prodC && prodC.activo && ps.length) : true;
     const precios = h('div', { class: 'price-box' });
-    if (L.sinVenta) precios.append(h('p', { class: 'muted' }, L.notaVenta || 'Acceso libre a la muestra y a las actividades.'));
+    if (L.sinVenta) precios.append(h('p', { class: 'nota-gratis' }, L.notaVenta || 'Gratis y completo: sin registro, sin pago.'));
     else if (ps.length && aLaVenta) {
       const min = ps.reduce((a, b) => a.precio <= b.precio ? a : b), q = p => Math.ceil(p.precio * ((conf && conf.tipoCambio) || 7.8));
       precios.append(h('p', { class: 'price-from' }, 'Desde ', h('b', {}, usd(min.precio)), conf.recurrente ? ' · o Q' + q(min) : ''),
@@ -132,15 +132,16 @@ function renderCatalog() {
       if (conf.ejemplo) precios.append(h('p', { class: 'muted' }, 'Precios de ejemplo: en la web publicada se leen en vivo.'));
     } else if (L.producto && CONFC && !aLaVenta) precios.append(h('p', { class: 'muted' }, 'Muy pronto a la venta. Mientras tanto, pruébalo gratis.'));
     else precios.append(h('p', { class: 'muted' }, conf ? 'Consulta los planes vigentes al pulsar «Comprar».' : 'Cargando precios…'));
-    box.append(h('article', { class: 'card libro-card' + (idLibro(L) === DESTACADO ? ' destacado' : ''), id: idLibro(L) },
+    box.append(h('article', { class: 'card libro-card' + (L.sinVenta ? ' gratis' : '') + (idLibro(L) === DESTACADO ? ' destacado' : ''), id: idLibro(L) },
+      L.sinVenta ? h('span', { class: 'badge-gratis' }, '★ GRATIS') : null,
       h('div', { class: 'product' },
         L.portada ? h('img', { class: 'cover', src: L.portada, alt: 'Portada de ' + L.titulo, loading: 'lazy', width: '120', height: '183' }) : h('div', { class: 'book', 'aria-hidden': 'true' }, h('span', {}, L.titulo)),
         h('div', {}, h('p', { class: 'tag' }, L.etiqueta || 'Libro digital'), h('h3', {}, L.titulo), h('p', {}, L.descripcion || ''),
           L.isbn ? h('p', { class: 'isbn' }, 'ISBN ' + L.isbn) : null, precios)),
       h('div', { class: 'actions' },
-        L.muestra ? h('a', { class: 'btn green', href: L.muestra, target: '_blank', rel: 'noopener' }, 'Probar gratis ›') : null,
+        L.muestra ? h('a', { class: 'btn green', href: L.muestra, target: '_blank', rel: 'noopener' }, L.sinVenta ? 'Leer gratis ›' : 'Probar gratis ›') : null,
         aLaVenta ? h('a', { class: 'btn blue', href: urlCompra(L), target: '_blank', rel: 'noopener' }, 'Comprar ›') : null,
-        lector ? h('a', { class: 'plain', href: lector, target: '_blank', rel: 'noopener' }, 'Ya lo tengo: entrar') : null)));
+        lector && !L.sinVenta ? h('a', { class: 'plain', href: lector, target: '_blank', rel: 'noopener' }, 'Ya lo tengo: entrar') : null)));
   }
   if (!lista.length) box.append(h('article', { class: 'card' }, h('h3', {}, 'Muy pronto'), h('p', {}, 'Estamos preparando nuevos títulos para este espacio.')));
   const prox = CFG.PROXIMOS || [];
@@ -476,6 +477,15 @@ document.addEventListener('click', e => {
   if (detalle) anotar('clic', { detalle, producto: producto.toUpperCase(), pagina: location.hash.slice(1) || 'inicio' });
 }, true);
 const _page = page; page = function (id, update) { _page(id, update); anotarVisita(location.hash.slice(1) || 'inicio'); };
+
+/* ---------- etiqueta «GRATIS» en las fichas sin venta ---------- */
+(() => { const st = document.createElement('style'); st.textContent =
+  '.libro-card.gratis{position:relative;border:2px solid #8ec332;background:linear-gradient(160deg,#fff 55%,#f3faea)}' +
+  '.badge-gratis{position:absolute;top:-13px;right:16px;z-index:2;background:linear-gradient(180deg,#7fd13b,#36780e);color:#fff;font:800 13px/1 Arial,sans-serif;letter-spacing:1.5px;padding:8px 14px;border-radius:999px;border:2px solid #fff;box-shadow:0 0 0 3px #f6bb33,0 0 14px 4px #9be05a99;animation:brilloGratis 2.2s ease-in-out infinite}' +
+  '@keyframes brilloGratis{0%,100%{box-shadow:0 0 0 3px #f6bb33,0 0 8px 2px #9be05a66}50%{box-shadow:0 0 0 3px #f6bb33,0 0 20px 8px #9be05acc}}' +
+  '.nota-gratis{color:#2f6b0c;font-weight:700;font-size:15px;margin:6px 0}' +
+  '@media(prefers-reduced-motion:reduce){.badge-gratis{animation:none}}';
+  document.head.append(st); })();
 
 /* ---------- arranque ---------- */
 renderRefs(); cargarPublicas();
