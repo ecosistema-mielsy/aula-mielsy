@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="../../mudanza.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d2a5c">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Las 13 Fábulas del Bienestar MIELSY® · Libro web</title>
+<meta name="description" content="Historias breves para calmar la mente, comprender las emociones y rediseñar el bienestar. Editorial MIELSY.">
+<style>
+:root{
+  --azul:#1A3A5C;--dorado:#C8A96E;--dorado-claro:#E9DCC0;--verde:#2D6A4F;--lavanda:#8E7CC3;--lav-claro:#ECE7F6;
+  --fondo:#FBF8F2;--papel:#FFFFFF;--tinta:#22313F;--suave:#5E6B78;--borde:#E6DFD2;--sombra:0 10px 30px rgba(26,58,92,.10);
+  --fs:19px;--serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;--sans:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  --acento:var(--azul);
+}
+body.sepia{--fondo:#F3EAD7;--papel:#FBF4E4;--tinta:#3B2F22;--suave:#6F604C;--borde:#E0D2B5}
+body.noche{--fondo:#111A24;--papel:#18232F;--tinta:#E6E1D6;--suave:#A7B0BA;--borde:#2A3846;--sombra:0 10px 30px rgba(0,0,0,.35);--lav-claro:#262444;--dorado-claro:#3A3222}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--sans);line-height:1.6;transition:background .3s,color .3s}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--azul)}body.noche a{color:var(--dorado)}
+img{max-width:100%;display:block}
+.autor,.autor *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;user-drag:none}
+
+/* ---------- barra superior ---------- */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:8px 14px;background:color-mix(in srgb,var(--papel) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde)}
+.top .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);min-width:0}
+.top .marca img{height:34px;border-radius:6px}
+.top .marca span{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .esp{flex:1}
+.ib{border:1px solid var(--borde);background:var(--papel);border-radius:10px;height:38px;min-width:38px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
+.ib:hover{border-color:var(--dorado)}
+.ib.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--verde),var(--dorado));width:0;transition:width .4s}
+@media(max-width:640px){.top .marca span{display:none}.oc{display:none!important}}
+
+/* ---------- índice lateral ---------- */
+.velo{position:fixed;inset:0;background:rgba(10,20,30,.45);z-index:50;opacity:0;pointer-events:none;transition:.25s}
+.velo.on{opacity:1;pointer-events:auto}
+.cajon{position:fixed;top:0;left:0;bottom:0;width:min(370px,90vw);background:var(--papel);z-index:60;transform:translateX(-102%);transition:.3s;overflow:auto;box-shadow:var(--sombra);padding:18px 16px 40px}
+.cajon.on{transform:none}
+.cajon h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);margin:20px 6px 6px}
+.cajon a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--tinta);font-size:15px}
+.cajon a:hover,.cajon a.act{background:var(--lav-claro)}
+.cajon a .pt{width:10px;height:10px;border-radius:50%;flex:none;border:2px solid var(--c,var(--dorado))}
+.cajon a.leida .pt{background:var(--c,var(--dorado))}
+.cajon a small{margin-left:auto;color:var(--suave);font-size:12px}
+.cajon .cab{display:flex;align-items:center;gap:10px}
+.cajon .cab img{height:44px}
+
+/* ---------- contenedor ---------- */
+main{max-width:860px;margin:0 auto;padding:26px 18px 80px}
+.ancho{max-width:1100px}
+.vista{animation:ent .45s ease}
+@keyframes ent{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.parte{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dorado);font-weight:700;margin:0 0 6px}
+h1,h2,h3{font-family:var(--serif);color:var(--azul);line-height:1.2}
+body.noche h1,body.noche h2,body.noche h3{color:#EBDDBE}
+h1{font-size:clamp(28px,4.5vw,42px);margin:.1em 0 .4em}
+h2{font-size:clamp(22px,3.2vw,28px);margin:1.6em 0 .5em}
+h3{font-size:20px;margin:1.4em 0 .4em}
+.lectura{font-family:var(--serif);font-size:var(--fs);line-height:1.75}
+.lectura p{margin:0 0 1em}
+.lectura ul,.lectura ol{padding-left:1.3em}.lectura li{margin:.35em 0}
+.tarjeta{background:var(--papel);border:1px solid var(--borde);border-radius:18px;padding:22px;box-shadow:var(--sombra)}
+.sub{color:var(--suave);font-size:17px;margin-top:-6px}
+
+/* ---------- portada ---------- */
+.portada{display:grid;grid-template-columns:minmax(240px,380px) 1fr;gap:46px;align-items:center;padding:20px 0}
+@media(max-width:760px){.portada{grid-template-columns:1fr;gap:26px;text-align:center}.portada .botones{justify-content:center}}
+.libro3d{perspective:1600px;width:min(330px,64vw);margin:0 auto;cursor:pointer}
+.libro3d .tapa{position:relative;width:100%;aspect-ratio:964/1491;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.7,.2,1);transform:rotateY(-18deg) rotateX(4deg)}
+.libro3d:hover .tapa{transform:rotateY(-8deg) rotateX(2deg)}
+.libro3d.vuelta .tapa{transform:rotateY(180deg)}
+.libro3d .cara{position:absolute;inset:0;backface-visibility:hidden;border-radius:4px 12px 12px 4px;overflow:hidden;box-shadow:18px 22px 40px rgba(0,0,0,.28),inset 4px 0 8px rgba(255,255,255,.25)}
+.libro3d .cara img{width:100%;height:100%;object-fit:cover}
+.libro3d .cara.tras{transform:rotateY(180deg)}
+.libro3d .lomo{position:absolute;top:2px;bottom:2px;left:0;width:26px;transform:rotateY(-90deg) translateZ(0);transform-origin:left;background:linear-gradient(90deg,#123049,#1A3A5C 60%,#0f2840)}
+.libro3d .hojas{position:absolute;top:6px;bottom:6px;right:-12px;width:14px;background:repeating-linear-gradient(90deg,#f7f1e3 0 1px,#e8dfcc 1px 2px);transform:translateZ(-6px);border-radius:0 3px 3px 0}
+.pista{font-size:13px;color:var(--suave);text-align:center;margin-top:12px}
+.portada h1{font-size:clamp(34px,5.4vw,56px);margin:.1em 0 .25em}
+.portada .lema{font-family:var(--serif);font-size:21px;color:var(--suave);font-style:italic}
+.botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;background:var(--azul);color:#fff;box-shadow:0 6px 16px rgba(26,58,92,.22);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.oro{background:linear-gradient(135deg,#D9BE86,#C8A96E 55%,#B39255);color:#1A3A5C}
+.btn.claro{background:var(--papel);color:var(--azul);border:1px solid var(--borde);box-shadow:none}
+body.noche .btn.claro{color:var(--tinta)}
+.btn.verde{background:var(--verde)}
+.btn.peq{padding:8px 15px;font-size:14px}
+
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.pers{background:var(--papel);border:1px solid var(--borde);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--tinta);transition:transform .2s,box-shadow .2s;position:relative}
+.pers:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:var(--sombra)}
+.pers img{aspect-ratio:1;object-fit:cover;width:100%}
+.pers div{padding:10px 12px 12px;font-size:13.5px;line-height:1.3}
+.pers b{display:block;font-family:var(--serif);font-size:15px;color:var(--c);margin-bottom:2px}
+body.noche .pers b{filter:brightness(1.5)}
+.pers .ok{position:absolute;top:8px;right:8px;background:var(--verde);color:#fff;border-radius:999px;font-size:12px;padding:2px 9px;font-weight:700}
+
+.partes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.partes a{display:block;text-decoration:none;color:var(--tinta);background:var(--papel);border:1px solid var(--borde);border-radius:16px;padding:16px 18px;border-top:4px solid var(--c)}
+.partes a b{font-family:var(--serif);font-size:18px;color:var(--azul);display:block}
+body.noche .partes a b{color:#EBDDBE}
+.partes a span{font-size:14px;color:var(--suave)}
+
+/* ---------- fábula ---------- */
+.heroe{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;margin-bottom:10px}
+@media(max-width:700px){.heroe{grid-template-columns:1fr;text-align:center}.heroe .marco{max-width:260px;margin:0 auto}}
+.marco{border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.14);border:5px solid var(--papel);outline:2px solid var(--c);transform:rotate(-2deg);transition:transform .3s}
+.marco:hover{transform:rotate(0) scale(1.02)}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--c);color:#fff;margin:2px}
+.ficha{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+@media(max-width:600px){.ficha{grid-template-columns:1fr}}
+.ficha div{background:var(--papel);border:1px solid var(--borde);border-radius:14px;padding:10px 14px}
+.ficha small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.ficha span{font-family:var(--serif);font-size:17px}
+.frase{font-family:var(--serif);font-style:italic;font-size:calc(var(--fs) + 3px);text-align:center;padding:22px 26px;border-radius:20px;background:linear-gradient(135deg,var(--lav-claro),var(--dorado-claro));border:1px solid var(--borde);position:relative;color:var(--tinta)}
+.frase:before{content:"“";position:absolute;left:14px;top:-14px;font-size:70px;color:var(--dorado);font-family:var(--serif);line-height:1}
+.etiqueta{display:flex;align-items:center;gap:10px;margin:34px 0 10px}
+.etiqueta .num{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.etiqueta h2{margin:0;font-size:22px}
+.calido{position:relative;border-radius:20px;padding:20px 22px;background:radial-gradient(circle at 15% 20%,rgba(200,169,110,.28),transparent 60%),var(--papel);border:1px solid var(--borde)}
+.respira{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:14px}
+.orbe{width:120px;height:120px;border-radius:50%;flex:none;background:radial-gradient(circle at 40% 35%,#FFF1D0,#E8C98C 45%,#C8A96E 75%,rgba(200,169,110,.0) 76%);box-shadow:0 0 40px rgba(232,190,120,.55);transform:scale(.62);transition:transform 4s ease-in-out,box-shadow 4s}
+.orbe.in{transform:scale(1);box-shadow:0 0 70px rgba(232,190,120,.9)}
+.orbe.out{transform:scale(.62);transition-duration:6s}
+.respira .msg{font-family:var(--serif);font-size:20px;min-height:30px}
+.fabula p:first-child:first-letter{float:left;font-size:3.3em;line-height:.9;padding:6px 8px 0 0;color:var(--c);font-family:var(--serif);font-weight:700}
+.fabula p{transition:opacity .6s}
+.preg{background:var(--papel);border:1px solid var(--borde);border-left:5px solid var(--c);border-radius:14px;padding:14px 16px;margin:12px 0}
+.preg p{margin:0 0 8px;font-family:var(--serif);font-size:calc(var(--fs) - 1px)}
+textarea,.campo input{width:100%;border:1px solid var(--borde);border-radius:12px;padding:10px 12px;background:var(--fondo);min-height:46px;resize:vertical;font-family:var(--sans);font-size:16px;line-height:1.5}
+textarea:focus,.campo input:focus{outline:2px solid var(--dorado);border-color:transparent}
+.campo{margin:10px 0}
+.campo label{display:block;font-size:13.5px;font-weight:700;color:var(--suave);margin-bottom:4px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.dos{grid-template-columns:1fr}}
+.guardado{font-size:12.5px;color:var(--verde);opacity:0;transition:.3s;margin-left:6px}
+.guardado.on{opacity:1}
+.circulos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+@media(max-width:600px){.circulos{grid-template-columns:1fr}.circulo{aspect-ratio:auto!important;border-radius:28px!important;padding:18px!important}}
+.circulo{border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16%;text-align:center;border:3px dashed var(--c);background:var(--papel)}
+.circulo.b{border-color:var(--suave);opacity:.92}
+.circulo b{font-size:14px;margin-bottom:6px}
+.circulo textarea{text-align:center;background:transparent;border:0;border-bottom:1px solid var(--borde);border-radius:0;min-height:80px}
+.reloj{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0}
+.anillo{width:74px;height:74px;flex:none}
+.anillo circle{fill:none;stroke-width:7}
+.anillo .f{stroke:var(--borde)}.anillo .p{stroke:var(--c,var(--dorado));stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.anillo text{font:700 15px var(--sans);fill:var(--tinta)}
+.desl{display:flex;align-items:center;gap:12px}
+.desl input[type=range]{flex:1;accent-color:var(--c,var(--azul))}
+.desl output{min-width:30px;font-weight:700;text-align:center;font-size:18px;color:var(--c)}
+.checks label{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--borde);border-radius:12px;margin:6px 0;background:var(--papel);cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--verde)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips button{border:1px solid var(--c);background:transparent;border-radius:999px;padding:6px 14px;font-size:14px;color:var(--tinta)}
+.chips button.on{background:var(--c);color:#fff}
+.lienzo-caja{border:1px solid var(--borde);border-radius:14px;background:#fff;overflow:hidden;touch-action:none}
+.lienzo-caja canvas{display:block;width:100%;height:320px;cursor:crosshair}
+.colores{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.colores button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--borde)}
+.colores button.on{box-shadow:0 0 0 3px var(--dorado)}
+.anclaje{margin-top:30px;border-radius:22px;padding:24px;background:linear-gradient(135deg,var(--azul),#24507D);color:#fff;box-shadow:var(--sombra)}
+.anclaje .mi{font-size:12px;letter-spacing:.18em;color:var(--dorado);font-weight:700}
+.anclaje .fr{font-family:var(--serif);font-size:calc(var(--fs) + 4px);font-style:italic;margin:6px 0 16px}
+.anclaje label{color:#DCE6F0}
+.anclaje input,.anclaje textarea{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.anclaje input::placeholder{color:#B5C4D3}
+.anclaje .hecho{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700}
+.anclaje .hecho input{width:22px;height:22px;accent-color:var(--dorado)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:40px;flex-wrap:wrap}
+.nav a{flex:1;min-width:200px;text-decoration:none;color:var(--tinta);background:var(--papel);border:1px solid var(--borde);border-radius:16px;padding:14px 16px}
+.nav a small{display:block;color:var(--suave);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.nav a b{font-family:var(--serif)}
+.nav a.sig{text-align:right}
+.aviso{font-size:14px;color:var(--suave);background:var(--papel);border:1px dashed var(--borde);border-radius:14px;padding:12px 14px;margin:16px 0}
+
+/* ---------- árbol ---------- */
+.arbol{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0 0}
+.nivel{display:flex;flex-direction:column;align-items:center;width:100%}
+.nivel .rot{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--suave);margin-bottom:6px}
+.copa{background:radial-gradient(ellipse at 50% 60%,#5E9B6E,#2D6A4F 70%);border-radius:50% 50% 46% 46%/62% 62% 40% 40%;padding:34px 26px 30px;width:min(620px,100%);display:flex;flex-wrap:wrap;justify-content:center;gap:10px;box-shadow:inset 0 -12px 30px rgba(0,0,0,.18)}
+.ramas{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px;border-bottom:6px solid #7A5634;border-radius:0 0 60% 60%;width:min(520px,100%)}
+.tronco{background:linear-gradient(90deg,#6B4A2B,#8B6640 45%,#6B4A2B);width:min(230px,70%);padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:8px}
+.raices{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 10px 6px;width:min(600px,100%);border-top:6px solid #6B4A2B;border-radius:50% 50% 0 0/30% 30% 0 0;background:linear-gradient(#C9B28F33,transparent)}
+.hoja{border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;color:#fff;background:var(--c);box-shadow:0 4px 10px rgba(0,0,0,.22);display:inline-flex;align-items:center;gap:6px;transition:transform .2s}
+.hoja:hover{transform:scale(1.08)}
+.hoja i{font-style:normal;background:rgba(255,255,255,.9);color:var(--azul);border-radius:999px;padding:0 7px;font-size:12px}
+.pop{margin-top:16px}
+.pop .tarjeta{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+@media(max-width:520px){.pop .tarjeta{grid-template-columns:1fr;text-align:center}.pop .tarjeta img{max-width:140px;margin:0 auto}}
+
+/* ---------- equilibrio ---------- */
+.eq{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+@media(max-width:900px){.eq{grid-template-columns:1fr}}
+.eq .radar{position:sticky;top:70px}
+.fila{background:var(--papel);border:1px solid var(--borde);border-left:5px solid var(--c);border-radius:14px;padding:12px 14px;margin:10px 0}
+.fila .t{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-family:var(--serif)}
+.fila details{margin-top:6px}.fila summary{font-size:13.5px;color:var(--suave);cursor:pointer}
+svg text{font-family:var(--sans)}
+
+/* ---------- ritual ---------- */
+.pasos{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}
+@media(max-width:640px){.pasos{grid-template-columns:repeat(3,1fr)}}
+.pasos button{border:1px solid var(--borde);background:var(--papel);border-radius:14px;padding:10px 6px;font-size:13px}
+.pasos button b{display:block;font-size:20px;font-family:var(--serif);color:var(--dorado)}
+.pasos button.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.pasos button.hecho{border-color:var(--verde)}
+.historial{font-size:14px}
+.historial table{width:100%;border-collapse:collapse}
+.historial td,.historial th{border-bottom:1px solid var(--borde);padding:6px;text-align:left}
+
+/* ---------- tarjetas ---------- */
+.cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.carta{perspective:1200px;height:430px;cursor:pointer}
+.carta .in{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.carta.vuelta .in{transform:rotateY(180deg)}
+.carta .c1,.carta .c2{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;overflow:hidden;border:1px solid var(--borde);background:var(--papel);box-shadow:var(--sombra)}
+.carta .c1 img{height:300px;width:100%;object-fit:cover}
+.carta .c1 div{padding:12px 14px}
+.carta .c1 b{font-family:var(--serif);font-size:17px;display:block}
+.carta .c2{transform:rotateY(180deg);padding:18px;display:flex;flex-direction:column;gap:7px;overflow:auto;font-size:14.5px;background:linear-gradient(160deg,var(--c),#1A3A5C);color:#fff}
+.carta .c2 small{text-transform:uppercase;letter-spacing:.12em;font-size:11px;opacity:.8}
+.carta .c2 .fr{font-family:var(--serif);font-style:italic;font-size:17px}
+.carta.brilla{animation:brilla 1.2s ease 2}
+@keyframes brilla{50%{transform:translateY(-8px);filter:drop-shadow(0 0 18px #C8A96E)}}
+
+/* ---------- cuaderno ---------- */
+.cuad h3{border-bottom:2px solid var(--dorado-claro);padding-bottom:4px}
+.cuad .item{margin:8px 0 14px}
+.cuad .item small{display:block;color:var(--suave);font-size:13px}
+.vacio{color:var(--suave);font-style:italic}
+#impresion{display:none}
+@media print{
+  body *{visibility:hidden}
+  body.imprime-cuaderno #impresion,body.imprime-cuaderno #impresion *{visibility:visible}
+  body.imprime-cuaderno #impresion{display:block;position:absolute;left:0;top:0;width:100%;font-family:Arial;color:#000;padding:10mm}
+  body:not(.imprime-cuaderno):after{content:"Este libro web no se imprime. Usa «Mi cuaderno» para imprimir lo que tú escribiste.";visibility:visible;position:absolute;top:30mm;left:20mm;font:16px Arial}
+}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--azul);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:90;transition:.35s;box-shadow:var(--sombra)}
+.toast.on{transform:translateX(-50%)}
+footer{text-align:center;color:var(--suave);font-size:13px;padding:30px 16px 50px;border-top:1px solid var(--borde)}
+footer img{height:54px;margin:0 auto 8px;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="ib" id="bIndice" aria-label="Abrir índice">☰ <span class="oc">Índice</span></button>
+  <a class="ib" id="aulaLink" title="Volver al Aula MIELSY">⌂ <span class="oc">Aula</span></a>
+  <a class="marca" href="#/inicio"><img id="logoTop" alt="Editorial MIELSY"><span>Las 13 Fábulas del Bienestar</span></a>
+  <div class="esp"></div>
+  <button class="ib" id="bMenos" aria-label="Letra más pequeña">A−</button>
+  <button class="ib" id="bMas" aria-label="Letra más grande">A+</button>
+  <button class="ib" id="bTema" aria-label="Cambiar modo de lectura" title="Claro · Sepia · Noche"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <a class="ib" href="#/cuaderno" title="Mi cuaderno">✎ <span class="oc">Mi cuaderno</span></a>
+  <div class="prog" id="prog"></div>
+</header>
+<div class="velo" id="velo"></div>
+<nav class="cajon" id="cajon" aria-label="Índice"></nav>
+<main id="app"></main>
+<footer id="pie"></footer>
+<div id="impresion"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const D = {
+ "editorial": [
+  {
+   "t": "h",
+   "x": "Página editorial"
+  },
+  {
+   "t": "p",
+   "x": "Título: Las 13 Fábulas del Bienestar MIELSY"
+  },
+  {
+   "t": "p",
+   "x": "Sello editorial: Editorial MIELSY"
+  },
+  {
+   "t": "p",
+   "x": "Concepto y método: Ecosistema MIELSY®"
+  },
+  {
+   "t": "p",
+   "x": "Esta edición integra narrativa breve, reflexión guiada y anclaje térmico como recursos de bienestar preventivo."
+  },
+  {
+   "t": "p",
+   "x": "Nota de uso responsable. Este libro es un recurso educativo y de bienestar. No sustituye evaluación, diagnóstico, psicoterapia ni tratamiento médico. El PadSensorial debe utilizarse a una temperatura confortable, nunca dolorosa, y evitarse sobre piel con sensibilidad alterada, lesión o cuando exista contraindicación profesional."
+  },
+  {
+   "t": "p",
+   "x": "Todos los derechos reservados. La información de ISBN, depósito legal, créditos de ilustración y datos finales de impresión deberán completarse antes de la edición comercial."
+  },
+  {
+   "t": "h",
+   "x": "Cómo utilizar este libro"
+  },
+  {
+   "t": "p",
+   "x": "Este libro puede recorrerse de principio a fin o utilizarse por dimensiones. Cada fábula representa una dimensión del Bienestar Integral MIELSY y propone una secuencia breve: preparación sensorial, lectura, pausa, reflexión y una acción pequeña de integración."
+  },
+  {
+   "t": "ol",
+   "n": 1,
+   "x": "Prepara el PadSensorial MIELSY con calor suave y confortable."
+  },
+  {
+   "t": "ol",
+   "n": 2,
+   "x": "Adopta una postura cómoda y observa la sensación térmica sin forzarla."
+  },
+  {
+   "t": "ol",
+   "n": 3,
+   "x": "Lee la fábula lentamente, sin buscar una respuesta correcta."
+  },
+  {
+   "t": "ol",
+   "n": 4,
+   "x": "Realiza la pausa sensorial y responde las preguntas que resulten significativas."
+  },
+  {
+   "t": "ol",
+   "n": 5,
+   "x": "Elige una microacción posible para las próximas 24 horas."
+  },
+  {
+   "t": "p",
+   "x": "La finalidad del anclaje no es prometer que el calor produzca por sí mismo un cambio psicológico, sino utilizar una señal sensorial consistente que acompañe una experiencia de calma, atención y significado."
+  }
+ ],
+ "cap1": [
+  {
+   "t": "p",
+   "x": "El Bienestar Integral MIELSY concibe a la persona como un sistema multidimensional. Sentirse bien no depende de una sola esfera: el descanso puede verse afectado por preocupaciones económicas; una dificultad familiar puede repercutir en la concentración; el uso digital puede modificar rutinas, vínculos y percepción del tiempo. Por ello, el bienestar se observa como una red de dimensiones relacionadas."
+  },
+  {
+   "t": "h",
+   "x": "Las 13 dimensiones"
+  },
+  {
+   "t": "li",
+   "x": "Física"
+  },
+  {
+   "t": "li",
+   "x": "Mental"
+  },
+  {
+   "t": "li",
+   "x": "Emocional"
+  },
+  {
+   "t": "li",
+   "x": "Espiritual"
+  },
+  {
+   "t": "li",
+   "x": "Creativa"
+  },
+  {
+   "t": "li",
+   "x": "Profesional/laboral/intelectual/académica"
+  },
+  {
+   "t": "li",
+   "x": "Económica"
+  },
+  {
+   "t": "li",
+   "x": "Familiar"
+  },
+  {
+   "t": "li",
+   "x": "Amor/pareja"
+  },
+  {
+   "t": "li",
+   "x": "Social"
+  },
+  {
+   "t": "li",
+   "x": "Cultural"
+  },
+  {
+   "t": "li",
+   "x": "Medioambiental"
+  },
+  {
+   "t": "li",
+   "x": "Digital"
+  },
+  {
+   "t": "h",
+   "x": "Un sistema dinámico"
+  },
+  {
+   "t": "p",
+   "x": "Las dimensiones no forman una jerarquía rígida. En distintos momentos de la vida una dimensión puede necesitar más atención que otra, y una fortaleza puede actuar como recurso para sostener un área vulnerable. El propósito de este libro es favorecer conciencia, lenguaje para nombrar la experiencia y pequeñas decisiones de autocuidado."
+  }
+ ],
+ "cap2": [
+  {
+   "t": "p",
+   "x": "Las historias permiten observar un conflicto a cierta distancia. Un personaje puede expresar miedo, cansancio, duda o esperanza sin exigir que el lector se exponga inmediatamente. Esa distancia simbólica facilita preguntas: ¿qué reconocí?, ¿qué habría hecho?, ¿qué parte de la historia se parece a mi vida?"
+  },
+  {
+   "t": "h",
+   "x": "Metáfora y significado"
+  },
+  {
+   "t": "p",
+   "x": "En estas fábulas, los personajes no representan diagnósticos. Son figuras simbólicas que condensan experiencias humanas frecuentes. La metáfora abre posibilidades de interpretación; no impone una explicación única."
+  },
+  {
+   "t": "h",
+   "x": "De la lectura a la acción"
+  },
+  {
+   "t": "p",
+   "x": "Cada relato termina en una pausa y una microacción. El objetivo es transformar una idea general en una conducta pequeña, observable y realista. El cambio sostenido suele construirse mediante repeticiones y ajustes, no mediante una única experiencia."
+  }
+ ],
+ "cap3": [
+  {
+   "t": "p",
+   "x": "El PadSensorial MIELSY se utiliza aquí como una señal táctil y térmica que acompaña la lectura. El calor confortable puede formar parte de un contexto de descanso y atención; en el método, la intención es asociar de manera repetida esa experiencia sensorial con una pausa consciente y una narrativa de resolución."
+  },
+  {
+   "t": "h",
+   "x": "Secuencia básica"
+  },
+  {
+   "t": "ol",
+   "n": 1,
+   "x": "Comprobar que la temperatura sea agradable y segura."
+  },
+  {
+   "t": "ol",
+   "n": 2,
+   "x": "Sostener el pad o colocarlo en una zona indicada sin presión excesiva."
+  },
+  {
+   "t": "ol",
+   "n": 3,
+   "x": "Realizar dos o tres respiraciones naturales."
+  },
+  {
+   "t": "ol",
+   "n": 4,
+   "x": "Leer la fábula con ritmo lento."
+  },
+  {
+   "t": "ol",
+   "n": 5,
+   "x": "Mantener unos segundos de silencio antes de reflexionar."
+  },
+  {
+   "t": "h",
+   "x": "Seguridad"
+  },
+  {
+   "t": "p",
+   "x": "El calor nunca debe producir ardor, dolor ni adormecimiento. Debe suspenderse ante cualquier molestia. En personas con alteraciones de sensibilidad, problemas circulatorios, lesiones cutáneas u otras condiciones relevantes, el uso térmico requiere valoración profesional."
+  }
+ ],
+ "parte1_sub": "Una lectura para comprender el marco que sostiene la experiencia narrativa y sensorial.",
+ "parte2_sub": "Trece personajes, trece dimensiones y una misma invitación: detenerse, sentir, comprender y elegir una acción posible.",
+ "cap17": [
+  {
+   "t": "p",
+   "x": "El Árbol del Bienestar es una representación pedagógica de las 13 dimensiones. No pretende establecer una jerarquía causal universal; organiza visualmente áreas que se influyen entre sí y ayuda a conversar sobre fortalezas, tensiones y prioridades."
+  },
+  {
+   "t": "h",
+   "x": "Lectura del árbol"
+  },
+  {
+   "t": "li",
+   "x": "Raíces: física, económica y medioambiental. Representan condiciones corporales, materiales y del entorno que sostienen la vida cotidiana."
+  },
+  {
+   "t": "li",
+   "x": "Tronco: mental, emocional y espiritual. Representa procesos internos de interpretación, regulación y significado."
+  },
+  {
+   "t": "li",
+   "x": "Ramas: familiar, amor/pareja y social. Representan vínculos y redes de relación."
+  },
+  {
+   "t": "li",
+   "x": "Copa: profesional/laboral/intelectual/académica, creativa, cultural y digital. Representa participación, expresión, identidad y adaptación a contextos contemporáneos."
+  },
+  {
+   "t": "p",
+   "x": "Las flechas imaginarias del árbol van en todas direcciones: una dificultad económica puede afectar el sueño y el estado emocional; una red social sólida puede amortiguar momentos difíciles; una actividad creativa puede aportar sentido y conexión. El valor del mapa está en observar relaciones, no en reducir a la persona a una puntuación."
+  }
+ ],
+ "cap18_intro": "No todas las dimensiones necesitan la misma atención al mismo tiempo. El objetivo es reconocer dónde existe bienestar suficiente, dónde hay tensión y qué área podría beneficiarse de una acción pequeña.",
+ "cap18_nota": "La puntuación es una autoobservación orientativa, no un diagnóstico. Puede cambiar con el tiempo y sirve principalmente para iniciar una conversación contigo mismo o con un profesional.",
+ "cap19_intro": "Un ritual breve gana valor cuando es sencillo y repetible. Esta propuesta puede realizarse en aproximadamente cinco minutos y adaptarse a las necesidades de cada persona.",
+ "cap19_pasos": [
+  {
+   "n": 1,
+   "k": "Llegar",
+   "x": "Coloca el PadSensorial a temperatura confortable y adopta una postura cómoda."
+  },
+  {
+   "n": 2,
+   "k": "Sentir",
+   "x": "Observa durante 30 segundos el contacto, la temperatura y tu respiración."
+  },
+  {
+   "n": 3,
+   "k": "Leer",
+   "x": "Elige una fábula vinculada con la dimensión que deseas atender."
+  },
+  {
+   "n": 4,
+   "k": "Escuchar",
+   "x": "Haz la pausa sensorial sin intentar forzar relajación ni pensamientos positivos."
+  },
+  {
+   "n": 5,
+   "k": "Elegir",
+   "x": "Escribe una microacción posible para las próximas 24 horas."
+  },
+  {
+   "n": 6,
+   "k": "Cerrar",
+   "x": "Retira el pad, registra una palabra sobre tu estado actual y continúa con tu día."
+  }
+ ],
+ "diario": [
+  "¿Qué personaje representa mejor mi momento actual y por qué?",
+  "¿Qué dimensión de mi bienestar necesita más cuidado?",
+  "¿Qué dimensión está funcionando como fortaleza?",
+  "¿Qué sensación apareció mientras sostenía el PadSensorial?",
+  "¿Qué frase de la fábula permaneció conmigo?",
+  "¿Qué estoy intentando controlar que no depende completamente de mí?",
+  "¿Qué necesidad puedo expresar con mayor claridad?",
+  "¿Qué límite necesita cuidado?",
+  "¿Qué vínculo merece una conversación?",
+  "¿Qué hábito digital quiero observar?",
+  "¿Qué espacio físico puedo hacer más habitable?",
+  "¿Qué recurso económico necesito conocer mejor?",
+  "¿Qué acto creativo puedo permitirme sin buscar perfección?",
+  "¿Qué valor quiero expresar mañana?",
+  "¿Qué pequeño cambio puedo iniciar hoy?"
+ ],
+ "ap1": [
+  {
+   "t": "ol",
+   "n": 1,
+   "x": "Selección. Elegir la dimensión según la necesidad expresada, la autoobservación o un objetivo previamente acordado."
+  },
+  {
+   "t": "ol",
+   "n": 2,
+   "x": "Preparación. Comprobar comodidad, privacidad y seguridad térmica. Explicar que el pad es un apoyo sensorial y no un tratamiento independiente."
+  },
+  {
+   "t": "ol",
+   "n": 3,
+   "x": "Línea de base. Registrar de forma opcional intensidad subjetiva de tensión o malestar de 0 a 10."
+  },
+  {
+   "t": "ol",
+   "n": 4,
+   "x": "Anclaje sensorial. Aplicar calor confortable durante unos segundos antes de iniciar la lectura."
+  },
+  {
+   "t": "ol",
+   "n": 5,
+   "x": "Narrativa. Leer la fábula lentamente, evitando interpretar por la persona."
+  },
+  {
+   "t": "ol",
+   "n": 6,
+   "x": "Pausa. Mantener un breve silencio y permitir que el lector identifique lo que le resultó significativo."
+  },
+  {
+   "t": "ol",
+   "n": 7,
+   "x": "Reflexión. Utilizar una o dos preguntas abiertas. No es necesario completar todas."
+  },
+  {
+   "t": "ol",
+   "n": 8,
+   "x": "Integración. Elegir una microacción concreta, segura y alcanzable."
+  },
+  {
+   "t": "ol",
+   "n": 9,
+   "x": "Cierre. Registrar palabra final y, si se utilizó línea de base, una segunda puntuación subjetiva."
+  },
+  {
+   "t": "ol",
+   "n": 10,
+   "x": "Seguimiento. Revisar en el próximo encuentro si la microacción ocurrió y qué se aprendió."
+  },
+  {
+   "t": "p",
+   "x": "En contextos clínicos, este protocolo debe integrarse al juicio profesional, consentimiento, objetivos terapéuticos y normas aplicables. Una respuesta emocional intensa requiere priorizar seguridad y atención profesional apropiada."
+  }
+ ],
+ "ap2": [
+  {
+   "t": "h",
+   "x": "Principios de facilitación"
+  },
+  {
+   "t": "li",
+   "x": "No convertir la moraleja en una orden. Preguntar antes de interpretar."
+  },
+  {
+   "t": "li",
+   "x": "Validar la experiencia sin asumir que el personaje representa exactamente al lector."
+  },
+  {
+   "t": "li",
+   "x": "Usar lenguaje de posibilidad: «podría», «quizá», «¿qué significa para ti?»"
+  },
+  {
+   "t": "li",
+   "x": "Priorizar autonomía: el participante puede detener la actividad o no responder una pregunta."
+  },
+  {
+   "t": "li",
+   "x": "Evitar presentar el anclaje térmico como prueba de eficacia clínica por sí mismo."
+  },
+  {
+   "t": "li",
+   "x": "Registrar objetivos, respuestas y cambios cuando el recurso se utilice dentro de un protocolo de investigación o intervención."
+  },
+  {
+   "t": "h",
+   "x": "Tres niveles de uso"
+  },
+  {
+   "t": "p",
+   "x": "Nivel 1 - Regulación: lectura breve, calor confortable y pausa."
+  },
+  {
+   "t": "p",
+   "x": "Nivel 2 - Insight y reencuadre: se añaden preguntas para explorar significados y alternativas."
+  },
+  {
+   "t": "p",
+   "x": "Nivel 3 - Integración: se vincula el aprendizaje con una conducta concreta y seguimiento."
+  }
+ ],
+ "cierre": [
+  {
+   "t": "p",
+   "x": "Las trece fábulas no buscan describir una vida perfecta. Un árbol vivo cambia con las estaciones: algunas ramas crecen, otras necesitan cuidado y las raíces requieren atención constante. Del mismo modo, el bienestar puede entenderse como un proceso de observación, ajuste y aprendizaje."
+  },
+  {
+   "t": "p",
+   "x": "Al cerrar este libro, elige una sola dimensión. No la que parezca más impresionante, sino aquella donde una acción pequeña pueda ser real. Ponle fecha, define una evidencia concreta y, cuando ocurra, decide cuál será el siguiente paso."
+  }
+ ],
+ "lema": "MIELSY® — Mi Equilibrio Lo Siento Ya",
+ "fabulas": [
+  {
+   "cap": 4,
+   "titulo": "El Guardián del Cuerpo",
+   "dim": "Física",
+   "tema": "autocuidado y descanso",
+   "simbolo": "piedra tibia",
+   "frase": "Escuchar mi cuerpo también es una forma de cuidarme.",
+   "prep": "Sostén el PadSensorial MIELSY a una temperatura agradable. Nota el contacto y el calor sin buscar ninguna sensación especial. Realiza dos respiraciones tranquilas y comienza la lectura.",
+   "fabula": [
+    "En un valle rodeado de montañas vivía el Guardián del Cuerpo. Conocía el lenguaje de los pasos lentos, del hambre, del sueño y de los músculos cansados. Sin embargo, un año el valle decidió competir contra el reloj. Todos corrían: comían deprisa, dormían menos y celebraban no detenerse.",
+    "El Guardián quiso demostrar que podía seguirles el ritmo. Ignoró su cansancio hasta que, una tarde, dejó caer las herramientas que llevaba. Se sentó junto al río, avergonzado. Allí encontró una piedra que el sol había calentado. La sostuvo entre las manos y permaneció quieto.",
+    "Al principio solo oyó el agua. Después percibió su respiración. Luego reconoció el peso de sus hombros y el vacío de su estómago.",
+    "Comprendió entonces que su cuerpo no lo estaba traicionando: llevaba días intentando conversar con él.",
+    "Regresó al valle y colocó una campana en la plaza. No anunciaba carreras. Sonaba tres veces al día para recordar a todos que podían detenerse, beber agua, respirar, comer o descansar.",
+    "Desde entonces, el Guardián enseñó que el cuerpo suele susurrar antes de exigir atención."
+   ],
+   "pausa": "Permanece unos instantes con el calor confortable. Observa qué palabra, imagen o decisión del personaje permanece contigo. No necesitas resolver nada ahora.",
+   "preguntas": [
+    "¿Qué señal de tu cuerpo has atendido menos de lo que quisieras?",
+    "¿Qué diferencia hay para ti entre descansar y abandonar?",
+    "¿Qué cuidado pequeño sería posible hoy?"
+   ],
+   "micro": "Durante un minuto recorre mentalmente tu cuerpo de pies a cabeza. Nombra una zona cómoda y una zona que pide atención. Elige una acción concreta y sencilla para cuidarte hoy."
+  },
+  {
+   "cap": 5,
+   "titulo": "La Arquitecta de los Pensamientos",
+   "dim": "Mental",
+   "tema": "claridad mental",
+   "simbolo": "puente de luz",
+   "frase": "Puedo observar un pensamiento sin tener que construir sobre él.",
+   "prep": "Sostén el PadSensorial MIELSY a una temperatura agradable. Nota el contacto y el calor sin buscar ninguna sensación especial. Realiza dos respiraciones tranquilas y comienza la lectura.",
+   "fabula": [
+    "En la Ciudad de las Ideas vivía una arquitecta capaz de convertir pensamientos en edificios. Cuando pensaba “puedo aprender”, aparecía una escalera. Cuando imaginaba una solución, nacía una ventana.",
+    "Un día comenzaron a llegar planos sin que ella los pidiera: “todo saldrá mal”, “debes resolverlo ahora”, “si te equivocas, será terrible”. Temerosa, construyó cada uno. Pronto la ciudad quedó llena de torres estrechas y pasillos que no conducían a ninguna parte.",
+    "Agotada, encontró un plano en blanco. En vez de construir, lo colocó sobre la mesa y esperó. Descubrió algo sorprendente: un plano podía estar allí sin convertirse en edificio.",
+    "Desde entonces creó tres mesas. En una colocaba los pensamientos útiles; en otra, los que necesitaban comprobarse; y en la tercera, los que podían pasar de largo.",
+    "La ciudad no quedó vacía de pensamientos difíciles. Pero volvió a tener espacio.",
+    "La Arquitecta comprendió que pensar algo no obliga a obedecerlo, creerlo ni convertirlo inmediatamente en realidad."
+   ],
+   "pausa": "Permanece unos instantes con el calor confortable. Observa qué palabra, imagen o decisión del personaje permanece contigo. No necesitas resolver nada ahora.",
+   "preguntas": [
+    "¿Qué pensamiento ocupa hoy demasiado espacio?",
+    "¿Es un hecho, una posibilidad o una interpretación?",
+    "¿Qué pensamiento alternativo sería más equilibrado?"
+   ],
+   "micro": "Escribe una preocupación en una frase. Debajo añade: «Lo que sé», «Lo que supongo» y «Lo que puedo hacer ahora»."
+  },
+  {
+   "cap": 6,
+   "titulo": "La Guardiana de las Emociones",
+   "dim": "Emocional",
+   "tema": "regulación emocional",
+   "simbolo": "lago",
+   "frase": "Puedo sentir una emoción sin convertirme en ella.",
+   "prep": "Sostén el PadSensorial MIELSY a una temperatura agradable. Nota el contacto y el calor sin buscar ninguna sensación especial. Realiza dos respiraciones tranquilas y comienza la lectura.",
+   "fabula": [
+    "La Guardiana de las Emociones cuidaba un lago que cambiaba con el cielo. Había mañanas transparentes, tardes agitadas y noches en las que la lluvia golpeaba con fuerza.",
+    "Durante años creyó que su tarea era mantener el agua siempre inmóvil. Cuando llegaba una tormenta, corría de una orilla a otra intentando detener cada ola. Cuanto más luchaba, más exhausta terminaba.",
+    "Una noche, un pez antiguo emergió y le dijo: “Mira debajo de la superficie”.",
+    "La Guardiana acercó una lámpara. Bajo las olas descubrió corrientes más lentas y, aún más abajo, una profundidad silenciosa.",
+    "Entendió que el lago podía estar agitado sin dejar de ser lago.",
+    "Desde entonces, cuando llegaba una tormenta, primero la nombraba: miedo, tristeza, enojo, alegría intensa. Después observaba qué necesitaba proteger y esperaba antes de actuar.",
+    "Las tormentas no desaparecieron. Pero ella dejó de confundir una emoción momentánea con toda su identidad."
+   ],
+   "pausa": "Permanece unos instantes con el calor confortable. Observa qué palabra, imagen o decisión del personaje permanece contigo. No necesitas resolver nada ahora.",
+   "preguntas": [
+    "¿Qué emoción está más presente hoy?",
+    "¿Dónde la notas en el cuerpo?",
+    "¿Qué necesidad podría estar señalando?"
+   ],
+   "micro": "Nombra la emoción con una palabra. Puntúa su intensidad de 0 a 10. Respira de forma natural durante un minuto y vuelve a puntuarla, sin exigirte que desaparezca."
+  },
+  {
+   "cap": 7,
+   "titulo": "El Caminante del Sentido",
+   "dim": "Espiritual",
+   "tema": "propósito y significado",
+   "simbolo": "brújula",
+   "frase": "No necesito ver todo el camino para dar un paso con sentido.",
+   "prep": "Sostén el PadSensorial MIELSY a una temperatura agradable. Nota el contacto y el calor sin buscar ninguna sensación especial. Realiza dos respiraciones tranquilas y comienza la lectura.",
+   "fabula": [
+    "El Caminante del Sentido llevaba años buscando una montaña desde cuya cima, según decían, podía verse el propósito completo de una vida.",
+    "Atravesó pueblos, preguntó a sabios y coleccionó mapas. Cada mapa señalaba una dirección distinta. Cansado de buscar la respuesta perfecta, se sentó junto a un sendero.",
+    "Una anciana pasó cargando semillas. El Caminante le preguntó dónde estaba la montaña. Ella sonrió y le pidió ayuda para llevar las semillas hasta una escuela cercana.",
+    "Él aceptó. Al llegar, vio a varios niños plantándolas. Uno le ofreció una pequeña pala y el Caminante pasó la tarde trabajando con ellos.",
+    "Cuando retomó su viaje, comprendió que durante unas horas había dejado de preguntarse por el sentido porque estaba viviéndolo.",
+    "Guardó los mapas, pero ya no esperó que alguno respondiera por él.",
+    "Desde entonces caminó preguntándose no solo “¿hacia dónde voy?”, sino también “¿qué valor quiero expresar en el próximo paso?”."
+   ],
+   "pausa": "Permanece unos instantes con el calor confortable. Observa qué palabra, imagen o decisión del personaje permanece contigo. No necesitas resolver nada ahora.",
+   "preguntas": [
+    "¿Qué actividad te conecta con algo que consideras valioso?",
+    "¿Qué valor quieres expresar esta semana?",
+    "¿Cuál sería un paso pequeño coherente con ese valor?"
+   ],
+   "micro": "Elige un valor - cuidado, aprendizaje, justicia, serenidad, servicio u otro - y escribe una acción de menos de 15 minutos que lo represente."
+  },
+  {
+   "cap": 8,
+   "titulo": "La Tejedora de los Vínculos",
+   "dim": "Familiar",
+   "tema": "cuidado y reparación familiar",
+   "simbolo": "hilo dorado",
+   "frase": "Puedo cuidar un vínculo sin dejar de cuidar mis límites.",
+   "prep": "Sostén el PadSensorial MIELSY a una temperatura agradable. Nota el contacto y el calor sin buscar ninguna sensación especial. Realiza dos respiraciones tranquilas y comienza la lectura.",
+   "fabula": [
+    "En una casa grande vivía la Tejedora de los Vínculos. Cada familia del pueblo le llevaba hilos que representaban conversaciones, recuerdos, acuerdos y desacuerdos.",
+    "Ella sabía unir hilos rotos, pero durante mucho tiempo cometió un error: intentaba reparar todos, incluso aquellos que las personas seguían tirando en direcciones opuestas.",
+    "Un día un hilo se rompió tantas veces que sus manos quedaron lastimadas. Su maestra le recordó: “Reparar no significa sostener sola”.",
+    "La Tejedora reunió a la familia y colocó el hilo sobre la mesa. Cada persona tuvo que sujetar un extremo, escuchar y decidir qué estaba dispuesta a cambiar.",
+    "Algunos nudos pudieron deshacerse. Otros necesitaron distancia. Y un hilo, demasiado dañado, se guardó sin obligarlo a volver a ser como antes.",
+    "La Tejedora aprendió que un vínculo sano necesita cuidado compartido, respeto y límites. Desde entonces dejó de medir el amor por cuánto dolor podía soportar para mantener unido un tejido."
+   ],
+   "pausa": "Permanece unos instantes con el calor confortable. Observa qué palabra, imagen o decisión del personaje permanece contigo. No necesitas resolver nada ahora.",
+   "preguntas": [
+    "¿Qué vínculo familiar merece cuidado?",
+    "¿Qué parte depende de ti y qué parte depende de otros?",
+    "¿Qué límite o conversación podría proteger el vínculo y también protegerte?"
+   ],
+   "micro": "Dibuja dos círculos: «Lo que puedo hacer» y «Lo que no puedo controlar». Coloca una acción concreta en el primero."
+  },
+  {
+   "cap": 9,
+   "titulo": "La Custodia del Amor",
+   "dim": "Amor/pareja",
+   "tema": "cuidado del vínculo",
+   "simbolo": "jardín compartido",
+   "frase": "El amor se cuida con presencia, reciprocidad y respeto.",
+   "prep": "Sostén el PadSensorial MIELSY a una temperatura agradable. Nota el contacto y el calor sin buscar ninguna sensación especial. Realiza dos respiraciones tranquilas y comienza la lectura.",
+   "fabula": [
+    "La Custodia del Amor cuidaba un jardín que pertenecía a dos personas. Había flores que nacían solas y otras que requerían agua, poda y paciencia.",
+    "Una pareja llegó preocupada porque su jardín ya no se parecía al del comienzo. “Antes florecía sin esfuerzo”, dijeron.",
+    "La Custodia les entregó dos regaderas. Uno comenzó a regar todo; el otro permaneció mirando. Al poco tiempo, quien regaba estaba agotado y algunas plantas se habían inundado.",
+    "Entonces ella explicó que un jardín compartido no puede depender siempre de una sola mano. Les pidió elegir juntos qué querían cultivar y qué malezas necesitaban retirar.",
+    "Descubrieron que algunas flores necesitaban conversación; otras, tiempo compartido; otras, espacio personal. También comprendieron que ninguna flor debía alimentarse con humillación, miedo o control.",
+    "Meses después el jardín no era igual al primero. Era distinto, más consciente.",
+    "La Custodia sonrió: amar no era conservar intacto un comienzo, sino decidir cómo cuidar, juntos y con respeto, aquello que seguía vivo."
+   ],
+   "pausa": "Permanece unos instantes con el calor confortable. Observa qué palabra, imagen o decisión del personaje permanece contigo. No necesitas resolver nada ahora.",
+   "preguntas": [
+    "¿Qué aspecto de una relación importante necesita atención?",
+    "¿Hay reciprocidad en el cuidado?",
+    "¿Qué conversación respetuosa sería útil?"
+   ],
+   "micro": "Escribe una petición concreta usando tres partes: «Cuando ocurre…», «me siento/necesito…», «¿podríamos…?» Evita acusaciones globales."
+  },
+  {
+   "cap": 10,
+   "titulo": "El Constructor del Propósito",
+   "dim": "Profesional/laboral/intelectual/académica",
+   "tema": "dirección, aprendizaje y trabajo",
+   "simbolo": "puente",
+   "frase": "Mi camino se construye con acciones pequeñas y revisables.",
+   "prep": "Sostén el PadSensorial MIELSY a una temperatura agradable. Nota el contacto y el calor sin buscar ninguna sensación especial. Realiza dos respiraciones tranquilas y comienza la lectura.",
+   "fabula": [
+    "El Constructor del Propósito era famoso por levantar puentes. Un joven acudió a él porque quería encontrar la profesión perfecta antes de comenzar.",
+    "“Muéstrame el plano completo de mi vida”, pidió.",
+    "El Constructor extendió un enorme pergamino completamente vacío.",
+    "El joven se decepcionó.",
+    "Entonces lo llevó hasta un río donde solo había tres piedras. “Cruza”, le dijo. El joven protestó: no alcanzaban la otra orilla.",
+    "“Solo necesito que llegues a la tercera.”",
+    "Cuando llegó, vio desde allí un terreno que antes quedaba oculto. Había madera, herramientas y una nueva piedra.",
+    "Trabajaron durante días. Cada tramo del puente revelaba información para construir el siguiente.",
+    "El joven comprendió que formación, trabajo y propósito no siempre aparecen como una certeza previa. También se descubren experimentando, aprendiendo y corrigiendo dirección.",
+    "El Constructor guardó el pergamino vacío y dijo: “Un buen plan orienta, pero también deja espacio para lo que todavía no puedes ver”."
+   ],
+   "pausa": "Permanece unos instantes con el calor confortable. Observa qué palabra, imagen o decisión del personaje permanece contigo. No necesitas resolver nada ahora.",
+   "preguntas": [
+    "¿Cuál es tu siguiente tramo, no tu destino final?",
+    "¿Qué habilidad necesitas fortalecer?",
+    "¿Qué experiencia pequeña podría darte información real?"
+   ],
+   "micro": "Define una acción profesional o académica que puedas completar en siete días y una evidencia observable de haberla realizado."
+  },
+  {
+   "cap": 11,
+   "titulo": "El Guardián del Contexto Moderno",
+   "dim": "Digital",
+   "tema": "equilibrio con la tecnología",
+   "simbolo": "portal",
+   "frase": "Yo decido cuándo la tecnología entra en mi atención.",
+   "prep": "Sostén el PadSensorial MIELSY a una temperatura agradable. Nota el contacto y el calor sin buscar ninguna sensación especial. Realiza dos respiraciones tranquilas y comienza la lectura.",
+   "fabula": [
+    "En una ciudad de pantallas vivía el Guardián del Contexto Moderno. Su torre recibía mensajes de todas partes: noticias, fotografías, opiniones, alarmas y llamadas.",
+    "Al principio pensó que ser buen guardián significaba abrir cada mensaje inmediatamente. Pronto dejó de escuchar los pájaros, interrumpía las comidas y despertaba de noche para comprobar si algo nuevo había llegado.",
+    "Una mañana encontró la puerta de su torre abierta y cientos de papeles volando por la habitación.",
+    "Comprendió que había confundido estar conectado con estar disponible sin límites.",
+    "Construyó entonces tres puertas: una para lo urgente, otra para lo importante y una tercera para aquello que podía esperar. También creó horas en las que todas permanecían cerradas.",
+    "La ciudad siguió enviando mensajes. Él siguió usando sus herramientas digitales. Pero recuperó la capacidad de elegir cuándo mirar.",
+    "Y descubrió que desconectarse por momentos no lo alejaba de la vida: le devolvía presencia para vivirla."
+   ],
+   "pausa": "Permanece unos instantes con el calor confortable. Observa qué palabra, imagen o decisión del personaje permanece contigo. No necesitas resolver nada ahora.",
+   "preguntas": [
+    "¿Qué uso digital te aporta y cuál te drena?",
+    "¿Qué interrupción podrías reducir?",
+    "¿Qué momento del día merece protección sin pantalla?"
+   ],
+   "micro": "Elige una franja de 15 a 30 minutos hoy para mantener notificaciones fuera de tu atención y dedicarte a una sola actividad."
+  },
+  {
+   "cap": 12,
+   "titulo": "La Tejedora de la Comunidad",
+   "dim": "Social",
+   "tema": "cooperación y apoyo social",
+   "simbolo": "red",
+   "frase": "Pedir, ofrecer y recibir apoyo también forman parte del bienestar.",
+   "prep": "Sostén el PadSensorial MIELSY a una temperatura agradable. Nota el contacto y el calor sin buscar ninguna sensación especial. Realiza dos respiraciones tranquilas y comienza la lectura.",
+   "fabula": [
+    "La Tejedora de la Comunidad fabricaba una red para sostener un puente sobre el río. Quería que fuera perfecta, así que tejía sola día y noche.",
+    "Cuando llegó la primera crecida, una cuerda se rompió y la red cedió. La Tejedora se sintió fracasada.",
+    "Los habitantes del pueblo llegaron con cuerdas distintas: unas gruesas, otras finas, algunas nuevas y otras reparadas. Ella dudó porque ninguna era idéntica a la suya.",
+    "Un pescador le mostró su red: “La fuerza no está en que todos los hilos sean iguales, sino en cómo se enlazan”.",
+    "Trabajaron juntos. La nueva red tenía colores, nudos y texturas diferentes, pero resistió la siguiente crecida.",
+    "La Tejedora comprendió que pertenecer no significa pensar igual ni hacerlo todo juntos. Significa construir conexiones donde sea posible pedir ayuda, ofrecerla, compartir y también respetar diferencias.",
+    "Desde entonces dejó siempre algunos extremos libres para que nuevos hilos pudieran incorporarse."
+   ],
+   "pausa": "Permanece unos instantes con el calor confortable. Observa qué palabra, imagen o decisión del personaje permanece contigo. No necesitas resolver nada ahora.",
+   "preguntas": [
+    "¿Quiénes forman hoy tu red de apoyo?",
+    "¿A quién podrías pedir una ayuda concreta?",
+    "¿Qué apoyo pequeño puedes ofrecer sin sobrecargarte?"
+   ],
+   "micro": "Escribe tres nombres: alguien con quien hablar, alguien a quien pedir ayuda práctica y alguien a quien tú puedes acompañar."
+  },
+  {
+   "cap": 13,
+   "titulo": "El Conservador de la Tierra",
+   "dim": "Medioambiental",
+   "tema": "conexión con el entorno",
+   "simbolo": "árbol antiguo",
+   "frase": "Mi bienestar también ocurre en los lugares que habito.",
+   "prep": "Sostén el PadSensorial MIELSY a una temperatura agradable. Nota el contacto y el calor sin buscar ninguna sensación especial. Realiza dos respiraciones tranquilas y comienza la lectura.",
+   "fabula": [
+    "El Conservador de la Tierra cuidaba un sendero entre el pueblo y el bosque. Con el tiempo, la gente comenzó a caminar mirando únicamente el suelo para llegar más rápido.",
+    "Un verano especialmente caluroso, el sendero se volvió seco y polvoriento. El Conservador invitó a los vecinos a recorrerlo sin prisa. Les pidió observar dónde faltaba sombra, dónde se acumulaba basura y dónde aún crecían pequeñas flores.",
+    "Por primera vez en meses, muchos levantaron la mirada.",
+    "Plantaron árboles adecuados al lugar, limpiaron el arroyo y crearon bancos bajo la sombra. También acordaron reducir aquello que ensuciaba innecesariamente el camino.",
+    "El cambio no ocurrió en un día, pero el sendero volvió a sentirse habitable.",
+    "El Conservador explicó que el entorno no es un simple fondo de nuestra vida. Luz, ruido, temperatura, naturaleza, limpieza y seguridad forman parte de la experiencia cotidiana.",
+    "Cuidar un espacio, comprendieron, podía ser también una manera concreta de cuidarse entre todos."
+   ],
+   "pausa": "Permanece unos instantes con el calor confortable. Observa qué palabra, imagen o decisión del personaje permanece contigo. No necesitas resolver nada ahora.",
+   "preguntas": [
+    "¿Qué aspecto de tu entorno favorece tu bienestar?",
+    "¿Qué aspecto lo dificulta?",
+    "¿Qué cambio pequeño está bajo tu control?"
+   ],
+   "micro": "Mejora hoy un espacio de menos de un metro: ordena, ventila, retira residuos, incorpora luz o una planta si es apropiado."
+  },
+  {
+   "cap": 14,
+   "titulo": "La Guardiana de las Tradiciones",
+   "dim": "Cultural",
+   "tema": "identidad y pertenencia",
+   "simbolo": "libro de historias",
+   "frase": "Puedo honrar mis raíces y elegir cómo continuar la historia.",
+   "prep": "Sostén el PadSensorial MIELSY a una temperatura agradable. Nota el contacto y el calor sin buscar ninguna sensación especial. Realiza dos respiraciones tranquilas y comienza la lectura.",
+   "fabula": [
+    "La Guardiana de las Tradiciones conservaba un archivo lleno de canciones, recetas, palabras, celebraciones y relatos familiares.",
+    "Un día una joven llegó diciendo que quería cerrar el archivo. Algunas historias le daban orgullo, pero otras le resultaban dolorosas o ya no representaban su manera de vivir.",
+    "La Guardiana no intentó convencerla de conservarlo todo. Abrió tres cajas: “Lo que me sostiene”, “Lo que quiero comprender” y “Lo que decido transformar”.",
+    "Juntas revisaron los relatos. La joven guardó una canción de su abuela, investigó una costumbre que nunca había entendido y dejó por escrito que cierta práctica no continuaría en su propia familia.",
+    "Al terminar, el archivo seguía siendo suyo, pero ya no era una obligación.",
+    "La Guardiana explicó que la cultura puede ofrecer pertenencia, memoria y lenguaje; también puede ser examinada críticamente.",
+    "Las raíces no obligan al árbol a crecer hacia atrás. Lo sostienen mientras busca la luz."
+   ],
+   "pausa": "Permanece unos instantes con el calor confortable. Observa qué palabra, imagen o decisión del personaje permanece contigo. No necesitas resolver nada ahora.",
+   "preguntas": [
+    "¿Qué tradición o expresión cultural te sostiene?",
+    "¿Qué parte de tu herencia deseas comprender mejor?",
+    "¿Qué aspecto eliges transformar o reinterpretar?"
+   ],
+   "micro": "Escribe una palabra, comida, canción, historia o costumbre significativa y anota qué valor deseas conservar de ella."
+  },
+  {
+   "cap": 15,
+   "titulo": "El Jardinero de la Creatividad",
+   "dim": "Creativa",
+   "tema": "expresión y flexibilidad",
+   "simbolo": "semilla",
+   "frase": "Crear no exige perfección; exige permiso para comenzar.",
+   "prep": "Sostén el PadSensorial MIELSY a una temperatura agradable. Nota el contacto y el calor sin buscar ninguna sensación especial. Realiza dos respiraciones tranquilas y comienza la lectura.",
+   "fabula": [
+    "El Jardinero de la Creatividad poseía cientos de semillas, pero llevaba meses sin plantar ninguna. Temía elegir mal el lugar, combinar colores imperfectos o descubrir que una semilla no germinara.",
+    "Su jardín permanecía impecable y vacío.",
+    "Una niña que pasaba por allí le pidió una semilla. La enterró junto a una piedra, demasiado cerca del camino según todas las reglas del Jardinero.",
+    "Días después apareció un brote pequeño y torcido.",
+    "El Jardinero se sorprendió. No era la planta perfecta que había imaginado, pero estaba viva.",
+    "Comenzó entonces un rincón de experimentos. Algunas semillas crecieron; otras no. Cambió macetas, mezcló formas y aprendió de lo inesperado.",
+    "Pronto comprendió que la creatividad no era producir siempre algo admirable. Era explorar, combinar, jugar, resolver y expresar.",
+    "Dejó una parcela sin diseño previo y colocó un letrero: “Aquí se permite probar”.",
+    "Fue la parte más visitada del jardín."
+   ],
+   "pausa": "Permanece unos instantes con el calor confortable. Observa qué palabra, imagen o decisión del personaje permanece contigo. No necesitas resolver nada ahora.",
+   "preguntas": [
+    "¿Qué has pospuesto por miedo a hacerlo imperfectamente?",
+    "¿Qué actividad creativa te produce curiosidad?",
+    "¿Qué podrías probar sin convertirlo en una obligación?"
+   ],
+   "micro": "Dedica cinco minutos a crear algo sin corregirlo: escribir, dibujar, doblar papel, combinar ideas, cocinar o imaginar una solución."
+  },
+  {
+   "cap": 16,
+   "titulo": "El Administrador de los Recursos",
+   "dim": "Económica",
+   "tema": "equilibrio material",
+   "simbolo": "balanza",
+   "frase": "Administrar con conciencia me da información y capacidad de elección.",
+   "prep": "Sostén el PadSensorial MIELSY a una temperatura agradable. Nota el contacto y el calor sin buscar ninguna sensación especial. Realiza dos respiraciones tranquilas y comienza la lectura.",
+   "fabula": [
+    "El Administrador de los Recursos custodiaba tres cofres: necesidades, proyectos y disfrute. Durante años creyó que la tranquilidad consistía en no abrirlos demasiado para no preocuparse.",
+    "Un mes descubrió que el primer cofre estaba casi vacío y el tercero se había usado sin registro. Sintió vergüenza y quiso esconder las cuentas.",
+    "Una comerciante anciana le dijo: “Una cifra que miras puede orientarte; una cifra que evitas decide por ti”.",
+    "El Administrador extendió todo sobre la mesa. Separó lo imprescindible, identificó gastos que podía ajustar y calculó qué podía reservar, aunque fuera poco. También dejó un espacio realista para disfrutar, porque comprendió que un plan imposible no dura.",
+    "No se volvió rico de repente ni desaparecieron todas las preocupaciones. Pero recuperó claridad.",
+    "Desde entonces revisaba los cofres con regularidad y modificaba el plan cuando cambiaban las circunstancias.",
+    "Aprendió que el equilibrio económico no consiste solo en cuánto se posee, sino también en conocer, priorizar y decidir conscientemente con los recursos disponibles."
+   ],
+   "pausa": "Permanece unos instantes con el calor confortable. Observa qué palabra, imagen o decisión del personaje permanece contigo. No necesitas resolver nada ahora.",
+   "preguntas": [
+    "¿Qué aspecto económico necesitas mirar con más claridad?",
+    "¿Cuál es una necesidad, un proyecto y un disfrute importante para ti?",
+    "¿Qué decisión pequeña puedes tomar con la información que tienes?"
+   ],
+   "micro": "Registra durante un día tus gastos sin juzgarlos. Clasifícalos en necesidad, proyecto/ahorro y disfrute. Observa antes de decidir qué modificar."
+  }
+ ]
+};
+const IMG = {"portada": "img/portada.webp", "contra": "img/contraportada.webp", "arbol": "img/arbol-del-bienestar.webp", "mapa": "img/arbol-mapa-dimensiones.webp", "logoEd": "img/logo-editorial-mielsy.webp", "logoM": "img/logo-mielsy.webp", "f0": "img/fabula-01-fisica.webp", "f1": "img/fabula-02-mental.webp", "f2": "img/fabula-03-emocional.webp", "f3": "img/fabula-04-espiritual.webp", "f4": "img/fabula-05-familiar.webp", "f5": "img/fabula-06-amor-pareja.webp", "f6": "img/fabula-07-profesional.webp", "f7": "img/fabula-08-digital.webp", "f8": "img/fabula-09-social.webp", "f9": "img/fabula-10-medioambiental.webp", "f10": "img/fabula-11-cultural.webp", "f11": "img/fabula-12-creativa.webp", "f12": "img/fabula-13-economica.webp"};
+const AULA_URL = "../../";
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const F=D.fabulas;
+
+/* ---------- dimensiones ---------- */
+const META=[
+ {c:'#2D6A4F',corto:'Física',nivel:'raices'},
+ {c:'#1A3A5C',corto:'Mental',nivel:'tronco'},
+ {c:'#7E6BB5',corto:'Emocional',nivel:'tronco'},
+ {c:'#A88A45',corto:'Espiritual',nivel:'tronco'},
+ {c:'#3E7C8C',corto:'Familiar',nivel:'ramas'},
+ {c:'#A8577E',corto:'Amor/pareja',nivel:'ramas'},
+ {c:'#2F4B7C',corto:'Profesional',nivel:'copa'},
+ {c:'#3F78AE',corto:'Digital',nivel:'copa'},
+ {c:'#4E8A62',corto:'Social',nivel:'ramas'},
+ {c:'#3C7A36',corto:'Medioambiental',nivel:'raices'},
+ {c:'#7A4E8C',corto:'Cultural',nivel:'copa'},
+ {c:'#2A8585',corto:'Creativa',nivel:'copa'},
+ {c:'#8F7330',corto:'Económica',nivel:'raices'}
+];
+/* orden de dimensiones del capítulo 1 / capítulo 18 */
+const ORDEN_DIM=['Física','Mental','Emocional','Espiritual','Creativa','Profesional/laboral/intelectual/académica','Económica','Familiar','Amor/pareja','Social','Cultural','Medioambiental','Digital'];
+const idxDim=d=>F.findIndex(f=>f.dim===d);
+
+/* microejercicios interactivos (apoyo al texto de la autora) */
+const EXTRA=[
+ {timer:60,campos:['Una zona cómoda','Una zona que pide atención']},
+ {campos:['Mi preocupación en una frase','Lo que sé','Lo que supongo','Lo que puedo hacer ahora']},
+ {corto:1,campos:['La emoción, en una palabra'],desl:['Intensidad antes (0–10)'],timer:60,desl2:['Intensidad después (0–10)']},
+ {corto:1,chips:['cuidado','aprendizaje','justicia','serenidad','servicio'],campos:['Mi valor','Acción de menos de 15 minutos']},
+ {circulos:['Lo que puedo hacer','Lo que no puedo controlar']},
+ {campos:['Cuando ocurre…','me siento/necesito…','¿podríamos…?']},
+ {campos:['Acción que puedo completar en siete días','Evidencia observable de haberla realizado']},
+ {timerOpc:[15,20,30],campos:['Mi franja de hoy sin notificaciones (hora y actividad)']},
+ {campos:['Alguien con quien hablar','Alguien a quien pedir ayuda práctica','Alguien a quien yo puedo acompañar']},
+ {checks:['Ordenar','Ventilar','Retirar residuos','Incorporar luz','Una planta, si es apropiado'],campos:['El espacio que mejoré hoy']},
+ {campos:['Una palabra, comida, canción, historia o costumbre significativa','El valor que deseo conservar de ella']},
+ {timer:300,lienzo:true,campos:['Lo que creé (si quieres describirlo)']},
+ {campos:['Necesidad','Proyecto/ahorro','Disfrute','Lo que observo antes de decidir qué modificar']}
+];
+
+/* ---------- estado ---------- */
+const KEY='mielsy_13fabulas_v1';
+let S={v:{},leida:{},ult:'',tema:'',fs:19,reg:[]};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t));}catch(e){}
+let tGuardar;
+function guardar(aviso){clearTimeout(tGuardar);tGuardar=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} if(aviso)mostrarGuardado();},250);}
+function mostrarGuardado(){$$('.guardado').forEach(g=>{g.classList.add('on');setTimeout(()=>g.classList.remove('on'),1200)});}
+const val=k=>S.v[k]||'';
+
+/* ---------- preferencias ---------- */
+function aplicarPref(){document.body.classList.remove('sepia','noche');if(S.tema)document.body.classList.add(S.tema);document.documentElement.style.setProperty('--fs',S.fs+'px');}
+aplicarPref();
+$('#bMas').onclick=()=>{S.fs=Math.min(26,S.fs+1);aplicarPref();guardar()};
+$('#bMenos').onclick=()=>{S.fs=Math.max(15,S.fs-1);aplicarPref();guardar()};
+$('#bTema').onclick=()=>{S.tema=S.tema===''?'sepia':S.tema==='sepia'?'noche':'';aplicarPref();guardar();toast(S.tema===''?'Modo claro':S.tema==='sepia'?'Modo sepia':'Modo noche')};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800);}
+
+/* ---------- protección del texto de la autora ---------- */
+document.addEventListener('copy',e=>{const ae=document.activeElement;if(ae&&/^(TEXTAREA|INPUT)$/.test(ae.tagName))return;const s=getSelection();if(!s.rangeCount)return;const n=s.getRangeAt(0).commonAncestorContainer;const el=n.nodeType===1?n:n.parentElement;if(el&&el.closest('.autor, main')&&!el.closest('textarea,input')){e.preventDefault();toast('El texto del libro está protegido');}});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.autor, img'))e.preventDefault();});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault();});
+
+/* ---------- rutas ---------- */
+const R=[
+ {r:'inicio',t:'Portada'},
+ {r:'editorial',t:'Página editorial y cómo utilizar este libro',g:'Antes de empezar'},
+ {r:'cap/1',t:'1. Qué es el Bienestar Integral MIELSY',g:'Parte I. Introducción al Método MIELSY'},
+ {r:'cap/2',t:'2. El poder terapéutico de las historias',g:'Parte I. Introducción al Método MIELSY'},
+ {r:'cap/3',t:'3. El anclaje sensorial del Método MIELSY',g:'Parte I. Introducción al Método MIELSY'},
+ ...F.map((f,i)=>({r:'fabula/'+(i+1),t:f.cap+'. '+f.titulo,g:'Parte II. Las 13 Fábulas Terapéuticas MIELSY',i})),
+ {r:'arbol',t:'17. El Árbol del Bienestar MIELSY',g:'Parte III. Integración del Bienestar'},
+ {r:'equilibrio',t:'18. Diseñando tu propio equilibrio',g:'Parte III. Integración del Bienestar'},
+ {r:'ritual',t:'19. Ritual personal de bienestar MIELSY',g:'Parte III. Integración del Bienestar'},
+ {r:'diario',t:'Diario terapéutico MIELSY',g:'Parte IV. Herramientas prácticas'},
+ {r:'ap/1',t:'Apéndice 1. Protocolo de uso terapéutico del libro',g:'Apéndices'},
+ {r:'ap/2',t:'Apéndice 2. Guía para terapeutas y facilitadores',g:'Apéndices'},
+ {r:'tarjetas',t:'Apéndice 3. Las 13 tarjetas narrativas MIELSY',g:'Apéndices'},
+ {r:'cierre',t:'Cierre. El árbol que continúa creciendo',g:'Apéndices'},
+ {r:'cuaderno',t:'Mi cuaderno',g:'Mi cuaderno'}
+];
+function cajon(){
+  const actual=ruta();let g='',h=`<div class="cab"><img src="${IMG.logoEd}" alt="Editorial MIELSY"><b>Índice</b><button class="ib" data-cerrar style="margin-left:auto" aria-label="Cerrar índice">✕</button></div>`;
+  R.forEach(x=>{if(x.g&&x.g!==g){g=x.g;h+=`<h3>${esc(g)}</h3>`;}
+    const fi=x.i!=null;const st=fi?` style="--c:${META[x.i].c}"`:'';const leida=fi&&S.leida[x.i+1];
+    h+=`<a href="#/${x.r}" class="${actual===x.r?'act':''} ${leida?'leida':''}"${st}><span class="pt"></span>${esc(x.t)}${fi?`<small>${esc(META[x.i].corto)}</small>`:''}</a>`;});
+  $('#cajon').innerHTML=h;
+}
+function abrir(on){$('#cajon').classList.toggle('on',on);$('#velo').classList.toggle('on',on);if(on)cajon();}
+$('#bIndice').onclick=()=>abrir(true);$('#velo').onclick=()=>abrir(false);
+$('#cajon').addEventListener('click',e=>{if(e.target.closest('a,[data-cerrar]'))abrir(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')abrir(false);});
+
+function ruta(){return (location.hash||'#/inicio').replace(/^#\/?/,'')||'inicio';}
+function progreso(){const n=Object.keys(S.leida).length;$('#prog').style.width=(n/13*100)+'%';}
+
+function navegar(){
+  pararTodo();
+  const r=ruta();const app=$('#app');app.className='';
+  let html='';
+  if(r==='inicio')html=vInicio();
+  else if(r==='editorial')html=vBloques('Antes de empezar','Página editorial',D.editorial,null,true);
+  else if(/^cap\/[123]$/.test(r)){const n=+r.slice(4);html=vBloques('Parte I. Introducción al Método MIELSY',R[1+n].t.replace(/^\d+\. /,'Capítulo '+n+'. '),D['cap'+n],n===1?D.parte1_sub:null);}
+  else if(/^fabula\/\d+$/.test(r)){const i=+r.split('/')[1]-1;if(F[i])html=vFabula(i);}
+  else if(r==='arbol')html=vArbol();
+  else if(r==='equilibrio'){html=vEquilibrio();app.className='ancho';}
+  else if(r==='ritual')html=vRitual();
+  else if(r==='diario')html=vDiario();
+  else if(r==='ap/1')html=vBloques('Apéndices','Apéndice 1. Protocolo de uso terapéutico del libro',D.ap1);
+  else if(r==='ap/2')html=vBloques('Apéndices','Apéndice 2. Guía para terapeutas y facilitadores',D.ap2);
+  else if(r==='tarjetas'){html=vTarjetas();app.className='ancho';}
+  else if(r==='cierre')html=vCierre();
+  else if(r==='cuaderno')html=vCuaderno();
+  if(!html){location.hash='#/inicio';return;}
+  if(r!=='inicio'&&r!=='cuaderno'){S.ult=r;guardar();}
+  if(r==='inicio')app.className='ancho';
+  app.innerHTML='<div class="vista">'+html+navPie(r)+'</div>';
+  window.scrollTo({top:0,behavior:'instant'});
+  enlazar(app,r);progreso();
+  document.title=(R.find(x=>x.r===r)||R[0]).t.replace(/^\d+\. /,'')+' · Las 13 Fábulas del Bienestar MIELSY®';
+}
+window.addEventListener('hashchange',navegar);
+
+function navPie(r){
+  if(r==='inicio')return '';
+  const k=R.findIndex(x=>x.r===r);if(k<0)return '';
+  const a=R[k-1],b=R[k+1];
+  return `<div class="nav">${a?`<a href="#/${a.r}"><small>← Anterior</small><b>${esc(a.t)}</b></a>`:'<span></span>'}${b?`<a class="sig" href="#/${b.r}"><small>Siguiente →</small><b>${esc(b.t)}</b></a>`:''}</div>`;
+}
+
+/* ---------- vistas ---------- */
+function bloques(arr){
+  let h='',enLista=null;
+  const cerrar=()=>{if(enLista){h+=enLista==='ul'?'</ul>':'</ol>';enLista=null;}};
+  arr.forEach(b=>{
+    if(b.t==='li'){if(enLista!=='ul'){cerrar();h+='<ul>';enLista='ul';}h+=`<li>${fmt(b.x)}</li>`;}
+    else if(b.t==='ol'){if(enLista!=='ol'){cerrar();h+=`<ol start="${b.n}">`;enLista='ol';}h+=`<li>${fmt(b.x)}</li>`;}
+    else{cerrar();h+=b.t==='h'?`<h3>${esc(b.x)}</h3>`:`<p>${fmt(b.x)}</p>`;}
+  });cerrar();return h;
+}
+function fmt(x){/* negrita en el rótulo antes de ":" o de " - " (Nivel 1 - …) y antes del primer punto en el protocolo */
+  let s=esc(x);
+  s=s.replace(/^(Título|Sello editorial|Concepto y método|Raíces|Tronco|Ramas|Copa):/,'<b>$1:</b>');
+  s=s.replace(/^(Nivel \d)/,'<b>$1</b>');
+  s=s.replace(/^(Nota de uso responsable\.)/,'<b>$1</b>');
+  s=s.replace(/^(Selección|Preparación|Línea de base|Anclaje sensorial|Narrativa|Pausa|Reflexión|Integración|Cierre|Seguimiento)\./,'<b>$1.</b>');
+  return s;
+}
+function vBloques(parte,titulo,arr,sub,editorial){
+  let h=`<p class="parte">${esc(parte)}</p><h1>${esc(titulo)}</h1>`;
+  if(sub)h+=`<p class="sub autor">${esc(sub)}</p>`;
+  if(editorial){
+    const k=arr.findIndex(b=>b.x==='Cómo utilizar este libro');
+    h+=`<div class="lectura autor tarjeta">${bloques(arr.slice(1,k))}</div><h2>Cómo utilizar este libro</h2><div class="lectura autor">${bloques(arr.slice(k+1))}</div>`;
+    h+=`<div class="aviso">En esta edición web, cada fábula incluye una respiración guiada, una pausa con reloj, espacios para responder y un microejercicio interactivo. Lo que escribes se guarda solo en este dispositivo y lo encuentras reunido en <a href="#/cuaderno">Mi cuaderno</a>.</div>`;
+    return h;
+  }
+  return h+`<div class="lectura autor">${bloques(arr)}</div>`;
+}
+
+function vInicio(){
+  const n=Object.keys(S.leida).length;
+  let h=`<section class="portada">
+    <div><div class="libro3d" id="libro"><div class="tapa"><div class="lomo"></div><div class="hojas"></div>
+      <div class="cara"><img src="${IMG.portada}" alt="Portada: Las 13 Fábulas del Bienestar MIELSY"></div>
+      <div class="cara tras"><img src="${IMG.contra}" alt="Contraportada"></div></div></div>
+      <p class="pista">Toca el libro para ver la contraportada</p></div>
+    <div><p class="parte">Editorial MIELSY</p><h1>Las 13 Fábulas del Bienestar MIELSY</h1>
+      <p class="lema autor">Historias breves para calmar la mente, comprender las emociones y rediseñar el bienestar</p>
+      <div class="botones">
+        ${S.ult?`<a class="btn oro" href="#/${S.ult}">▶ Seguir leyendo</a>`:''}
+        <a class="btn" href="#/editorial">Comenzar a leer</a>
+        <a class="btn claro" href="#/fabula/${Math.floor(Math.random()*13)+1}" id="azar">✦ Una fábula al azar</a>
+      </div>
+      <p class="pista" style="text-align:inherit">${n?`Has leído ${n} de 13 fábulas.`:'13 personajes, 13 dimensiones y una misma invitación.'}</p>
+    </div></section>
+  <h2>¿Qué dimensión quieres cuidar hoy?</h2>
+  <div class="rejilla">${F.map((f,i)=>`<a class="pers" href="#/fabula/${i+1}" style="--c:${META[i].c}">${S.leida[i+1]?'<span class="ok">✓ leída</span>':''}<img loading="lazy" src="${IMG['f'+i]}" alt="${esc(f.titulo)}"><div><b>${esc(META[i].corto)}</b>${esc(f.titulo)}</div></a>`).join('')}</div>
+  <h2>Recorre el libro</h2>
+  <div class="partes">
+    <a href="#/cap/1" style="--c:#1A3A5C"><b>Parte I · Introducción</b><span>El marco del Bienestar Integral, el poder de las historias y el anclaje sensorial.</span></a>
+    <a href="#/fabula/1" style="--c:#C8A96E"><b>Parte II · Las 13 fábulas</b><span>Prepárate, lee, haz la pausa, reflexiona y elige una microacción.</span></a>
+    <a href="#/arbol" style="--c:#2D6A4F"><b>Parte III · Integración</b><span>Tu árbol, tu equilibrio con gráfico y tu ritual de cinco minutos.</span></a>
+    <a href="#/diario" style="--c:#8E7CC3"><b>Parte IV · Herramientas</b><span>Diario terapéutico, protocolo, guía para facilitadores y tarjetas.</span></a>
+  </div>`;
+  return h;
+}
+
+function vFabula(i){
+  const f=F[i],m=META[i],x=EXTRA[i],id='f'+(i+1);
+  let h=`<div style="--c:${m.c}">
+  ${i===0?`<div class="aviso autor" style="text-align:center;font-family:var(--serif);font-size:18px;border-style:solid"><b>Parte II. Las 13 Fábulas Terapéuticas MIELSY</b><br>${esc(D.parte2_sub)}</div>`:''}
+  <p class="parte">Parte II · Capítulo ${f.cap}</p>
+  <div class="heroe"><div class="marco"><img src="${IMG['f'+i]}" alt="${esc(f.titulo)}"></div>
+   <div><span class="chip">${esc(m.corto)}</span><h1>${esc(f.titulo)}</h1>
+   <div class="frase autor">${esc(f.frase)}</div></div></div>
+  <div class="ficha autor"><div><small>Dimensión</small><span>${esc(f.dim)}</span></div><div><small>Tema</small><span>${esc(f.tema)}</span></div><div><small>Símbolo</small><span>${esc(f.simbolo)}</span></div></div>
+
+  <div class="etiqueta"><span class="num">1</span><h2>Preparación sensorial</h2></div>
+  <div class="calido"><p class="lectura autor" style="margin:0">${esc(f.prep)}</p>
+   <div class="respira"><div class="orbe" id="orbe"></div><div><div class="msg" id="msgResp">Cuando quieras, te acompaño en dos respiraciones.</div>
+   <button class="btn oro peq" id="bResp" style="margin-top:8px">Respirar conmigo</button></div></div></div>
+
+  <div class="etiqueta"><span class="num">2</span><h2>La fábula</h2></div>
+  <div class="lectura fabula autor">${f.fabula.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+
+  <div class="etiqueta"><span class="num">3</span><h2>Pausa de anclaje térmico</h2></div>
+  <div class="calido"><p class="lectura autor" style="margin:0 0 6px">${esc(f.pausa)}</p>${reloj('pausa',30,'Quedarme 30 segundos')}</div>
+
+  <div class="etiqueta"><span class="num">4</span><h2>Reflexión guiada</h2></div>
+  ${f.preguntas.map((q,k)=>`<div class="preg"><p class="autor">${esc(q)}</p><textarea data-k="${id}.p${k+1}" placeholder="Escribe solo si te resulta significativo…">${esc(val(id+'.p'+(k+1)))}</textarea></div>`).join('')}
+  <span class="guardado">✓ Guardado en este dispositivo</span>
+
+  <div class="etiqueta"><span class="num">5</span><h2>Microejercicio de integración</h2></div>
+  <p class="lectura autor">${esc(f.micro)}</p>
+  <div class="tarjeta">${micro(i,x,id)}</div>
+
+  <div class="anclaje" id="finFab"><div class="mi">MI ANCLAJE</div><div class="fr autor">«${esc(f.frase)}»</div>
+   <div class="campo"><label>Mi siguiente acción</label><input data-k="${id}.accion" value="${esc(val(id+'.accion'))}" placeholder="Una acción pequeña y posible"></div>
+   <div class="dos"><div class="campo"><label>Fecha</label><input type="date" data-k="${id}.fecha" value="${esc(val(id+'.fecha'))}"></div>
+   <div class="campo"><label>Evidencia de que ocurrió</label><input data-k="${id}.evidencia" value="${esc(val(id+'.evidencia'))}" placeholder="¿Cómo sabré que ocurrió?"></div></div>
+   <label class="hecho"><input type="checkbox" data-k="${id}.hecho" ${val(id+'.hecho')?'checked':''}> Ya ocurrió</label>
+  </div></div>`;
+  return h;
+}
+function campo(k,label,area){return `<div class="campo"><label>${esc(label)}</label>${area?`<textarea data-k="${k}">${esc(val(k))}</textarea>`:`<input data-k="${k}" value="${esc(val(k))}">`}</div>`;}
+function deslizador(k,label){const v=val(k)||'5';return `<div class="campo"><label>${esc(label)}</label><div class="desl"><input type="range" min="0" max="10" data-k="${k}" value="${esc(v)}"><output>${esc(val(k)===''?'–':v)}</output></div></div>`;}
+function micro(i,x,id){
+  let h='';
+  if(x.chips)h+=`<div class="campo"><label>Elige un valor (o escribe otro)</label><div class="chips" data-for="${id}.m.Mi valor">${x.chips.map(c=>`<button type="button" class="${val(id+'.m.Mi valor')===c?'on':''}">${c}</button>`).join('')}</div></div>`;
+  if(x.campos&&!x.lienzo)h+=x.campos.length>=3?`<div class="dos">${x.campos.map(c=>campo(id+'.m.'+c,c,true)).join('')}</div>`:x.campos.map(c=>campo(id+'.m.'+c,c,!x.corto)).join('');
+  if(x.desl)h+=deslizador(id+'.m.'+x.desl[0],x.desl[0]);
+  if(x.circulos)h+=`<div class="circulos">${x.circulos.map((c,k)=>`<div class="circulo ${k?'b':''}"><b>${esc(c)}</b><textarea data-k="${id}.m.${c}">${esc(val(id+'.m.'+c))}</textarea></div>`).join('')}</div>`;
+  if(x.checks)h=`<div class="checks">${x.checks.map(c=>`<label><input type="checkbox" data-k="${id}.m.${c}" ${val(id+'.m.'+c)?'checked':''}> ${esc(c)}</label>`).join('')}</div>`+h;
+  if(x.timer)h+=reloj('micro',x.timer,x.timer>=300?'Empezar mis 5 minutos':'Empezar el minuto');
+  if(x.timerOpc)h+=`<div class="campo"><label>Elige la duración de tu franja</label><div class="chips" id="opcT">${x.timerOpc.map((t,k)=>`<button type="button" data-min="${t}" class="${k===0?'on':''}">${t} min</button>`).join('')}</div></div>`+reloj('micro',x.timerOpc[0]*60,'Empezar franja sin pantalla');
+  if(x.desl2)h+=deslizador(id+'.m.'+x.desl2[0],x.desl2[0]);
+  if(x.lienzo)h+=`<div class="colores" id="colores">${['#1A3A5C','#2D6A4F','#C8A96E','#8E7CC3','#A8577E','#3F78AE','#22313F'].map((c,k)=>`<button type="button" style="background:${c}" data-c="${c}" class="${k===0?'on':''}" aria-label="color"></button>`).join('')}<button type="button" class="ib" id="bBorrarL" style="width:auto;height:30px;border-radius:999px">Empezar de nuevo</button></div>
+    <div class="lienzo-caja"><canvas id="lienzo"></canvas></div><p class="pista" style="text-align:left">Dibuja sin corregir. Tu dibujo se guarda en este dispositivo.</p>`+x.campos.map(c=>campo(id+'.m.'+c,c,true)).join('');
+  return h+'<span class="guardado">✓ Guardado</span>';
+}
+function reloj(n,seg,txt){const C=2*Math.PI*30;return `<div class="reloj" data-reloj="${n}" data-seg="${seg}"><svg class="anillo" viewBox="0 0 74 74"><circle class="f" cx="37" cy="37" r="30"/><circle class="p" cx="37" cy="37" r="30" stroke-dasharray="${C}" stroke-dashoffset="0" transform="rotate(-90 37 37)"/><text x="37" y="42" text-anchor="middle">${mmss(seg)}</text></svg><button type="button" class="btn peq claro">${txt}</button></div>`;}
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+/* árbol */
+function vArbol(){
+  const pos={raices:[],tronco:[],ramas:[],copa:[]};
+  F.forEach((f,i)=>pos[META[i].nivel].push(i));
+  const hoja=i=>{const s=val('eq.'+(i+1)+'.s');return `<button class="hoja" data-i="${i}" style="--c:${META[i].c}">${esc(META[i].corto)}${s!==''?`<i>${esc(s)}</i>`:''}</button>`;};
+  return `<p class="parte">Parte III. Integración del Bienestar</p><h1>Capítulo 17. El Árbol del Bienestar MIELSY</h1>
+  <div class="lectura autor"><p>${esc(D.cap17[0].x)}</p></div>
+  <div class="marco" style="--c:#2D6A4F;transform:none;max-width:640px;margin:10px auto 24px"><img src="${IMG.arbol}" alt="El Árbol del Bienestar MIELSY"></div>
+  <h2>Tu árbol, interactivo</h2><p class="sub">Toca cada dimensión para conocer su fábula. Si ya hiciste el <a href="#/equilibrio">capítulo 18</a>, verás tu puntuación de hoy en cada hoja.</p>
+  <div class="arbol">
+   <div class="nivel"><div class="rot">Copa</div><div class="copa">${pos.copa.map(hoja).join('')}</div></div>
+   <div class="nivel"><div class="ramas">${pos.ramas.map(hoja).join('')}</div><div class="rot" style="margin-top:6px">Ramas</div></div>
+   <div class="nivel"><div class="tronco"><div class="rot" style="color:#F3E6CF">Tronco</div>${pos.tronco.map(hoja).join('')}</div></div>
+   <div class="nivel"><div class="raices">${pos.raices.map(hoja).join('')}</div><div class="rot" style="margin-top:6px">Raíces</div></div>
+  </div><div class="pop" id="pop"></div>
+  <div class="lectura autor">${bloques(D.cap17.slice(1))}</div>
+  <details class="aviso"><summary>Ver también el mapa ilustrado de las dimensiones</summary><img src="${IMG.mapa}" alt="Mapa del Árbol del Bienestar" loading="lazy" style="margin-top:10px;border-radius:12px"></details>`;
+}
+
+/* equilibrio */
+function vEquilibrio(){
+  return `<p class="parte">Parte III. Integración del Bienestar</p><h1>Capítulo 18. Diseñando tu propio equilibrio</h1>
+  <p class="lectura autor">${esc(D.cap18_intro)}</p>
+  <div class="eq"><div>${ORDEN_DIM.map(d=>{const i=idxDim(d),k='eq.'+(i+1);return `<div class="fila" style="--c:${META[i].c}"><div class="t"><span>${esc(d)}</span><a href="#/fabula/${i+1}" style="font:13px var(--sans)">Fábula →</a></div>
+    <div class="desl"><span style="font-size:13px;color:var(--suave)">Hoy</span><input type="range" min="0" max="10" data-k="${k}.s" value="${esc(val(k+'.s')||'5')}" data-radar><output>${esc(val(k+'.s')===''?'–':val(k+'.s'))}</output></div>
+    <details ${val(k+'.f')||val(k+'.a')?'open':''}><summary>Lo que ya funciona · Siguiente acción</summary><div class="dos">${campo(k+'.f','Lo que ya funciona',true)}${campo(k+'.a','Siguiente acción',true)}</div></details></div>`;}).join('')}
+  <span class="guardado">✓ Guardado</span></div>
+  <div class="radar"><div class="tarjeta"><b style="font-family:var(--serif);font-size:18px;color:var(--azul)">Mi mapa de hoy</b><div id="radar"></div>
+  <p style="font-size:13px;color:var(--suave);margin:6px 0 0">Mueve cada barra; el mapa cambia contigo. Las dimensiones sin marcar no aparecen.</p>
+  <div class="botones" style="margin-top:12px"><button class="btn peq claro" id="bFoto">Guardar mi mapa de hoy</button><a class="btn peq claro" href="#/arbol">Ver mi árbol</a></div><div id="fotos" class="historial"></div></div></div></div>
+  <p class="aviso autor">${esc(D.cap18_nota)}</p>`;
+}
+function radar(){
+  const box=$('#radar');if(!box)return;
+  const W=340,c=W/2,R0=120,n=13;let ejes='',lab='',pts=[],anillos='';
+  for(let r=2;r<=10;r+=2){let p=[];for(let k=0;k<n;k++){const a=-Math.PI/2+k*2*Math.PI/n;p.push((c+Math.cos(a)*R0*r/10).toFixed(1)+','+(c+Math.sin(a)*R0*r/10).toFixed(1));}anillos+=`<polygon points="${p.join(' ')}" fill="none" stroke="var(--borde)"/>`;}
+  ORDEN_DIM.forEach((d,k)=>{const i=idxDim(d),a=-Math.PI/2+k*2*Math.PI/n,x=c+Math.cos(a)*R0,y=c+Math.sin(a)*R0;
+    ejes+=`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="var(--borde)"/>`;
+    const lx=c+Math.cos(a)*(R0+22),ly=c+Math.sin(a)*(R0+22);
+    lab+=`<text x="${lx}" y="${ly+4}" font-size="11" text-anchor="${Math.abs(Math.cos(a))<.2?'middle':Math.cos(a)>0?'start':'end'}" fill="${META[i].c}" font-weight="700">${esc(META[i].corto==='Profesional'?'Profesional':META[i].corto==='Medioambiental'?'Medioamb.':META[i].corto)}</text>`;
+    const v=val('eq.'+(i+1)+'.s');if(v!==''){const r=R0*(+v)/10;pts.push({x:c+Math.cos(a)*r,y:c+Math.sin(a)*r,col:META[i].c,v});}else pts.push(null);});
+  const pol=pts.filter(Boolean);
+  box.innerHTML=`<svg viewBox="-40 -10 ${W+80} ${W+20}" width="100%" role="img" aria-label="Mapa de equilibrio">${anillos}${ejes}${pol.length>2?`<polygon points="${pol.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" fill="rgba(200,169,110,.35)" stroke="#C8A96E" stroke-width="2.5"/>`:''}${pol.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="5" fill="${p.col}" stroke="#fff" stroke-width="1.5"/>`).join('')}${lab}</svg>`;
+  const fotos=S.v['eq.fotos']?JSON.parse(S.v['eq.fotos']):[];const fb=$('#fotos');
+  if(fb)fb.innerHTML=fotos.length?`<p style="margin:12px 0 4px;font-weight:700">Mis mapas guardados</p><table><tr><th>Fecha</th><th>Promedio</th><th>Más alta</th><th>Pide atención</th></tr>${fotos.slice(-6).reverse().map(f=>`<tr><td>${esc(f.d)}</td><td>${esc(f.p)}</td><td>${esc(f.a)}</td><td>${esc(f.b)}</td></tr>`).join('')}</table>`:'';
+}
+
+/* ritual */
+let pasoR=0;
+function vRitual(){
+  pasoR=0;
+  return `<p class="parte">Parte III. Integración del Bienestar</p><h1>Capítulo 19. Ritual personal de bienestar MIELSY</h1>
+  <p class="lectura autor">${esc(D.cap19_intro)}</p>
+  <div class="pasos" id="pasos">${D.cap19_pasos.map((p,k)=>`<button data-p="${k}" class="${k===0?'on':''}"><b>${p.n}</b>${esc(p.k)}</button>`).join('')}</div>
+  <div class="calido" id="pasoCaja"></div>
+  <h2>Registro breve</h2>
+  <div class="tarjeta">${deslizador('rit.antes','Antes (0–10)')}${deslizador('rit.despues','Después (0–10)')}
+   <div class="dos">${campo('rit.palabra','Palabra de hoy')}${campo('rit.micro','Microacción')}</div>
+   <div class="botones"><button class="btn verde peq" id="bReg">Guardar este registro</button></div>
+   <div class="historial" id="hist"></div></div>`;
+}
+function pintarPaso(){
+  const p=D.cap19_pasos[pasoR],caja=$('#pasoCaja');if(!caja)return;
+  $$('#pasos button').forEach((b,k)=>{b.classList.toggle('on',k===pasoR);b.classList.toggle('hecho',k<pasoR);});
+  let extra='';
+  if(p.k==='Sentir')extra=reloj('rit',30,'Observar 30 segundos');
+  if(p.k==='Leer')extra=`<div class="chips" style="--c:#1A3A5C">${F.map((f,i)=>`<a class="chip" style="--c:${META[i].c};text-decoration:none" href="#/fabula/${i+1}">${esc(META[i].corto)}</a>`).join('')}</div><p class="pista" style="text-align:left">Al terminar la fábula, vuelve aquí desde el índice para cerrar tu ritual.</p>`;
+  if(p.k==='Escuchar')extra=reloj('rit',30,'Pausa sensorial');
+  if(p.k==='Elegir')extra=campo('rit.micro','Microacción para las próximas 24 horas');
+  if(p.k==='Cerrar')extra=campo('rit.palabra','Una palabra sobre tu estado actual');
+  caja.innerHTML=`<p class="parte">Paso ${p.n} de 6</p><h3 style="margin-top:0">${esc(p.k)}</h3><p class="lectura autor">${esc(p.x)}</p>${extra}
+   <div class="botones">${pasoR>0?'<button class="btn claro peq" data-mov="-1">← Paso anterior</button>':''}${pasoR<5?'<button class="btn peq" data-mov="1">Siguiente paso →</button>':'<button class="btn verde peq" data-mov="fin">Terminar y registrar</button>'}</div>`;
+  enlazarCampos(caja);enlazarRelojes(caja);
+}
+function pintarHist(){const h=$('#hist');if(!h)return;h.innerHTML=S.reg.length?`<p style="margin:14px 0 4px;font-weight:700">Mis registros</p><table><tr><th>Fecha</th><th>Antes</th><th>Después</th><th>Palabra</th><th>Microacción</th></tr>${S.reg.slice().reverse().map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.a)}</td><td>${esc(r.b)}</td><td>${esc(r.p)}</td><td>${esc(r.m)}</td></tr>`).join('')}</table>`:'';}
+
+/* diario */
+function vDiario(){
+  return `<p class="parte">Parte IV. Herramientas prácticas</p><h1>Diario terapéutico MIELSY</h1>
+  <p class="sub">Responde las preguntas que tengan sentido para ti hoy. Todo queda en <a href="#/cuaderno">Mi cuaderno</a>.</p>
+  ${D.diario.map((q,k)=>`<div class="preg" style="--c:${META[k%13].c}"><p class="autor"><b>${k+1}.</b> ${esc(q)}</p><textarea data-k="diario.${k+1}" rows="3">${esc(val('diario.'+(k+1)))}</textarea></div>`).join('')}
+  <span class="guardado">✓ Guardado</span>`;
+}
+
+/* tarjetas */
+function vTarjetas(){
+  return `<p class="parte">Apéndices</p><h1>Apéndice 3. Las 13 tarjetas narrativas MIELSY</h1>
+  <p class="sub">Toca una tarjeta para darle la vuelta. O deja que el libro elija una por ti.</p>
+  <div class="botones" style="margin:0 0 20px"><button class="btn oro" id="bSacar">✦ Sacar una tarjeta</button><button class="btn claro" id="bVoltear">Voltear todas</button></div>
+  <div class="cartas">${F.map((f,i)=>`<div class="carta" data-i="${i}" style="--c:${META[i].c}"><div class="in">
+    <div class="c1"><img loading="lazy" src="${IMG['f'+i]}" alt=""><div><b>${esc(f.titulo)}</b><span class="chip">${esc(META[i].corto)}</span></div></div>
+    <div class="c2 autor"><b style="font-family:var(--serif);font-size:19px">${esc(f.titulo)}</b><small>${esc(f.dim)}</small>
+     <div><small>Símbolo</small><br>${esc(f.simbolo)}</div><div><small>Tema</small><br>${esc(f.tema)}</div>
+     <div class="fr">«${esc(f.frase)}»</div><div><small>Pregunta clave</small><br>${esc(f.preguntas[0])}</div>
+     <a href="#/fabula/${i+1}" style="color:#fff;margin-top:auto;font-weight:700">Leer la fábula →</a></div></div></div>`).join('')}</div>`;
+}
+function vCierre(){
+  return `<p class="parte">Cierre</p><h1>El árbol que continúa creciendo</h1><div class="lectura autor">${bloques(D.cierre)}</div>
+  <div class="anclaje" style="--c:#C8A96E"><div class="mi">MI DIMENSIÓN ELEGIDA</div>
+   <div class="campo"><label>Dimensión</label><select data-k="cierre.dim" style="width:100%;padding:10px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)"><option value="" style="color:#000">Elige una…</option>${ORDEN_DIM.map(d=>`<option style="color:#000" ${val('cierre.dim')===d?'selected':''}>${esc(d)}</option>`).join('')}</select></div>
+   ${campo('cierre.accion','La acción pequeña que puede ser real')}<div class="dos">${campo('cierre.fecha','Fecha')}${campo('cierre.evidencia','Evidencia concreta')}</div>${campo('cierre.siguiente','Cuando ocurra, mi siguiente paso será')}</div>
+  <p style="text-align:center;font-family:var(--serif);font-size:22px;color:var(--dorado);margin-top:34px" class="autor">${esc(D.lema)}</p>
+  <img src="${IMG.contra}" alt="Contraportada" style="max-width:320px;margin:10px auto;border-radius:10px;box-shadow:var(--sombra)">`;
+}
+
+/* cuaderno */
+function textoCuaderno(){
+  const L=[];const add=(t,v)=>{if(v)L.push({t,v});};
+  const sec=[];
+  F.forEach((f,i)=>{const id='f'+(i+1),it=[];
+    f.preguntas.forEach((q,k)=>{const v=val(id+'.p'+(k+1));if(v)it.push([q,v]);});
+    Object.keys(S.v).filter(k=>k.startsWith(id+'.m.')).forEach(k=>{let v=S.v[k];if(v===true||v==='1')v='✓';if(v)it.push([k.slice((id+'.m.').length),v]);});
+    if(val(id+'.accion'))it.push(['Mi siguiente acción',val(id+'.accion')]);
+    if(val(id+'.fecha'))it.push(['Fecha',val(id+'.fecha')]);
+    if(val(id+'.evidencia'))it.push(['Evidencia de que ocurrió',val(id+'.evidencia')]);
+    if(val(id+'.hecho'))it.push(['Estado','Ya ocurrió ✓']);
+    if(val(id+'.dibujo'))it.push(['Mi dibujo','(guardado en la fábula «'+f.titulo+'»)']);
+    if(it.length)sec.push({t:f.cap+'. '+f.titulo+' — '+f.dim,a:'«'+f.frase+'»',it});});
+  const eq=[];ORDEN_DIM.forEach(d=>{const i=idxDim(d),k='eq.'+(i+1);const s=val(k+'.s'),fu=val(k+'.f'),ac=val(k+'.a');if(s!==''||fu||ac)eq.push([d,(s!==''?'Hoy: '+s+'/10':'')+(fu?' · Lo que ya funciona: '+fu:'')+(ac?' · Siguiente acción: '+ac:'')]);});
+  if(eq.length)sec.push({t:'Diseñando tu propio equilibrio',it:eq});
+  if(S.reg.length)sec.push({t:'Ritual personal · registros',it:S.reg.map(r=>[r.d,'Antes '+r.a+' · Después '+r.b+(r.p?' · Palabra: '+r.p:'')+(r.m?' · Microacción: '+r.m:'')])});
+  const di=[];D.diario.forEach((q,k)=>{const v=val('diario.'+(k+1));if(v)di.push([(k+1)+'. '+q,v]);});
+  if(di.length)sec.push({t:'Diario terapéutico MIELSY',it:di});
+  const ci=['dim','accion','fecha','evidencia','siguiente'].map(k=>[{dim:'Dimensión elegida',accion:'Acción',fecha:'Fecha',evidencia:'Evidencia',siguiente:'Siguiente paso'}[k],val('cierre.'+k)]).filter(x=>x[1]);
+  if(ci.length)sec.push({t:'Cierre · mi dimensión elegida',it:ci});
+  return sec;
+}
+function vCuaderno(){
+  const sec=textoCuaderno();
+  return `<p class="parte">Mi cuaderno</p><h1>Mi cuaderno MIELSY</h1>
+  <p class="sub">Aquí se reúne todo lo que escribiste en el libro. Se guarda solo en este dispositivo y navegador.</p>
+  <div class="botones" style="margin:0 0 20px"><button class="btn" id="bImp">Imprimir o guardar en PDF</button><button class="btn claro" id="bTxt">Descargar (.txt)</button><button class="btn claro" id="bBorrar">Borrar todo</button></div>
+  <div class="tarjeta cuad">${sec.length?sec.map(s=>`<h3>${esc(s.t)}</h3>${s.a?`<p style="font-style:italic;font-family:var(--serif)">${esc(s.a)}</p>`:''}${s.it.map(([q,v])=>`<div class="item"><small>${esc(q)}</small>${esc(v).replace(/\n/g,'<br>')}</div>`).join('')}`).join(''):'<p class="vacio">Todavía no has escrito nada. Empieza por cualquier fábula: lo que escribas aparecerá aquí.</p>'}</div>`;
+}
+function textoPlano(){const sec=textoCuaderno();let t='MI CUADERNO · Las 13 Fábulas del Bienestar MIELSY®\n'+new Date().toLocaleDateString('es')+'\n\n';sec.forEach(s=>{t+='== '+s.t+' ==\n'+(s.a?s.a+'\n':'');s.it.forEach(([q,v])=>t+='- '+q+': '+v+'\n');t+='\n';});return t+'MIELSY® — Mi Equilibrio Lo Siento Ya\n';}
+
+/* ---------- comportamiento ---------- */
+let timers=[],respT=[],obs=null;
+function pararTodo(){timers.forEach(t=>clearInterval(t));timers=[];respT.forEach(t=>clearTimeout(t));respT=[];if(obs){obs.disconnect();obs=null;}}
+let actx;function campana(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[523.25,659.25].forEach((f,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,actx.currentTime+k*.25);g.gain.linearRampToValueAtTime(.12,actx.currentTime+k*.25+.05);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+k*.25+2.2);o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+k*.25);o.stop(actx.currentTime+k*.25+2.3);});}catch(e){}}
+function enlazarRelojes(root){
+  $$('[data-reloj]',root).forEach(r=>{
+    const b=$('button',r),p=$('.p',r),tx=$('text',r),C=2*Math.PI*30;let tot=+r.dataset.seg,rest=tot,iv=null;
+    r._reset=s=>{clearInterval(iv);iv=null;tot=rest=s;tx.textContent=mmss(s);p.style.strokeDashoffset=0;b.textContent=b.dataset.t||b.textContent;};
+    b.dataset.t=b.textContent;
+    b.onclick=()=>{if(iv){clearInterval(iv);iv=null;b.textContent='Continuar';return;}
+      if(rest<=0)rest=tot;b.textContent='Pausar';
+      iv=setInterval(()=>{rest--;tx.textContent=mmss(Math.max(rest,0));p.style.strokeDashoffset=C*(1-rest/tot);
+        if(rest<=0){clearInterval(iv);iv=null;b.textContent='Repetir';campana();toast('Tiempo cumplido. Vuelve con calma.');}},1000);timers.push(iv);};
+  });
+}
+function enlazarCampos(root){
+  $$('[data-k]',root).forEach(el=>{
+    const ev=el.type==='range'||el.type==='checkbox'||el.tagName==='SELECT'?'input':'input';
+    el.addEventListener(ev,()=>{
+      const k=el.dataset.k;S.v[k]=el.type==='checkbox'?(el.checked?'1':''):el.value;
+      if(el.type==='range'){const o=el.parentElement.querySelector('output');if(o)o.textContent=el.value;}
+      if(el.hasAttribute('data-radar'))radar();
+      guardar(true);
+    });
+    if(el.type==='range'){el.addEventListener('pointerdown',()=>{if(S.v[el.dataset.k]===undefined||S.v[el.dataset.k]===''){S.v[el.dataset.k]=el.value;const o=el.parentElement.querySelector('output');if(o)o.textContent=el.value;if(el.hasAttribute('data-radar'))radar();guardar(true);}});}
+  });
+}
+function enlazar(app,r){
+  enlazarCampos(app);enlazarRelojes(app);
+  const lib=$('#libro');if(lib)lib.onclick=()=>lib.classList.toggle('vuelta');
+  if(r.startsWith('fabula/')){
+    const n=+r.split('/')[1],id='f'+n;
+    const b=$('#bResp');b.onclick=()=>respirar(b);
+    $$('.chips[data-for]').forEach(ch=>{$$('button',ch).forEach(bt=>bt.onclick=()=>{const k=ch.dataset.for;S.v[k]=bt.textContent;$$('button',ch).forEach(x=>x.classList.toggle('on',x===bt));const inp=$(`[data-k="${CSS.escape(k)}"]`);if(inp)inp.value=bt.textContent;guardar(true);});});
+    const opc=$('#opcT');if(opc)$$('button',opc).forEach(bt=>bt.onclick=()=>{$$('button',opc).forEach(x=>x.classList.toggle('on',x===bt));const rl=$('[data-reloj="micro"]');rl._reset(+bt.dataset.min*60);});
+    if($('#lienzo'))lienzo(id);
+    obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!S.leida[n]){S.leida[n]=1;guardar();progreso();toast('Fábula leída · '+Object.keys(S.leida).length+' de 13');}});},{threshold:.4});
+    obs.observe($('#finFab'));
+  }
+  if(r==='arbol')$$('.hoja').forEach(h=>h.onclick=()=>{const i=+h.dataset.i,f=F[i];$('#pop').innerHTML=`<div class="tarjeta" style="--c:${META[i].c}"><img src="${IMG['f'+i]}" alt="" style="border-radius:14px"><div><span class="chip">${esc(f.dim)}</span><h3 style="margin:.3em 0">${esc(f.titulo)}</h3><p class="autor" style="font-family:var(--serif);font-style:italic">«${esc(f.frase)}»</p><a class="btn peq" href="#/fabula/${i+1}">Leer la fábula</a></div></div>`;$('#pop').scrollIntoView({behavior:'smooth',block:'nearest'});});
+  if(r==='equilibrio'){radar();$('#bFoto').onclick=()=>{const vs=ORDEN_DIM.map(d=>({d,v:val('eq.'+(idxDim(d)+1)+'.s')})).filter(x=>x.v!=='');if(!vs.length){toast('Primero marca al menos una dimensión');return;}
+    const p=(vs.reduce((a,x)=>a+ +x.v,0)/vs.length).toFixed(1),mx=vs.reduce((a,x)=>+x.v>+a.v?x:a),mn=vs.reduce((a,x)=>+x.v<+a.v?x:a);
+    const fotos=S.v['eq.fotos']?JSON.parse(S.v['eq.fotos']):[];fotos.push({d:new Date().toLocaleDateString('es'),p,a:mx.d.split('/')[0],b:mn.d.split('/')[0]});S.v['eq.fotos']=JSON.stringify(fotos);guardar();radar();toast('Mapa guardado');};}
+  if(r==='ritual'){pintarPaso();pintarHist();
+    $('#pasos').onclick=e=>{const b=e.target.closest('button');if(!b)return;pasoR=+b.dataset.p;pintarPaso();};
+    $('#pasoCaja').addEventListener('click',e=>{const b=e.target.closest('[data-mov]');if(!b)return;if(b.dataset.mov==='fin'){$('#bReg').scrollIntoView({behavior:'smooth',block:'center'});return;}timers.forEach(t=>clearInterval(t));pasoR=Math.max(0,Math.min(5,pasoR+ +b.dataset.mov));pintarPaso();});
+    $('#bReg').onclick=()=>{S.reg.push({d:new Date().toLocaleDateString('es'),a:val('rit.antes')||'–',b:val('rit.despues')||'–',p:val('rit.palabra'),m:val('rit.micro')});['rit.antes','rit.despues','rit.palabra','rit.micro'].forEach(k=>delete S.v[k]);guardar();toast('Registro guardado');navegar();};}
+  if(r==='tarjetas'){
+    $$('.carta').forEach(c=>c.onclick=e=>{if(e.target.closest('a'))return;c.classList.toggle('vuelta');});
+    $('#bVoltear').onclick=()=>{const todas=$$('.carta'),algunaCerrada=todas.some(c=>!c.classList.contains('vuelta'));todas.forEach(c=>c.classList.toggle('vuelta',algunaCerrada));};
+    $('#bSacar').onclick=()=>{const cs=$$('.carta');cs.forEach(c=>c.classList.remove('vuelta','brilla'));const c=cs[Math.floor(Math.random()*cs.length)];c.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{c.classList.add('brilla');setTimeout(()=>c.classList.add('vuelta'),900);},500);};}
+  if(r==='cuaderno'){
+    $('#bImp').onclick=()=>{const sec=textoCuaderno();$('#impresion').innerHTML=`<h1 style="font-size:20pt;color:#1A3A5C">Mi cuaderno · Las 13 Fábulas del Bienestar MIELSY®</h1><p>${new Date().toLocaleDateString('es')}</p>`+sec.map(s=>`<h2 style="font-size:14pt;color:#1A3A5C;border-bottom:1px solid #C8A96E">${esc(s.t)}</h2>${s.it.map(([q,v])=>`<p><b>${esc(q)}</b><br>${esc(v).replace(/\n/g,'<br>')}</p>`).join('')}`).join('')+'<p style="margin-top:20px;color:#2D6A4F">MIELSY® — Mi Equilibrio Lo Siento Ya</p>';document.body.classList.add('imprime-cuaderno');window.print();setTimeout(()=>document.body.classList.remove('imprime-cuaderno'),800);};
+    $('#bTxt').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([textoPlano()],{type:'text/plain;charset=utf-8'}));a.download='Mi_cuaderno_13_Fabulas_MIELSY.txt';document.body.appendChild(a);a.click();a.remove();};
+    $('#bBorrar').onclick=()=>{if(confirm('¿Borrar todo lo que escribiste en este dispositivo? No se puede deshacer.')){S.v={};S.reg=[];S.leida={};S.ult='';guardar();navegar();toast('Cuaderno borrado');}};}
+}
+function respirar(b){
+  const o=$('#orbe'),m=$('#msgResp');b.disabled=true;let t=0;
+  const paso=(txt,cls,ms)=>{respT.push(setTimeout(()=>{m.textContent=txt;o.className='orbe '+cls;},t));t+=ms;};
+  for(let k=1;k<=2;k++){paso(`Respiración ${k} · inhala suave…`,'in',4000);paso('…y exhala despacio','out',6000);}
+  respT.push(setTimeout(()=>{m.textContent='Comienza la lectura cuando quieras.';o.className='orbe';b.disabled=false;b.textContent='Repetir';},t));
+}
+function lienzo(id){
+  const cv=$('#lienzo'),cx=cv.getContext('2d'),k=id+'.dibujo';let col='#1A3A5C',dib=false,ult=null;
+  const tam=()=>{const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);cx.fillStyle='#fff';cx.fillRect(0,0,r.width,r.height);
+    if(S.v[k]){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,r.width,r.height);im.src=S.v[k];}};
+  tam();
+  const pt=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+  cv.onpointerdown=e=>{dib=true;ult=pt(e);cv.setPointerCapture(e.pointerId);};
+  cv.onpointermove=e=>{if(!dib)return;const p=pt(e);cx.strokeStyle=col;cx.lineWidth=4;cx.lineCap='round';cx.beginPath();cx.moveTo(ult.x,ult.y);cx.lineTo(p.x,p.y);cx.stroke();ult=p;};
+  const fin=()=>{if(!dib)return;dib=false;try{S.v[k]=cv.toDataURL('image/jpeg',.7);}catch(e){}guardar(true);};
+  cv.onpointerup=fin;cv.onpointerleave=fin;
+  $$('#colores button[data-c]').forEach(b=>b.onclick=()=>{col=b.dataset.c;$$('#colores button[data-c]').forEach(x=>x.classList.toggle('on',x===b));});
+  $('#bBorrarL').onclick=()=>{delete S.v[k];guardar();tam();};
+}
+
+/* pie */
+$('#logoTop').src=IMG.logoEd;
+$('#aulaLink').href=AULA_URL;
+$('#pie').innerHTML=`<img src="${IMG.logoM}" alt="MIELSY"><div><b>Las 13 Fábulas del Bienestar MIELSY</b> · Editorial MIELSY · Edición de trabajo 2026</div><div>Contenido formativo: no sustituye la ayuda médica ni psicológica; es un complemento de estas en la etapa de prevención.</div><div style="margin-top:6px"><a href="${AULA_URL}">Aula MIELSY®</a> · Libro gratuito</div><div style="margin-top:6px">MIELSY® — Mi Equilibrio Lo Siento Ya · Todos los derechos reservados.</div>`;
+navegar();
+})();
+</script>
+<script src="../../pwa.js" defer></script>
+</body>
+</html>
