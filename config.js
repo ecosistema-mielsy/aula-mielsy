@@ -53,6 +53,18 @@ window.AULA_MIELSY = {
       pagina: 'bienestar', boton: 'Conocer el programa ›',
       espacio: 'general', tipo: 'programa'
     }
+    ,{
+      id: 'fab13',
+      titulo: 'Las 13 Fábulas del Bienestar MIELSY®',
+      etiqueta: 'Libro digital gratuito',
+      descripcion: 'Trece personajes y trece dimensiones del bienestar. Cada fábula trae respiración guiada, pausa, reflexión y un ejercicio interactivo.',
+      isbn: '',
+      portada: 'portada-fab13.webp',
+      muestra: 'libros/fab13/',
+      lector: 'libros/fab13/',
+      sinVenta: true,
+      espacio: 'general', tipo: 'libro'
+    }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
     ,{
       id: 'aventuras',
