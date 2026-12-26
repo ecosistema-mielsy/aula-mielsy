@@ -69,7 +69,7 @@ window.AULA_MIELSY = {
       id: 'dnaph',
       titulo: 'Diplomado en Neurociencia Aplicada al Potencial Humano',
       etiqueta: 'Diplomado · 60 horas',
-      descripcion: 'Competencias humanas en la Era de la IA. 17 módulos con conferencias, lecturas con audio, infografías, cómics, juegos y retos; IEBI-M13 inicial y final, plan de 30 días y certificado verificable con tres firmas y sello. Módulo 0 gratis.',
+      descripcion: 'La inteligencia artificial cambia el trabajo; lo que te hace insustituible es lo más humano que tienes. Comprende cómo funciona tu cerebro y potencia tu comunicación, tu pensamiento crítico, tu manejo de las emociones y tu liderazgo. 60 horas a tu ritmo, con evaluación de tu bienestar antes y después, plan de 30 días y certificado verificable. El módulo 0 es gratis: empieza hoy.',
       isbn: '',
       portada: 'libros/dnaph/portada-dnaph.webp',
       muestra: 'libros/dnaph/#/registro',

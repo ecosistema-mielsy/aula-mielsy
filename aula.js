@@ -128,7 +128,9 @@ function renderCatalog() {
     else if (ps.length && aLaVenta) {
       const min = ps.reduce((a, b) => a.precio <= b.precio ? a : b), q = p => Math.ceil(p.precio * ((conf && conf.tipoCambio) || 7.8));
       precios.append(h('p', { class: 'price-from' }, 'Desde ', h('b', {}, usd(min.precio)), conf.recurrente ? ' · o Q' + q(min) : ''),
-        h('ul', { class: 'plans-mini' }, ps.map(p => h('li', {}, h('span', {}, p.nombre), h('b', {}, usd(p.precio) + (conf.recurrente ? ' · Q' + q(p) : ''))))));
+        ps.length <= (CFG.MAX_PLANES_FICHA || 3)
+          ? h('ul', { class: 'plans-mini' }, ps.map(p => h('li', {}, h('span', {}, p.nombre), h('b', {}, usd(p.precio) + (conf.recurrente ? ' · Q' + q(p) : '')))))
+          : h('p', { class: 'muted' }, ps.every(p => p.precio === min.precio) ? ps.length + ' opciones, todas a ' + usd(min.precio) + (conf.recurrente ? ' · Q' + q(min) : '') + '. Elige la tuya al pulsar «Comprar».' : ps.length + ' opciones. Elige la tuya al pulsar «Comprar».'));
       if (conf.ejemplo) precios.append(h('p', { class: 'muted' }, 'Precios de ejemplo: en la web publicada se leen en vivo.'));
     } else if (L.producto && CONFC && !aLaVenta) precios.append(h('p', { class: 'muted' }, 'Muy pronto a la venta. Mientras tanto, pruébalo gratis.'));
     else precios.append(h('p', { class: 'muted' }, conf ? 'Consulta los planes vigentes al pulsar «Comprar».' : 'Cargando precios…'));
