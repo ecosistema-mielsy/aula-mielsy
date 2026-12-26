@@ -3469,6 +3469,7 @@ function revisarFinModulo(id) {
   const s = M(id);
   if (!s.hecho && moduloHecho(id)) {
     s.hecho = true; s.fechaFin = new Date().toISOString(); guardar(); confeti();
+    if (id === 0 && !tieneAcceso()) { toast("¡Completaste el módulo 0! Inscríbete para seguir con el módulo 1.", 4000); setTimeout(() => { location.hash = "#/comprar"; }, 2600); return; }
     toast(id === ID_C ? "¡Completaste todo el diplomado!" : `¡Módulo completado! ${id < ID_C ? "Se desbloqueó el siguiente." : ""}`, 4000);
   }
 }
@@ -3676,7 +3677,20 @@ function vPanel() {
   </div></section>
   ${b0 ? `<section class="seccion" style="padding-top:0"><div class="contenedor rejilla r2"><div class="tarjeta"><h3>Tu brújula de bienestar inicial</h3><div class="radar">${radarSVG(BRUJULA.map(b => b.dim), [{ v: BRUJULA.map(b => b0[b.id]), c: "#A46BDE" }].concat(E.diag.t1.brujula ? [{ v: BRUJULA.map(b => E.diag.t1.brujula[b.id]), c: "#7DB52A" }] : []))}</div></div>
     <div class="tarjeta"><h3>Tu plan de 30 días</h3>${E.plan30 ? planResumen() : `<p>En el módulo 15 diseñarás tu paisaje interno y en el módulo 16 activarás tu plan personalizado de bienestar de 30 días.</p>`}</div></div></section>` : ""}`);
-  $$(".mod").forEach(c => c.onclick = () => { const id = +c.dataset.id; if (!desbloqueado(id)) { toast("Completa la etapa anterior para desbloquear esta."); return; } location.hash = "#/modulo/" + id; });
+  $$(".mod").forEach(c => c.onclick = () => { const id = +c.dataset.id; if (id > 0 && !tieneAcceso() && !PREVIA) { location.hash = "#/comprar"; return; } if (!desbloqueado(id)) { toast("Completa la etapa anterior para desbloquear esta."); return; } location.hash = "#/modulo/" + id; });
+  if (!tieneAcceso() && !PREVIA) bannerInscripcion();
+}
+/* Aviso visible en el panel para quien está probando gratis: precio vigente y botón de inscripción */
+async function bannerInscripcion() {
+  const hero = document.querySelector("section.hero"); if (!hero || $("#bInsc")) return;
+  hero.insertAdjacentHTML("afterend", `<section class="seccion no-imprimir" id="bInsc" style="margin-top:-70px;position:relative;z-index:3;padding-bottom:0"><div class="contenedor"><div class="tarjeta" style="display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid #D9B44A">
+    <div style="flex:1;min-width:240px"><span class="etq-inter" style="background:#D9B44A;color:#2B2200">Estás probando gratis</span>
+      <h3 style="margin:8px 0 4px">El módulo 0 es tuyo. Inscríbete para seguir con los módulos 1 al 16 y obtener tu certificado.</h3>
+      <p id="bInscP" style="margin:0;color:var(--gris)">IEBI-M13 inicial y final, plan de 30 días y certificado verificable de ${CONFIG.HORAS} horas.</p></div>
+    <a class="btn oro" href="#/comprar">Ver la inscripción</a></div></div></section>`);
+  const pr = await cargarPrecios(), p = $("#bInscP"); if (!pr || !p) return;
+  if (pr.aLaVenta) p.innerHTML = pr.lanzamiento ? `<b>${usd(pr.individual)}</b> precio de lanzamiento <span style="text-decoration:line-through">${usd(pr.regular)}</span> · hasta el ${fmtFecha(pr.hasta)}. Instituciones: desde ${usd(Math.min.apply(null, pr.institucional.map(x => x.precio)))} por persona.` : `<b>${usd(pr.individual)}</b> · todo incluido. Instituciones: desde ${usd(Math.min.apply(null, pr.institucional.map(x => x.precio)))} por persona.`;
+  else p.textContent = "Las inscripciones abren muy pronto. Mientras tanto, disfruta el módulo 0.";
 }
 function tarjetaModulo(m) {
   const d = DOMINIOS[m.dominio], pr = progresoMod(m.id), lock = !desbloqueado(m.id), hecho = M(m.id).hecho;
