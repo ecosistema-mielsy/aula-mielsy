@@ -3481,7 +3481,7 @@ function barra() {
   return `<header class="barra no-imprimir"><div class="contenedor">
     <a class="marca" href="#/"><img src="${IMG.logo}" alt="Instituto MIELSY"><span><b>Aula MIELSY®</b><small>Neurociencia aplicada</small></span></a>
     <button class="menu-btn" onclick="this.nextElementSibling.classList.toggle('abierto')">☰</button>
-    <nav><a href="#/">Inicio</a><a href="#/programa">Programa</a>${E.usuario ? `<a href="#/informe">Mi progreso</a>` : ""}<a href="#/verificar">Verificar certificado</a>${!SES.acceso && !PREVIA ? `<a href="#/acceso">Entrar</a>` : ""}${E.usuario ? `<a href="#/perfil">Perfil</a><div class="anillo" style="--p:${p}" data-t="${p}%" title="Avance del diplomado"></div>` : `<a class="btn chico" href="#/registro" style="color:#fff">Inscribirme</a>`}</nav>
+    <nav><a href="/" title="Volver al Aula MIELSY®">← Aula MIELSY®</a><a href="/#biblioteca">Mi biblioteca</a><a href="#/">Inicio</a><a href="#/programa">Programa</a>${E.usuario ? `<a href="#/informe">Mi progreso</a>` : ""}<a href="#/verificar">Verificar certificado</a>${!SES.acceso && !PREVIA ? `<a href="#/acceso">Entrar</a>` : ""}${E.usuario ? `<a href="#/perfil">Perfil</a><div class="anillo" style="--p:${p}" data-t="${p}%" title="Avance del diplomado"></div>` : `<a class="btn chico" href="#/registro" style="color:#fff">Inscribirme</a>`}</nav>
   </div></header>`;
 }
 function selloHTML(extra = "") { return `<div class="sello-mielsy" style="${extra}">${ICON.escudo.replace("<svg", '<svg width="18" height="18"')}<span>${SELLO}</span></div>`; }
