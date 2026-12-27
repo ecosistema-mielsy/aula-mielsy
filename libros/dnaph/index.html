@@ -3573,9 +3573,11 @@ function tarjetaPrecio() {
 async function pintarPrecio() {
   const pr = await cargarPrecios(), t = $("#precioTxt"); if (!t) return;
   if (!pr) { t.innerHTML = `<span style="font-size:1rem;color:var(--gris)">Consulta el precio en el Aula MIELSY®</span>`; return; }
-  t.innerHTML = pr.lanzamiento ? `${usd(pr.individual)} <small>precio de lanzamiento</small><div class="tachado">Precio regular ${usd(pr.regular)} · hasta el ${fmtFecha(pr.hasta)}</div>` : `${usd(pr.individual)}`;
-  const b = $("#bComprar"); if (b && pr.urlCompra) b.href = pr.urlCompra; if (b && !pr.aLaVenta) { b.textContent = "Próximamente"; b.removeAttribute("href"); b.classList.add("claro"); }
-  const ti = $("#instTramos"); if (ti) ti.innerHTML = pr.institucional.map(x => `<span class="chip">${x.desde}${x.hasta > 9999 ? " o más" : "–" + x.hasta} personas: ${usd(x.precio)} c/u</span>`).join("") + (pr.institucional.length && pr.institucional[pr.institucional.length - 1].hasta < 9999 ? `<span class="chip">Más de ${pr.institucional[pr.institucional.length - 1].hasta}: cotización</span>` : "");
+  t.innerHTML = pr.lanzamiento ? `${usd(pr.individual)} <small>precio de lanzamiento</small><div class="tachado">Precio regular ${usd(pr.regular)} · hasta el ${fmtFecha(pr.hasta)}</div>`
+    : pr.proximo ? `${usd(pr.individual)} <small>precio de lanzamiento</small><div class="tachado">Inscripciones desde el ${fmtFecha(pr.abre)} hasta el ${fmtFecha(pr.hasta)} · después ${usd(pr.regular)}</div>` : `${usd(pr.individual)}`;
+  const b = $("#bComprar"); if (b && pr.urlCompra) b.href = pr.urlCompra; if (b && !pr.aLaVenta) { b.textContent = pr.proximo ? "Disponible desde el " + fmtFecha(pr.abre) : "Próximamente"; b.removeAttribute("href"); b.classList.add("claro"); }
+  const fi = $("#fInst button"); if (fi && !pr.aLaVenta) { fi.disabled = true; fi.textContent = pr.proximo ? "Disponible desde el " + fmtFecha(pr.abre) : "Próximamente"; }
+  const ti = $("#instTramos"); if (ti) ti.innerHTML = pr.institucional.map(x => `<span class="chip" style="background:#EEF1FB;color:#0B2150;border:1px solid #D5DBEE;font-weight:700">${x.desde}${x.hasta > 9999 ? " o más" : "–" + x.hasta} personas: ${usd(x.precio)} c/u</span>`).join("") + (pr.institucional.length && pr.institucional[pr.institucional.length - 1].hasta < 9999 ? `<span class="chip" style="background:#EEF1FB;color:#0B2150;border:1px solid #D5DBEE;font-weight:700">Más de ${pr.institucional[pr.institucional.length - 1].hasta}: cotización</span>` : "");
 }
 function vRegistro() {
   if (E.usuario && (SES.acceso || E.usuario.invitado)) { location.hash = "#/"; return; }
@@ -3594,7 +3596,7 @@ function vRegistro() {
     guardar(); toast(`¡Bienvenida/o, ${n.split(" ")[0]}! Empieza por el módulo 0.`); location.hash = "#/modulo/0";
   };
 }
-const ERRORES = { EMAIL_INVALIDO: "Ese correo no parece válido.", CODIGO_INCORRECTO: "El código no es correcto. Revísalo e intenta de nuevo.", CODIGO_VENCIDO: "El código venció. Pide uno nuevo.", DEMASIADOS_INTENTOS: "Demasiados intentos. Espera unos minutos.", SIN_LICENCIA: "Ese correo no tiene una inscripción activa.", CODIGO_INVALIDO: "No encontramos ese código.", CODIGO_SIN_PLAZAS: "Ese código ya usó todas sus plazas. Habla con tu institución.", CODIGO_VENCIDO_INST: "Ese código ya venció.", CODIGO_INACTIVO: "Ese código no está activo.", MINIMO_5: "La inscripción institucional es para 5 personas o más.", COTIZAR: "Para ese número de personas preparamos una cotización: escríbenos desde el Aula MIELSY®.", PASARELA_NO_CONFIGURADA: "El pago en línea aún no está disponible. Escríbenos desde el Aula MIELSY®.", FALTA_INSTITUCION: "Escribe el nombre de la institución." };
+const ERRORES = { AUN_NO_A_LA_VENTA: "Las inscripciones todavía no han abierto.", EMAIL_INVALIDO: "Ese correo no parece válido.", CODIGO_INCORRECTO: "El código no es correcto. Revísalo e intenta de nuevo.", CODIGO_VENCIDO: "El código venció. Pide uno nuevo.", DEMASIADOS_INTENTOS: "Demasiados intentos. Espera unos minutos.", SIN_LICENCIA: "Ese correo no tiene una inscripción activa.", CODIGO_INVALIDO: "No encontramos ese código.", CODIGO_SIN_PLAZAS: "Ese código ya usó todas sus plazas. Habla con tu institución.", CODIGO_VENCIDO_INST: "Ese código ya venció.", CODIGO_INACTIVO: "Ese código no está activo.", MINIMO_5: "La inscripción institucional es para 5 personas o más.", COTIZAR: "Para ese número de personas preparamos una cotización: escríbenos desde el Aula MIELSY®.", PASARELA_NO_CONFIGURADA: "El pago en línea aún no está disponible. Escríbenos desde el Aula MIELSY®.", FALTA_INSTITUCION: "Escribe el nombre de la institución." };
 const msgError = e => ERRORES[e] || "No se pudo completar. Intenta de nuevo.";
 function vAcceso() {
   if (!CONFIG.CENTRAL) { vista(`<section class="seccion"><div class="contenedor" style="max-width:620px"><div class="tarjeta"><h2>Entrar</h2><p>Esta copia del aula es de demostración y no está conectada a la central de pagos.</p></div></div></section>`); return; }
@@ -3690,6 +3692,7 @@ async function bannerInscripcion() {
     <a class="btn oro" href="#/comprar">Ver la inscripción</a></div></div></section>`);
   const pr = await cargarPrecios(), p = $("#bInscP"); if (!pr || !p) return;
   if (pr.aLaVenta) p.innerHTML = pr.lanzamiento ? `<b>${usd(pr.individual)}</b> precio de lanzamiento <span style="text-decoration:line-through">${usd(pr.regular)}</span> · hasta el ${fmtFecha(pr.hasta)}. Instituciones: desde ${usd(Math.min.apply(null, pr.institucional.map(x => x.precio)))} por persona.` : `<b>${usd(pr.individual)}</b> · todo incluido. Instituciones: desde ${usd(Math.min.apply(null, pr.institucional.map(x => x.precio)))} por persona.`;
+  else if (pr.proximo) p.innerHTML = `Inscripciones desde el <b>${fmtFecha(pr.abre)}</b> a precio de lanzamiento: <b>${usd(pr.individual)}</b> <span style="text-decoration:line-through">${usd(pr.regular)}</span> hasta el ${fmtFecha(pr.hasta)}. Instituciones: ${usd(Math.min.apply(null, pr.institucional.map(x => x.precio)))} por persona. Mientras tanto, disfruta el módulo 0.`;
   else p.textContent = "Las inscripciones abren muy pronto. Mientras tanto, disfruta el módulo 0.";
 }
 function tarjetaModulo(m) {
