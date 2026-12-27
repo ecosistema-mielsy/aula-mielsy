@@ -74,7 +74,7 @@ window.AULA_MIELSY = {
       portada: 'libros/dnaph/portada-dnaph.webp',
       muestra: 'libros/dnaph/#/registro',
       lector: 'libros/dnaph/',
-      producto: 'DNAPH',
+      producto: 'DNAPH', palabra: 'dnaph',
       espacio: 'general', tipo: 'diplomado'
     }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.

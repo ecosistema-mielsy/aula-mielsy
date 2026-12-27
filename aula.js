@@ -186,6 +186,8 @@ function recursos(c) {
   const DIM13 = ['Física', 'Mental', 'Emocional', 'Espiritual', 'Creativa', 'Profesional', 'Económica', 'Familiar', 'Amor y Pareja', 'Social', 'Cultural', 'Medioambiental', 'Digital'];
   [...inc].filter(x => /^vol\d\d$/.test(x)).sort().forEach(x => { const n = parseInt(x.slice(3), 10);
     if (n >= 1 && n <= 13) out.push(['Trece Puertas · Volumen ' + n + ' · ' + DIM13[n - 1], 'Fábulas MIELSY® · de por vida', 'volumen.html?v=' + n, 'Leer']); });
+  // Productos de la central con palabra de acceso (diplomados, cursos, libros nuevos): su ficha dice «palabra»
+  (CFG.LIBROS || []).forEach(L => { if (L.palabra && inc.has(L.palabra)) out.push([L.titulo, L.etiqueta || 'Tu acceso', L.lector || L.muestra || '#', 'Entrar']); });
   return out;
 }
 function renderLibrary() {
