@@ -3340,7 +3340,8 @@ const CONFIG = {
   PRODUCTO: "DNAPH",           // ID del diplomado en la central
   URL_COMPRA: "https://aula.mielsy.org/comprar.html?producto=DNAPH",
   URL_AULA_MIELSY: "https://aula.mielsy.org/",
-  URL_PUBLICA: "https://aula.mielsy.org/libros/dnaph", // dirección pública del diplomado (para el QR del certificado)
+  URL_PUBLICA: "https://aula.mielsy.org/libros/dnaph",
+  URL_VERIFICAR: "https://aula.mielsy.org/verificar", // página única de verificación de certificados MIELSY, // dirección pública del diplomado (para el QR del certificado)
   DEMO: true,                  // permite desbloquear todo en «vista de revisión»
   LANGUAGETOOL: true,          // revisión gramatical adicional con LanguageTool (servicio público gratuito)
   EVALUACION_IA: false,        // true = el Apps Script evalúa los casos con IA usando la rúbrica oficial
@@ -4132,7 +4133,7 @@ function vInforme() { vista(`<section class="seccion"><div class="contenedor">${
 
 /* ---------- Certificado ---------- */
 function certHTML(c) {
-  const url = `${CONFIG.URL_PUBLICA}/#/verificar/${c.codigo}`, qr = qrSVG(url);
+  const url = `${CONFIG.URL_VERIFICAR}?c=${c.codigo}`, qr = qrSVG(url);
   const guil = `<svg class="guilloche" viewBox="0 0 1123 794" preserveAspectRatio="none">${Array.from({ length: 26 }, (_, i) => `<ellipse cx="${640}" cy="397" rx="${120 + i * 17}" ry="${70 + i * 11}" fill="none" stroke="${["#E9DDFB", "#E6F4D6", "#F3E8C6", "#DCE9FB"][i % 4]}" stroke-width="1"/>`).join("")}</svg>`;
   const banda = `<div class="banda"><div class="vert">CIENCIA · CONCIENCIA · BIENESTAR</div><div class="esferas">${["#7DB52A", "#D9B44A", "#A46BDE", "#2F80ED"].map(x => `<i style="background:radial-gradient(circle at 30% 30%,#fff,${x} 55%)"></i>`).join("")}</div></div>`;
   const fFin = fmtFecha(c.fecha), fIni = c.inicio ? fmtFecha(c.inicio) : "";
@@ -4143,7 +4144,7 @@ function certHTML(c) {
       <div class="dipl">DIPLOMADO EN NEUROCIENCIA APLICADA<br>AL POTENCIAL HUMANO</div><div class="dipl-sub">Competencias humanas en la Era de la IA</div>
       <div class="texto" style="margin-top:8px">con una carga horaria de <b>${CONFIG.HORAS} horas académicas</b>, en modalidad virtual, con una calificación final de <b>${c.nota}/100</b>.</div>
       <div class="fecha">${CONFIG.LUGAR}, ${fFin}</div></div>
-    <div class="verif-sup"><div class="qr">${qr}</div><div>Código de verificación<br><b>${c.codigo}</b><br>${esc(CONFIG.URL_PUBLICA.replace(/^https?:\/\//, ""))}</div></div>
+    <div class="verif-sup"><div class="qr">${qr}</div><div>Código de verificación<br><b>${c.codigo}</b><br>${esc(CONFIG.URL_VERIFICAR.replace(/^https?:\/\//, ""))}</div></div>
     <div class="pie-cert">${CONFIG.FIRMANTES.map(f => `<div class="firma">${f.sello ? `<img class="sello" src="${IMG.sello}" alt="Sello Dirección General">` : ""}<div class="trazo">${f.img ? `<img src="${IMG["firma_" + f.img] || f.img}" alt="Firma">` : ""}</div><div class="ln"></div><b>${esc(f.nombre)}</b><span>${esc(f.cargo)}</span></div>`).join("")}</div></div></div>`;
   const dorso = `<div class="cert dorso">${guil}${banda}<div class="marco"></div>
     <div class="cuerpo"><h2>Programa académico</h2><div class="subt">Diplomado en Neurociencia Aplicada al Potencial Humano · Competencias humanas en la Era de la IA</div>
@@ -4152,7 +4153,7 @@ function certHTML(c) {
         <tr class="total"><td></td><td>Carga horaria total</td><td></td><td class="h">${CONFIG.HORAS} h</td></tr></tbody></table>
       <div class="lado"><div class="caja-d"><h4>Datos del programa</h4><b>Participante:</b> ${esc(c.nombre)}<br><b>Modalidad:</b> virtual asincrónica, a ritmo propio<br>${fIni ? `<b>Período:</b> ${fIni} – ${fFin}<br>` : ""}<b>Calificación final:</b> ${c.nota}/100<br><b>Evaluación:</b> formativa, sumativa, examen integrador y autoevaluación inicial y final</div>
         <div class="caja-d"><h4>Competencias desarrolladas</h4><div class="mini-chips">${["Agencia humana", "Pensamiento crítico", "Discernimiento", "Metacognición", "Inteligencia emocional", "Resiliencia", "Autorregulación", "Adaptabilidad", "Atención", "Empatía", "Comunicación", "Creatividad", "Ética y decisión", "Bienestar integral"].map(x => `<span>${x}</span>`).join("")}</div></div>
-        <div class="caja-d" style="text-align:center"><h4>Verificación oficial</h4><div class="qr-g">${qr}</div><div class="cod">${c.codigo}</div><div style="font-size:9.6px;margin-top:4px">Escanee el código o ingrese a<br><b>${esc(CONFIG.URL_PUBLICA.replace(/^https?:\/\//, ""))}/verificar</b></div></div></div></div>
+        <div class="caja-d" style="text-align:center"><h4>Verificación oficial</h4><div class="qr-g">${qr}</div><div class="cod">${c.codigo}</div><div style="font-size:9.6px;margin-top:4px">Escanee el código o ingrese a<br><b>${esc(CONFIG.URL_VERIFICAR.replace(/^https?:\/\//, ""))}</b></div></div></div></div>
       <div style="font-size:8.6px;color:#6B7590;margin-top:4px;text-align:center;line-height:1.3">Instituto MIELSY® · Editorial MIELSY® · ${CONFIG.LUGAR}</div></div></div>`;
   return { frente, dorso };
 }
@@ -4162,7 +4163,7 @@ function vCertificado() {
   vista(`<section class="seccion"><div class="contenedor"><div class="tit-sec no-imprimir"><div><h2>Mi certificado</h2><p>Frente y dorso. Para guardarlo en PDF, usa «Descargar» y elige «Guardar como PDF» con orientación horizontal y sin márgenes.</p></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn oro" onclick="print()">${ICON.descarga.replace("<svg", '<svg width="18" height="18"')} Descargar PDF</button><button class="btn claro" id="cpV">Copiar enlace de verificación</button></div></div>
     <div class="cert-wrap" id="cw"><div class="cert-escala">${frente}</div><div class="cert-escala">${dorso}</div></div></div></section>`);
-  $("#cpV").onclick = () => { navigator.clipboard?.writeText(`${CONFIG.URL_PUBLICA}/#/verificar/${E.cert.codigo}`); toast("Enlace copiado."); };
+  $("#cpV").onclick = () => { navigator.clipboard?.writeText(`${CONFIG.URL_VERIFICAR}?c=${E.cert.codigo}`); toast("Enlace copiado."); };
   escalarCert();
 }
 function escalarCert() { $$(".cert-escala").forEach(w => { const disp = Math.min(1, ($("#cw").clientWidth) / 1123); w.style.transform = `scale(${disp})`; w.style.height = 794 * disp + "px"; w.style.width = 1123 * disp + "px"; }); }
