@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificar un certificado · Instituto MIELSY®</title>
+<meta name="description" content="Compruebe la autenticidad de un certificado emitido por el Instituto MIELSY® con su código de verificación.">
+<link rel="icon" href="logo-mielsy.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#09275d">
+<style>
+:root{--navy:#09275d;--blue:#0756bb;--gold:#e5a519;--text:#183155;--muted:#58677c;--line:#e1e5ef;--paper:#f8f9fc;--ok:#2e7d32;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--navy);color:#fff;padding:14px 20px}
+header .wrap{max-width:880px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.15rem}
+.brand img{width:36px;height:36px;border-radius:50%;background:#fff}
+.brand em{color:var(--gold);font-style:normal}
+header a.volver{color:#fff;text-decoration:none;font-size:.95rem;opacity:.9}
+main{flex:1;padding:40px 20px}
+.card{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:0 10px 30px rgba(9,39,93,.08)}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase}
+h1{color:var(--navy);margin:8px 0 10px;font-size:1.9rem}
+p.intro{color:var(--muted);line-height:1.55;margin:0 0 22px}
+label{display:block;font-weight:700;margin-bottom:6px}
+.fila{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:220px;font:inherit;font-size:1.05rem;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;text-transform:uppercase;letter-spacing:.04em}
+input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(7,86,187,.15)}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 24px;cursor:pointer}
+.b-azul{background:var(--blue);color:#fff}
+.b-linea{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+#res{margin-top:24px}
+.caja{border-radius:14px;padding:20px 22px}
+.caja.ok{background:#eaf5eb;border:2px solid var(--ok)}
+.caja.bad{background:#fdecea;border:2px solid var(--bad)}
+.caja h2{margin:0 0 12px;font-size:1.3rem}
+.caja.ok h2{color:var(--ok)}.caja.bad h2{color:var(--bad)}
+.caja dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+.caja dt{font-weight:700;color:var(--navy)}.caja dd{margin:0}
+.nota{font-size:.88rem;color:var(--muted);margin-top:22px;line-height:1.5}
+#cam{display:none;margin-top:16px;border-radius:14px;overflow:hidden;background:#000}
+#cam video{width:100%;display:block}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/"><img src="logo-mielsy.webp" alt=""><span>Aula <em>Mielsy</em>®</span></a>
+  <a class="volver" href="/">← Volver al Aula</a>
+</div></header>
+<main>
+  <div class="card">
+    <div class="kicker">Instituto MIELSY® · Verificación</div>
+    <h1>Verificar un certificado</h1>
+    <p class="intro">Escriba el código de verificación que aparece en el certificado, por ejemplo <b>MIELSY-FPC-26-ABC123</b>, o escanee su código QR con la cámara del teléfono.</p>
+    <label for="cod">Código de verificación</label>
+    <div class="fila">
+      <input id="cod" autocomplete="off" spellcheck="false" placeholder="MIELSY-XXXX-00-XXXXXX">
+      <button class="b-azul" id="btn">Verificar</button>
+      <button class="b-linea" id="btnCam" hidden>📷 Escanear QR</button>
+    </div>
+    <div id="cam"><video id="video" playsinline muted></video></div>
+    <div id="res" aria-live="polite"></div>
+    <p class="nota">Solo se muestran el nombre de la persona, el programa, la fecha de emisión y la calificación. Si el certificado fue anulado o el código no existe, aparecerá como no encontrado.</p>
+  </div>
+</main>
+<footer>© Instituto MIELSY® · Ciencia · Conciencia · Bienestar</footer>
+<script>
+/* Dirección /exec de la central de pagos (es pública: la usa toda el Aula). */
+const CENTRAL = "https://script.google.com/macros/s/AKfycby2aHTFEx3BG7csPexzW5NVwz3Tx2Zuj8kMgnrF6YHk-_S8EYxJcY14oEw_WRi00UZE/exec";
+/* Cada programa con certificado agrega aquí el comienzo de su código y la consulta de la central. */
+const PROGRAMAS = [
+  { prefijo: "MIELSY-NAPH-", accion: "dnaphVerificar" },
+  { prefijo: "MIELSY-FPC-",  accion: "fpcVerificar" }
+];
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function limpiar(c) {
+  c = String(c || "").trim();
+  const m = c.match(/[?&#]c=([A-Za-z0-9-]+)/) || c.match(/verificar\/([A-Za-z0-9-]+)/);
+  if (m) c = m[1];
+  return decodeURIComponent(c).toUpperCase().replace(/\s+/g, "");
+}
+function noEncontrado(c) {
+  $("#res").innerHTML = `<div class="caja bad"><h2>✗ Certificado no encontrado</h2><p style="margin:0">No existe un certificado válido con el código <b>${esc(c)}</b>. Revise que esté bien escrito, letra por letra.</p></div>`;
+}
+async function verificar(c) {
+  c = limpiar(c);
+  if (!c) { $("#res").innerHTML = ""; return; }
+  $("#cod").value = c;
+  try { history.replaceState(null, "", "?c=" + encodeURIComponent(c)); } catch (e) {}
+  const prog = PROGRAMAS.find(p => c.startsWith(p.prefijo));
+  if (!prog) { noEncontrado(c); return; }
+  $("#res").innerHTML = '<p class="intro">Consultando…</p>';
+  let r;
+  try { r = await (await fetch(CENTRAL, { method: "POST", body: JSON.stringify({ action: prog.accion, codigo: c }) })).json(); }
+  catch (e) { $("#res").innerHTML = '<p class="intro">No hay conexión en este momento. Intente de nuevo en unos minutos.</p>'; return; }
+  if (!r.ok) { $("#res").innerHTML = `<p class="intro">${r.error === "DEMASIADOS_INTENTOS" ? "Hay demasiadas consultas en este momento. Intente de nuevo en unos minutos." : "No se pudo consultar. Intente de nuevo."}</p>`; return; }
+  if (!r.valido) { noEncontrado(c); return; }
+  const f = new Date(r.fecha).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
+  $("#res").innerHTML = `<div class="caja ok"><h2>✓ Certificado válido</h2><dl>
+    <dt>Nombre</dt><dd>${esc(r.nombre)}</dd>
+    <dt>Programa</dt><dd>${esc(r.programa)}</dd>
+    ${r.horas ? `<dt>Carga horaria</dt><dd>${esc(r.horas)} horas</dd>` : ""}
+    <dt>Fecha de emisión</dt><dd>${f}</dd>
+    <dt>Calificación</dt><dd>${esc(r.nota)}${String(r.nota).includes("%") ? "" : " / 100"}</dd>
+    <dt>Código</dt><dd>${esc(c)}</dd></dl>
+    <p style="margin:14px 0 0;font-size:.9rem">Emitido por el Instituto MIELSY®.</p></div>`;
+}
+$("#btn").onclick = () => verificar($("#cod").value);
+$("#cod").addEventListener("keydown", e => { if (e.key === "Enter") verificar($("#cod").value); });
+/* Escanear QR con la cámara (solo en navegadores que lo permiten, como Chrome en Android). */
+if ("BarcodeDetector" in window && navigator.mediaDevices) {
+  $("#btnCam").hidden = false;
+  let flujo = null;
+  $("#btnCam").onclick = async () => {
+    if (flujo) { flujo.getTracks().forEach(t => t.stop()); flujo = null; $("#cam").style.display = "none"; return; }
+    try {
+      const det = new BarcodeDetector({ formats: ["qr_code"] });
+      flujo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      const v = $("#video"); v.srcObject = flujo; await v.play(); $("#cam").style.display = "block";
+      const mirar = async () => {
+        if (!flujo) return;
+        try { const r = await det.detect(v); if (r[0]) { flujo.getTracks().forEach(t => t.stop()); flujo = null; $("#cam").style.display = "none"; verificar(r[0].rawValue); return; } } catch (e) {}
+        requestAnimationFrame(mirar);
+      };
+      mirar();
+    } catch (e) { $("#res").innerHTML = '<p class="intro">No se pudo abrir la cámara. Puede escanear el QR con la cámara del teléfono o escribir el código.</p>'; }
+  };
+}
+const inicial = new URLSearchParams(location.search).get("c") || location.hash.slice(1);
+if (inicial) verificar(inicial);
+</script>
+</body>
+</html>
