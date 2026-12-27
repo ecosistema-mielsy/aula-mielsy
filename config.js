@@ -76,6 +76,18 @@ window.AULA_MIELSY = {
       lector: 'libros/dnaph/',
       producto: 'DNAPH', palabra: 'dnaph', accionPrecios: 'dnaphPrecios',
       espacio: 'general', tipo: 'diplomado'
+    },
+    {
+      id: 'fpc',
+      titulo: 'Laboratorio de Epistemología · Formar para cuidar',
+      etiqueta: 'Laboratorio interactivo · para tu investigación',
+      descripcion: '¿Desde dónde miras tu investigación, y sabrías defenderlo frente a un tribunal? En este laboratorio no estudias la epistemología: la aplicas a tu propia tesis. Recorres cuatro estaciones con juegos, ruletas, retos y tarjetas que se voltean, y cada respuesta que escribes se convierte en la matriz epistemológica de tu investigación, lista para imprimir. Terminas con una evaluación integradora y tu certificado. La introducción y la estación 1 son gratis: empieza hoy.',
+      isbn: '',
+      portada: 'libros/fpc/portada-fpc.webp',
+      muestra: 'libros/fpc/#inicio',
+      lector: 'libros/fpc/',
+      producto: 'FPC', palabra: 'fpc',
+      espacio: 'general', tipo: 'curso'
     }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
     ,{
