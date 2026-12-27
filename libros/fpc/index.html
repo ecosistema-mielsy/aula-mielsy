@@ -1175,7 +1175,7 @@ function renderCert(){
     return}
   const d=new Date(S.cert.fecha);
   const fecha=d.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});
-  const urlV='https://aula.mielsy.org/libros/fpc/#verificar/'+S.cert.codigo;
+  const urlV='https://aula.mielsy.org/verificar?c='+S.cert.codigo;
   let qrS='';try{const q=qrcode(0,'M');q.addData(urlV);q.make();qrS=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}
 const corner=(r)=>`<svg class="cert-corner" style="${r}" viewBox="0 0 70 70"><path d="M4 66 V4 H66" fill="none" stroke="#C9A227" stroke-width="2"/><path d="M12 58 V12 H58" fill="none" stroke="#0A1A3F" stroke-width="1"/><circle cx="12" cy="12" r="4" fill="#C9A227"/></svg>`;
   A.innerHTML=`<div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:22px"><button class="btn btn-gold" id="btn-print-cert">🖨 Imprimir / guardar como PDF</button><a class="btn btn-line" href="#perfil" onclick="location.hash='inicio';setTimeout(()=>document.getElementById('perfil').scrollIntoView(),50);return false">Corregir mi nombre</a></div>
@@ -1188,7 +1188,7 @@ const corner=(r)=>`<svg class="cert-corner" style="${r}" viewBox="0 0 70 70"><pa
       <div class="cert-name">${esc(S.cert.nombre)}</div>
       <div class="cert-text">por haber completado satisfactoriamente el <b>Laboratorio de Aprendizaje de Epistemología</b> de las ciencias de la educación médica, basado en la obra <i>Formar para cuidar: innovación, humanismo y excelencia en las ciencias de la educación médica</i>, y haber aplicado sus fundamentos epistemológicos a su investigación <b>«${esc(p.titulo||'')}»</b>, con una calificación de <b>${S.cert.nota}%</b> en la evaluación integradora.</div>
       <div class="cert-sign"><div>Dra. C. María Aurelia Lazo Pérez<small>Autora</small></div><div>Dra. C. Miday Columbié Pileta<small>Autora</small></div><div>Prof. Carlos Rafael Araujo Inastrilla<small>Autor</small></div></div>
-      <div class="cert-meta"><span>${fecha}</span><span>Código de verificación: <b>${S.cert.codigo}</b><br>Verifíquelo en aula.mielsy.org/libros/fpc/#verificar</span></div>
+      <div class="cert-meta"><span>${fecha}</span><span>Código de verificación: <b>${S.cert.codigo}</b><br>Verifíquelo en aula.mielsy.org/verificar</span></div>
     </div>
   </div></div>`;
   $('#btn-print-cert').onclick=()=>{document.body.classList.add('print-cert');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('print-cert'),400)},100)};
