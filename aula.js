@@ -115,11 +115,15 @@ function renderCatalog() {
   const lista = renderFiltros(CFG.LIBROS || []) || (CFG.LIBROS || []);
   for (const L of lista) {
     if (L.pagina) { // ficha que lleva a una sección del Aula (p. ej. el programa de bienestar)
-      box.append(h('article', { class: 'card libro-card', id: idLibro(L) }, h('div', { class: 'product' }, h('div', {}, h('p', { class: 'tag' }, L.etiqueta || 'Programa'), h('h3', {}, L.titulo), h('p', {}, L.descripcion || ''))),
+      const qf = L.precio ? Math.ceil(L.precio * ((CONF && CONF.tipoCambio) || 7.8)) : 0;
+      box.append(h('article', { class: 'card libro-card', id: idLibro(L) }, h('div', { class: 'product' }, h('div', {}, h('p', { class: 'tag' }, L.etiqueta || 'Programa'), h('h3', {}, L.titulo), h('p', {}, L.descripcion || ''),
+          L.precio ? h('div', { class: 'price-box' }, h('p', { class: 'price-from' }, h('b', {}, usd(L.precio)), ' · o Q' + qf), L.notaPrecio ? h('p', { class: 'muted' }, L.notaPrecio) : null) : null)),
         h('div', { class: 'actions' }, h('button', { class: 'btn green', type: 'button', onclick: () => ir(L.pagina) }, L.boton || 'Conocer ›'))));
       continue;
     }
     const lector = L.lector || (L.producto || L.sinVenta ? '' : CFG.LECTOR_URL);
+    const PR = L.accionPrecios && PRECIOS_PROPIOS[L.id];
+    if (PR && PR.ok) { box.append(fichaConPrecios(L, PR, lector)); continue; }
     const conf = L.producto ? CONFC : CONF, ps = L.producto ? planesCentral(L.producto) : (L.usaPreciosTienda ? planesVenta() : []);
     const prodC = L.producto && CONFC && CONFC.ok ? (CONFC.productos || []).find(x => x.producto === L.producto) : null;
     const aLaVenta = L.sinVenta ? false : L.producto ? !!(prodC && prodC.activo && ps.length) : true;
@@ -152,6 +156,25 @@ function renderCatalog() {
     h('p', { class: 'muted' }, 'Los títulos, portadas y precios se publicarán cuando estén confirmados.')));
   if (FOCO) enfocarLibro();
 }
+/* Ficha con los precios que da el propio producto (lanzamiento, fecha de apertura, precio regular e institucional) */
+const PRECIOS_PROPIOS = {};
+function fichaConPrecios(L, pr, lector) {
+  const q = n => Math.ceil(n * (pr.tipoCambio || 7.8)), f = d => fecha(d), inst = (pr.institucional || []).length ? Math.min.apply(null, pr.institucional.map(x => x.precio)) : 0;
+  const caja = h('div', { class: 'price-box' });
+  if (pr.lanzamiento && pr.aLaVenta) caja.append(h('p', { class: 'oferta-tag' }, '★ Oferta de lanzamiento'), h('p', { class: 'price-from' }, h('b', {}, usd(pr.individual)), ' · o Q' + q(pr.individual), '  ', h('s', { class: 'muted' }, usd(pr.regular))), h('p', { class: 'muted' }, 'Hasta el ' + f(pr.hasta) + '. Después ' + usd(pr.regular) + '.'));
+  else if (pr.proximo) caja.append(h('p', { class: 'oferta-tag' }, '★ Oferta de lanzamiento'), h('p', { class: 'price-from' }, h('b', {}, usd(pr.individual)), ' · o Q' + q(pr.individual), '  ', h('s', { class: 'muted' }, usd(pr.regular))), h('p', { class: 'muted' }, 'Inscripciones desde el ' + f(pr.abre) + ' hasta el ' + f(pr.hasta) + '. Mientras tanto, pruébalo gratis.'));
+  else if (pr.aLaVenta) caja.append(h('p', { class: 'price-from' }, h('b', {}, usd(pr.individual)), ' · o Q' + q(pr.individual)));
+  else caja.append(h('p', { class: 'muted' }, 'Muy pronto a la venta. Mientras tanto, pruébalo gratis.'));
+  if (inst && (pr.aLaVenta || pr.proximo)) caja.append(h('p', { class: 'muted' }, 'Instituciones: ' + usd(inst) + ' por persona (desde 5).'));
+  return h('article', { class: 'card libro-card' + (idLibro(L) === DESTACADO ? ' destacado' : ''), id: idLibro(L) },
+    h('div', { class: 'product' },
+      L.portada ? h('img', { class: 'cover', src: L.portada, alt: 'Portada de ' + L.titulo, loading: 'lazy', width: '120', height: '183' }) : h('div', { class: 'book', 'aria-hidden': 'true' }, h('span', {}, L.titulo)),
+      h('div', {}, h('p', { class: 'tag' }, L.etiqueta || 'Libro digital'), h('h3', {}, L.titulo), h('p', {}, L.descripcion || ''), caja)),
+    h('div', { class: 'actions' },
+      L.muestra ? h('a', { class: 'btn green', href: L.muestra, target: '_blank', rel: 'noopener' }, 'Probar gratis ›') : null,
+      pr.aLaVenta && pr.urlCompra ? h('a', { class: 'btn blue', href: pr.urlCompra, target: '_blank', rel: 'noopener' }, pr.lanzamiento ? 'Inscribirme con la oferta ›' : 'Inscribirme ›') : null,
+      lector ? h('a', { class: 'plain', href: lector, target: '_blank', rel: 'noopener' }, 'Ya lo tengo: entrar') : null));
+}
 /* Enlace directo a un libro: …/aula-mielsy/#libro-<id> abre Libros y resalta ese libro */
 let FOCO = null, DESTACADO = null;
 function enfocarLibro() { const c = FOCO && $(FOCO); if (!c || $('libros').hidden) return; DESTACADO = FOCO; c.classList.add('destacado'); c.scrollIntoView({ block: 'center' }); FOCO = null; }
@@ -161,6 +184,8 @@ async function cargarPrecios() {
   const [r, rc] = await Promise.all([api('config'), central ? fetch(CFG.CENTRAL_API_URL, { method: 'POST', body: JSON.stringify({ action: 'config' }) }).then(x => x.json()).catch(() => ({ ok: false })) : Promise.resolve(null)]);
   CONF = r.ok ? r : (REV ? EJEMPLO : { ok: false });
   CONFC = rc && rc.ok ? rc : (central ? { ok: false } : null);
+  await Promise.all((CFG.LIBROS || []).filter(L => L.accionPrecios && CFG.CENTRAL_API_URL && !REV).map(L =>
+    fetch(CFG.CENTRAL_API_URL, { method: 'POST', body: JSON.stringify({ action: L.accionPrecios }) }).then(x => x.json()).then(j => { PRECIOS_PROPIOS[L.id] = j; }).catch(() => {})));
   renderCatalog();
   if (DESTACADO && !$('libros').hidden && $(DESTACADO)) $(DESTACADO).scrollIntoView({ block: 'center' });
 }
@@ -488,6 +513,7 @@ const _page = page; page = function (id, update) { _page(id, update); anotarVisi
   '.badge-gratis{position:absolute;top:-13px;right:16px;z-index:2;background:linear-gradient(180deg,#7fd13b,#36780e);color:#fff;font:800 13px/1 Arial,sans-serif;letter-spacing:1.5px;padding:8px 14px;border-radius:999px;border:2px solid #fff;box-shadow:0 0 0 3px #f6bb33,0 0 14px 4px #9be05a99;animation:brilloGratis 2.2s ease-in-out infinite}' +
   '@keyframes brilloGratis{0%,100%{box-shadow:0 0 0 3px #f6bb33,0 0 8px 2px #9be05a66}50%{box-shadow:0 0 0 3px #f6bb33,0 0 20px 8px #9be05acc}}' +
   '.nota-gratis{color:#2f6b0c;font-weight:700;font-size:15px;margin:6px 0}' +
+  '.oferta-tag{display:inline-block;background:#fff3d1;color:#8a5a00;border:1px solid #f0c95a;border-radius:999px;padding:4px 12px;font-weight:800;font-size:12px;letter-spacing:.5px;margin:6px 0}' +
   '@media(prefers-reduced-motion:reduce){.badge-gratis{animation:none}}';
   document.head.append(st); })();
 
