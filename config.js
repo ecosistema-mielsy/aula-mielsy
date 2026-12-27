@@ -50,7 +50,7 @@ window.AULA_MIELSY = {
       titulo: 'Bienestar integral · 30 días',
       etiqueta: 'Programa',
       descripcion: 'Evaluación IEBI-M13, recorrido personalizado de 30 días y medición posterior.',
-      pagina: 'bienestar', boton: 'Conocer el programa ›',
+      pagina: 'bienestar', boton: 'Conocer el programa ›', precio: 9.99, notaPrecio: 'Incluye la evaluación inicial, el plan de 30 días y la reevaluación del día 30.',
       espacio: 'general', tipo: 'programa'
     }
     ,{
@@ -74,7 +74,7 @@ window.AULA_MIELSY = {
       portada: 'libros/dnaph/portada-dnaph.webp',
       muestra: 'libros/dnaph/#/registro',
       lector: 'libros/dnaph/',
-      producto: 'DNAPH', palabra: 'dnaph',
+      producto: 'DNAPH', palabra: 'dnaph', accionPrecios: 'dnaphPrecios',
       espacio: 'general', tipo: 'diplomado'
     }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
