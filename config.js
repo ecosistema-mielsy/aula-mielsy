@@ -135,6 +135,18 @@ window.AULA_MIELSY = {
       sinVenta: true, notaVenta: 'Gratis y completo, con certificado. Solo necesitas tu correo para guardar tu avance.',
       espacio: 'general', tipo: 'diplomado'
     }
+    ,{
+      id: 'fe',
+      titulo: 'El Poder del Hombre con Fe Inamovible',
+      etiqueta: 'Libro digital interactivo · 28 historias',
+      descripcion: '¿De dónde saca la gente la fuerza para seguir cuando no hay ninguna garantía? Veintiocho historias de fe, perseverancia y propósito, de los héroes de Hebreos 11 a una matemática que calculó el camino a la Luna y un preso político que salió sin odio. No es un libro que se lee: se trabaja. Respondes las preguntas de cada capítulo, juegas a recordar quién sostuvo cada fe, haces el Test de los 4 patrones y terminas escribiendo tu propio capítulo 29. El prólogo, la introducción y el capítulo 1 son gratis. Libro completo: US$9.99; con tu evaluación IEBI-M13 y tu plan de 30 días: US$16.99.',
+      isbn: '',
+      portada: 'libros/fe/portada-fe.webp',
+      muestra: 'libros/fe/#/leer/prologo',
+      lector: 'libros/fe/',
+      producto: 'FIN', palabra: 'fin',
+      espacio: 'general', tipo: 'libro'
+    }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
     ,{
       id: 'aventuras',
