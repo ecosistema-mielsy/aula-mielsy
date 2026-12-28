@@ -3459,7 +3459,7 @@ function estOk(id, est) {
 }
 function progresoMod(id) { const m = TODOS[id], es = estaciones(m); return Math.round(es.filter(([e]) => estOk(id, e)).length / es.length * 100); }
 function moduloHecho(id) { return estaciones(TODOS[id]).filter(([e]) => e !== "certificado").every(([e]) => estOk(id, e)); }
-function desbloqueado(id) { if (id > 0 && !tieneAcceso()) return false; return (E.revision && PREVIA) || id === 0 || moduloHecho(id - 1); }
+function desbloqueado(id) { if (id > 0 && !tieneAcceso()) return false; if ((E.revision && PREVIA) || id === 0) return true; if (id < ID_C) return moduloHecho(0); return TODOS.slice(0, ID_C).every(m => moduloHecho(m.id)); } // 28-dic-2026: la etapa 0 primero; luego 1–16 en cualquier orden; el cierre pide todas
 function horasLogradas() { return TODOS.reduce((s, m) => s + m.horas * progresoMod(m.id) / 100, 0); }
 function progresoGlobal() { return Math.round(horasLogradas() / CONFIG.HORAS * 100); }
 function notaFinal() {
@@ -3688,12 +3688,12 @@ function vPanel() {
     ${sig ? `<a class="btn oro" href="#/modulo/${sig[0].id}/${sig[1][0]}">Continuar: ${esc(sig[0].codigo)} · ${esc(sig[1][1])}</a>` : `<a class="btn oro" href="#/certificado">Ver mi certificado</a>`}</div>
     <div style="display:grid;place-items:center"><div style="width:230px;height:230px;border-radius:50%;background:conic-gradient(#7DB52A ${p * 3.6}deg,rgba(255,255,255,.12) 0);display:grid;place-items:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)"><div style="width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2A4C9C,#0B2150);display:grid;place-items:center;text-align:center"><div><div style="font-family:var(--titulo);font-size:3rem;font-weight:800;color:#fff;line-height:1">${p}%</div><div style="color:#CFE0FF;font-size:.85rem">del diplomado</div></div></div></div></div></div></section>
   <section class="seccion" style="padding-top:30px"><div class="contenedor">
-    <div class="tit-sec"><div><h2>Tu ruta de aprendizaje</h2><p>Cada etapa se desbloquea al completar la anterior. Avanza a tu ritmo: lo importante es practicar.</p></div><div class="leyenda">${Object.entries(DOMINIOS).filter(([k]) => k !== "base" && k !== "cierre").map(([k, d]) => `<span><i style="background:${d.color}"></i>${d.nombre}</span>`).join("")}</div></div>
+    <div class="tit-sec"><div><h2>Tu ruta de aprendizaje</h2><p>${tieneAcceso() ? "Empieza por la etapa 0, tu punto de partida; después abre las demás en el orden que prefieras. La evaluación final y el certificado se abren cuando completes todas. Avanza a tu ritmo: lo importante es practicar." : "La etapa 0 es gratis. Con tu inscripción se abren todas, en el orden que prefieras. Avanza a tu ritmo: lo importante es practicar."}</p></div><div class="leyenda">${Object.entries(DOMINIOS).filter(([k]) => k !== "base" && k !== "cierre").map(([k, d]) => `<span><i style="background:${d.color}"></i>${d.nombre}</span>`).join("")}</div></div>
     <div class="ruta">${TODOS.map(m => tarjetaModulo(m)).join("")}</div>
   </div></section>
   ${b0 ? `<section class="seccion" style="padding-top:0"><div class="contenedor rejilla r2"><div class="tarjeta"><h3>Tu brújula de bienestar inicial</h3><div class="radar">${radarSVG(BRUJULA.map(b => b.dim), [{ v: BRUJULA.map(b => b0[b.id]), c: "#A46BDE" }].concat(E.diag.t1.brujula ? [{ v: BRUJULA.map(b => E.diag.t1.brujula[b.id]), c: "#7DB52A" }] : []))}</div></div>
     <div class="tarjeta"><h3>Tu plan de 30 días</h3>${E.plan30 ? planResumen() : `<p>En el módulo 15 diseñarás tu paisaje interno y en el módulo 16 activarás tu plan personalizado de bienestar de 30 días.</p>`}</div></div></section>` : ""}`);
-  $$(".mod").forEach(c => c.onclick = () => { const id = +c.dataset.id; if (id > 0 && !tieneAcceso() && !PREVIA) { location.hash = "#/comprar"; return; } if (!desbloqueado(id)) { toast("Completa la etapa anterior para desbloquear esta."); return; } location.hash = "#/modulo/" + id; });
+  $$(".mod").forEach(c => c.onclick = () => { const id = +c.dataset.id; if (id > 0 && !tieneAcceso() && !PREVIA) { location.hash = "#/comprar"; return; } if (!desbloqueado(id)) { toast(id === ID_C ? "El cierre se abre cuando completes todas las etapas, en el orden que prefieras." : "Completa primero la etapa 0 · Punto de partida; después abre las demás en el orden que prefieras."); return; } location.hash = "#/modulo/" + id; });
   if (!tieneAcceso() && !PREVIA) bannerInscripcion();
 }
 /* Aviso visible en el panel para quien está probando gratis: precio vigente y botón de inscripción */
@@ -3722,7 +3722,7 @@ let _modActual = null;
 function vModulo(id, est) {
   const m = TODOS[id]; if (!m) { location.hash = "#/"; return; }
   if (id > 0 && !tieneAcceso()) { vComprar(); return; }
-  if (!desbloqueado(id)) { toast("Esta etapa aún está bloqueada."); location.hash = "#/"; return; }
+  if (!desbloqueado(id)) { toast(id === ID_C ? "El cierre se abre cuando completes todas las etapas." : !tieneAcceso() ? "Esta etapa es parte del diplomado completo." : "Completa primero la etapa 0 · Punto de partida."); location.hash = "#/"; return; }
   const es = estaciones(m); est = est && es.find(e => e[0] === est) ? est : (es.find(([e]) => !estOk(id, e)) || es[0])[0];
   _modActual = id; const d = DOMINIOS[m.dominio];
   vista(`<section class="cabeza-mod" style="--c1:${d.color};--c2:${d.color2}"><div class="contenedor">
