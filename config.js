@@ -113,6 +113,18 @@ window.AULA_MIELSY = {
       producto: 'EAYG', palabra: 'eayg',
       espacio: 'general', tipo: 'libro'
     }
+    ,{
+      id: 'm5m',
+      titulo: 'Mis 5 Minutos MIELSY®',
+      etiqueta: 'Libro digital interactivo · 31 días',
+      descripcion: '¿Tienes cinco minutos? Es todo lo que necesitas para volver a ti. Durante 31 días, cada día trae cinco microactividades de un minuto: respirar, soltar tensión, ordenar la mente, cuidar tus vínculos, elegir. El libro te guía con reloj y campana, te pregunta cómo llegas y cómo te vas, y guarda las prácticas que te sirven. Los días 1 y 2 son gratis. Libro completo: US$4.99; con tu evaluación IEBI-M13 y tu plan de 30 días: US$12.99.',
+      isbn: '',
+      portada: 'libros/m5m/portada-m5m.webp',
+      muestra: 'libros/m5m/',
+      lector: 'libros/m5m/',
+      producto: 'M5M', palabra: 'm5m',
+      espacio: 'general', tipo: 'libro'
+    }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
     ,{
       id: 'aventuras',
