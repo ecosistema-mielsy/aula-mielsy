@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script src="../../mudanza.js"></script><link rel="manifest" href="/manifest.webmanifest">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12306b">
+<title>Mis 5 Minutos MIELSY® · 31 días para volver a ti</title>
+<meta name="description" content="31 días · 155 microactividades · 5 minutos al día">
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="logo.png">
+<style>
+.cab-aula{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid rgba(18,48,107,.25);border-radius:999px;color:#12306b;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.cab-aula:hover{background:#12306b;color:#fff}
+.banda-muestra a{color:#f1d79c;font-weight:700}
+.iebi .nota{font-size:12.5px;opacity:.85;margin-top:8px}
+.iebi .precio{font-size:22px;font-weight:800;color:#f1d79c}
+@media(max-width:520px){.cab-aula{padding:0 9px;font-size:13px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="acceso"><div class="cargando" style="padding:60px 0"><div class="spin"></div>Abriendo tu libro…</div></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+/* Mis 5 Minutos MIELSY® dentro del Aula MIELSY: muestra gratis (días 1 y 2) o libro completo con la central de pagos. */
+(function () {
+  var CENTRAL = 'https://script.google.com/macros/s/AKfycby2aHTFEx3BG7csPexzW5NVwz3Tx2Zuj8kMgnrF6YHk-_S8EYxJcY14oEw_WRi00UZE/exec';
+  var LIBRES = { 1:1, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1, 8:1, 9:1, 10:1, 11:1, 12:1, 42:1, 43:1, 44:1 }, EXT = { 6: 'png', 8: 'png' };
+  var LSX = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var KEY = null, CRYPTOKEY = null;
+  function central(action, data) {
+    return fetch(CENTRAL, { method: 'POST', body: JSON.stringify(Object.assign({ action: action }, data || {})) })
+      .then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: 'RED' }; });
+  }
+  function dev() {
+    var d = LSX.get('mielsy365.device');
+    if (!d || !/^[a-zA-Z0-9_-]{16,64}$/.test(d)) { var a = new Uint8Array(24); crypto.getRandomValues(a); d = 'd' + Array.from(a, function (x) { return x.toString(36).padStart(2, '0'); }).join('').slice(0, 40); LSX.set('mielsy365.device', d); }
+    return d;
+  }
+  var b64 = function (x) { return Uint8Array.from(atob(x), function (c) { return c.charCodeAt(0); }); };
+  function aB64(buf) { var b = new Uint8Array(buf), s = '', n = 0x8000; for (var i = 0; i < b.length; i += n) s += String.fromCharCode.apply(null, b.subarray(i, i + n)); return btoa(s); }
+  function llave() { if (!CRYPTOKEY) CRYPTOKEY = crypto.subtle.importKey('raw', b64(KEY), 'AES-GCM', false, ['decrypt']); return CRYPTOKEY; }
+  function descifrarUrl(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }).then(function (buf) {
+      var raw = new Uint8Array(buf);
+      return llave().then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, k, raw.slice(12)); });
+    });
+  }
+  var MSG = { EMAIL_INVALIDO: 'Revisa el correo.', CODIGO_INCORRECTO: 'El código no coincide.', CODIGO_VENCIDO: 'El código venció. Pide uno nuevo.', DEMASIADOS_INTENTOS: 'Demasiados intentos. Espera unos minutos.', LIMITE_DISPOSITIVOS: 'Tu libro ya está abierto en el máximo de 3 dispositivos.', RED: 'Sin conexión. Revisa tu internet e inténtalo de nuevo.' };
+  var msg = function (c) { return MSG[c] || 'No se pudo completar. Inténtalo de nuevo.'; };
+  function abrir(token) {
+    return central('sesion', { token: token, deviceId: dev() }).then(function (r) {
+      if (!r || !r.ok) return { ok: false, error: r && r.error === 'RED' ? msg('RED') : 'Tu sesión terminó. Entra de nuevo.' };
+      var inc = [].concat(r.cuenta && r.cuenta.incluye || []);
+      if (inc.indexOf('m5m') < 0) return { ok: false, error: 'Este correo todavía no tiene el libro. Cómpralo con este mismo correo o prueba la muestra gratis.' };
+      return central('m5mClave', { token: token, deviceId: dev() }).then(function (c) {
+        if (!c || !c.ok) return { ok: false, error: msg(c && c.error) };
+        KEY = c.clave; CRYPTOKEY = null;
+        window.M5_CONFIG.IEBI_INCLUIDO = c.iebi || ''; window.M5_CONFIG.PLAN = c.plan; window.M5_CONFIG.IEBI_HASTA = c.iebiHasta || '';
+        return descifrarUrl('contenido.enc').then(function (buf) {
+          return { ok: true, token: token, email: r.cuenta.email, nombre: '', plan: c.plan, contenido: JSON.parse(new TextDecoder().decode(buf)), progreso: c.progreso || null };
+        });
+      });
+    }).catch(function () { return { ok: false, error: 'No se pudo abrir el libro. Inténtalo de nuevo.' }; });
+  }
+  window.M5_API = function (d) {
+    switch (d.accion) {
+      case 'solicitarCodigo':
+        return central('enviarCodigo', { email: d.email }).then(function (r) { return r.ok ? { ok: true, mensaje: 'Te enviamos un código de 6 números. Revisa también «Spam» o «Promociones».' } : { ok: false, error: msg(r.error) }; });
+      case 'entrar':
+        return central('verificarCodigo', { email: d.email, code: d.codigo, deviceId: dev(), deviceName: 'Mis 5 Minutos · ' + (d.nombreDispositivo || '') }).then(function (r) {
+          if (!r.ok) return { ok: false, error: msg(r.error) };
+          LSX.set('mielsy365.session', r.token); LSX.set('mielsy365.email', d.email);
+          return abrir(r.token);
+        });
+      case 'sesion': return abrir(d.token);
+      case 'pagina':
+        var n = Number(d.n), f = 'paginas/p' + ('0' + n).slice(-2);
+        if (LIBRES[n]) return fetch(f + '.' + (EXT[n] || 'jpg')).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return { ok: true, datos: aB64(b), mime: EXT[n] === 'png' ? 'image/png' : 'image/jpeg' }; });
+        return descifrarUrl(f + '.enc').then(function (b) { return { ok: true, datos: aB64(b), mime: 'image/jpeg' }; }, function () { return { ok: false, error: 'No se pudo cargar la página.' }; });
+      case 'guardar': return central('m5mGuardar', { token: d.token, deviceId: dev(), progreso: d.progreso });
+      case 'salir': return central('cerrarSesion', { token: d.token }).then(function () { return { ok: true }; });
+    }
+    return Promise.resolve({ ok: false, error: 'Acción desconocida' });
+  };
+  function cargar(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.body.appendChild(s); }); }
+  var BASE = {
+    TIENDA_URL: 'https://aula.mielsy.org/comprar.html?producto=M5M', MUESTRA_URL: './', ENTRAR_URL: './?entrar=1',
+    LIBRO_URL: 'https://aula.mielsy.org/libros/m5m/', BIENESTAR_URL: 'https://aula.mielsy.org/#bienestar', AULA_URL: 'https://aula.mielsy.org/',
+    logo: 'logo.png'
+  };
+  var tok = LSX.get('mielsy365.session'), quiereEntrar = /[?&]entrar=1/.test(location.search);
+  var decide = tok ? central('sesion', { token: tok, deviceId: dev() }).then(function (r) { return !!(r && r.ok && [].concat(r.cuenta && r.cuenta.incluye || []).indexOf('m5m') >= 0); }) : Promise.resolve(false);
+  decide.then(function (compro) {
+    if (compro || quiereEntrar) {
+      window.M5_CONFIG = Object.assign({}, BASE, { modo: 'libro' });
+      return cargar('app.js');
+    }
+    window.M5_CONFIG = Object.assign({}, BASE, { modo: 'muestra', rutaMuestra: 'paginas/', paginasMuestra: [1,2,3,4,5,6,7,8,9,10,11,12,42,43,44], extensiones: { '6': 'png', '8': 'png' } });
+    return cargar('muestra-datos.js').then(function () { return cargar('app.js'); });
+  });
+})();
+</script>
+</body>
+</html>
