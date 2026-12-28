@@ -87,7 +87,19 @@ window.AULA_MIELSY = {
       muestra: 'libros/fpc/#inicio',
       lector: 'libros/fpc/',
       producto: 'FPC', palabra: 'fpc',
-      espacio: 'general', tipo: 'curso'
+      espacio: ['general', 'investigacion'], tipo: 'curso'
+    },
+    {
+      id: 'tesis',
+      titulo: 'Tesis con Propósito',
+      etiqueta: 'Plataforma de tesis · protocolo, tesis y artículo',
+      descripcion: '¿Y si llegaras a tu defensa habiendo defendido ya cada parte de tu tesis? Aquí construyes tu protocolo, tu tesis y tu artículo paso a paso, con la norma de tu universidad o de tu revista. Buscas en bases científicas reales lo publicado en los últimos cinco años, ordenado por pertinencia. Tú eliges cómo usar la IA: escribes tú y te cuestiona, o redacta contigo desde tus ideas, en español científico. En cada estación, un tribunal simulado te pregunta, por escrito o de viva voz, y te califica. Descargas cada parte, o todo, en Word o en PDF. La idea, el problema y la pregunta son gratis: empieza hoy.',
+      isbn: '',
+      portada: 'libros/tesis/portada-tesis.webp',
+      muestra: 'libros/tesis/#inicio',
+      lector: 'libros/tesis/',
+      producto: 'TCP', palabra: 'tcp',
+      espacio: ['investigacion', 'general'], tipo: 'curso'
     }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
     ,{
