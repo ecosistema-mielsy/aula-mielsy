@@ -101,6 +101,18 @@ window.AULA_MIELSY = {
       producto: 'TCP', palabra: 'tcp',
       espacio: ['investigacion', 'general'], tipo: 'curso'
     }
+    ,{
+      id: 'amorguerra',
+      titulo: 'Entre el amor y la guerra',
+      etiqueta: 'Libro digital · memorias',
+      descripcion: 'Una joven médica cubana deja a su hija de cuatro años para reunirse con su esposo, piloto de combate, en la Angola en guerra de 1987. Rosaida Leyva Ramírez cuenta en primera persona el deber, la distancia, el miedo y el regreso. En cada capítulo la lectura se detiene en el momento en que su vida se decide, y tú escribes qué habrías hecho. La introducción y el capítulo 1 son gratis.',
+      isbn: '',
+      portada: 'libros/amor-guerra/portada-amor-guerra.webp',
+      muestra: 'libros/amor-guerra/#intro',
+      lector: 'libros/amor-guerra/',
+      producto: 'EAYG', palabra: 'eayg',
+      espacio: 'general', tipo: 'libro'
+    }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
     ,{
       id: 'aventuras',
