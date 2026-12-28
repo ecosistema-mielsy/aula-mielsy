@@ -125,6 +125,16 @@ window.AULA_MIELSY = {
       producto: 'M5M', palabra: 'm5m',
       espacio: 'general', tipo: 'libro'
     }
+    ,{
+      id: 'metas',
+      titulo: 'Metas con Propósito',
+      etiqueta: 'Diplomado gratuito · 40 horas · certificado',
+      descripcion: '¿Sabes a dónde quieres llegar, pero te cuesta sostener el camino? En ocho módulos conviertes las ideas más útiles de la superación personal en rutinas que sí se sostienen: hábitos, mañanas con energía, tu relación con el dinero, soltar emociones, el poder de la palabra y tu propósito. Cada idea viene contrastada con la ciencia, con ejercicios que se guardan en tu cuenta y un plan final de 66 días. Gratis y completo, con certificado verificable.',
+      portada: 'libros/metas/portada-metas.webp',
+      muestra: 'libros/metas/',
+      sinVenta: true, notaVenta: 'Gratis y completo, con certificado. Solo necesitas tu correo para guardar tu avance.',
+      espacio: 'general', tipo: 'diplomado'
+    }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
     ,{
       id: 'aventuras',

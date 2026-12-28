@@ -72,7 +72,8 @@ const CENTRAL = "https://script.google.com/macros/s/AKfycby2aHTFEx3BG7csPexzW5NV
 /* Cada programa con certificado agrega aquí el comienzo de su código y la consulta de la central. */
 const PROGRAMAS = [
   { prefijo: "MIELSY-NAPH-", accion: "dnaphVerificar" },
-  { prefijo: "MIELSY-FPC-",  accion: "fpcVerificar" }
+  { prefijo: "MIELSY-FPC-",  accion: "fpcVerificar" },
+  { prefijo: "MIELSY-MCP-",  accion: "mcpVerificar" }
 ];
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
