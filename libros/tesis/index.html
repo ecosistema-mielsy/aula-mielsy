@@ -62,6 +62,14 @@ details{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin
 @media print{.top,.foot,.toast,#pop,.revbar{display:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="prot-mielsy">
+.wm-mielsy{position:fixed;inset:0;pointer-events:none;z-index:2147483000;background-repeat:repeat}
+body.prot-cubierto>*:not(.wm-mielsy):not(.velo-mielsy),body.prot-fuera>*:not(.wm-mielsy):not(.velo-mielsy){filter:blur(22px) saturate(.4);transition:filter .05s}
+.velo-mielsy{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;background:rgba(11,27,46,.35);cursor:pointer}
+body.prot-cubierto .velo-mielsy{display:flex}
+.velo-mielsy div{background:#fff;color:#1E2530;border-radius:16px;padding:18px 22px;max-width:340px;text-align:center;font:600 16px/1.4 Arial,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+@media print{.wm-mielsy{display:block!important}}
+</style>
 </head>
 <body>
 <style>
@@ -3087,6 +3095,46 @@ revisarAcceso();
 window.TCP_ESTADO = () => S;
 
 }
+</script>
+<script id="prot-mielsy-js">
+/* Protección MIELSY (como en 365 Fábulas): marca con el correo, velo ante capturas y bloqueo de copia fuera de los campos propios */
+(function(){
+  var NOMBRE='Tesis con Propósito', TRABAJO=true, CENTRAL='https://script.google.com/macros/s/AKfycby2aHTFEx3BG7csPexzW5NVwz3Tx2Zuj8kMgnrF6YHk-_S8EYxJcY14oEw_WRi00UZE/exec';
+  var campo=function(t){return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable="true"],canvas,.ql-editor,.ProseMirror'));};
+  var ult=0;function avisar(){if(Date.now()-ult<2500)return;ult=Date.now();var d=document.createElement('div');d.textContent='🔒 Contenido protegido: licencia personal';
+    d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0B1B2E;color:#fff;padding:10px 18px;border-radius:999px;font:600 14px Arial,sans-serif;z-index:2147483002';
+    document.body.appendChild(d);setTimeout(function(){d.remove();},2200);}
+  ['copy','cut'].forEach(function(ev){addEventListener(ev,function(e){if(campo(e.target)||campo(document.activeElement))return;var s=String(getSelection()||'');if(!s)return;e.preventDefault();avisar();},true);});
+  addEventListener('contextmenu',function(e){if(!campo(e.target))e.preventDefault();},true);
+  if(!TRABAJO)addEventListener('selectstart',function(e){if(!campo(e.target))e.preventDefault();},true);
+  addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+    if(m&&(k==='s'||k==='u')){e.preventDefault();avisar();}},true);
+  function iniciar(){
+    if(document.querySelector('.velo-mielsy'))return;
+    var vp=document.createElement('div');vp.className='velo-mielsy';vp.innerHTML='<div>🔒 Contenido protegido.<br>Haz clic aquí para seguir.</div>';
+    vp.onclick=function(){document.body.classList.remove('prot-cubierto');};document.body.appendChild(vp);
+    var cubrir=function(){document.body.classList.add('prot-cubierto');};
+    addEventListener('keyup',function(e){if(e.key==='PrintScreen'){cubrir();try{navigator.clipboard.writeText('Contenido protegido · '+NOMBRE+' · licencia personal e intransferible').catch(function(){});}catch(x){}avisar();}},true);
+    addEventListener('keydown',function(e){if(e.key==='PrintScreen'||(e.metaKey&&e.shiftKey&&['3','4','5','s'].indexOf((e.key||'').toLowerCase())>-1))cubrir();},true);
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')cubrir();});
+    if(!TRABAJO){
+      addEventListener('blur',cubrir);
+      if(matchMedia('(pointer:fine)').matches){document.documentElement.addEventListener('mouseleave',function(){document.body.classList.add('prot-fuera');});document.documentElement.addEventListener('mouseenter',function(){document.body.classList.remove('prot-fuera');});}
+    }
+    // Marca en diagonal con el correo de la cuenta (solo si hay sesión abierta)
+    var tok=null;try{tok=localStorage.getItem('mielsy365.session');}catch(e){}
+    if(!tok)return;
+    fetch(CENTRAL,{method:'POST',body:JSON.stringify({action:'sesion',token:tok,deviceId:(function(){try{return localStorage.getItem('mielsy365.device')||'';}catch(e){return '';}})()})})
+      .then(function(r){return r.json();}).then(function(r){
+        var em=r&&r.ok&&r.cuenta&&r.cuenta.email;if(!em||document.querySelector('.wm-mielsy'))return;
+        var t=(em+' · '+NOMBRE+' · Editorial MIELSY®').replace(/[<>&"]/g,'');
+        var svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300"><text x="300" y="155" text-anchor="middle" transform="rotate(-20 300 150)" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#7C6FA3" fill-opacity=".16">'+t+'</text></svg>';
+        var wm=document.createElement('div');wm.className='wm-mielsy';wm.setAttribute('aria-hidden','true');
+        wm.style.backgroundImage='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';document.body.appendChild(wm);
+      }).catch(function(){});
+  }
+  if(document.body)iniciar();else document.addEventListener('DOMContentLoaded',iniciar);
+})();
 </script>
 </body>
 </html>
