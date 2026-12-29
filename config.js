@@ -129,7 +129,7 @@ window.AULA_MIELSY = {
       id: 'respira',
       titulo: 'Respira, siente y organiza',
       etiqueta: 'Guía interactiva · Respiración, emociones y tiempo',
-      descripcion: 'Aprende a respirar según lo que estás viviendo: siete técnicas guiadas con un círculo que respira contigo, qué hacer tras un susto, antes de un examen o al terminar la jornada. La guía completa suma Siente (termómetro de 32 emociones, rueda de emociones, pasos PARA y diario emocional), Organiza (matriz de tareas, bloques de estudio y planificador de semana, mes y año) y cinco juegos. Inicio y Respira son gratis. Guía completa: US$5.99; con el libro Mis 5 Minutos MIELSY®: US$8.99.',
+      descripcion: 'Aprende a respirar según lo que estás viviendo: siete técnicas guiadas, con un círculo que respira contigo, y qué hacer tras un susto, antes de un examen o al terminar la jornada. La guía completa añade tres secciones: Siente, con el termómetro de 32 emociones, la rueda de emociones, los pasos PARA y el diario emocional; Organiza, con la matriz de tareas, los bloques de estudio y el planificador de semana, mes y año; y Juegos, con cinco juegos para practicar. Inicio y Respira son gratis. Guía completa: US$5.99; con el libro Mis 5 Minutos MIELSY®: US$8.99.',
       portada: 'libros/respira/portada-respira.webp',
       muestra: 'libros/respira/',
       lector: 'libros/respira/',
