@@ -137,6 +137,17 @@ window.AULA_MIELSY = {
       espacio: 'general', tipo: 'programa'
     }
     ,{
+      id: 'mujeres',
+      titulo: 'MUJERES: ¿Cómo crecerse y empoderarse en una sociedad competitiva?',
+      etiqueta: 'Libro digital · Miday Columbié Pileta y María Aurelia Lazo Pérez',
+      descripcion: 'Crecerse no es endurecerse. Un libro para volver a elegirse: seis capítulos y un epílogo sobre autoestima, liderazgo, familia, competencia y reinvención, con más de 200 preguntas para responder en la página, un mapa de poder personal, el mapa de tu vida real, tu declaración personal y una carta sellada a la mujer que serás. La introducción y el capítulo 1 son gratis. Libro: US$9.99; también en paquetes con el IEBI-M13, Mis 5 Minutos MIELSY® y 365 Fábulas MIELSY®, y en Edición Facilitadora para círculos de lectura.',
+      portada: 'libros/mujeres/portada-mujeres.webp',
+      muestra: 'libros/mujeres/',
+      lector: 'libros/mujeres/',
+      producto: 'MUJ', palabra: 'muj',
+      espacio: 'general', tipo: 'libro'
+    }
+    ,{
       id: 'metas',
       titulo: 'Metas con Propósito',
       etiqueta: 'Diplomado gratuito · 40 horas · certificado',
