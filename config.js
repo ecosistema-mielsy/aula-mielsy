@@ -148,6 +148,17 @@ window.AULA_MIELSY = {
       espacio: 'general', tipo: 'libro'
     }
     ,{
+      id: 'biblioteca',
+      titulo: 'Biblioteca de Investigación en Salud',
+      etiqueta: 'Colección de 8 libros · Bayarre Vea y Columbié Pileta, editores',
+      descripcion: 'Investigar es más fácil cuando sabes por dónde empezar. Ocho libros de metodología, bioestadística y epidemiología aplicadas a la salud: del protocolo y la estadística descriptiva a las pruebas paramétricas, la regresión, las series temporales, la validación de instrumentos, las pruebas diagnósticas, los ensayos clínicos y el análisis de supervivencia. Con una brújula que te lleva a la página exacta, un buscador en todos los libros y 20 actividades interactivas. Gratis: la muestra de cada libro, el buscador, la brújula y el laboratorio. Biblioteca completa: US$39.99.',
+      portada: 'libros/biblioteca/portada-biblioteca.webp',
+      muestra: 'libros/biblioteca/',
+      lector: 'libros/biblioteca/',
+      producto: 'BIB', palabra: 'bib',
+      espacio: 'general', tipo: 'libro'
+    }
+    ,{
       id: 'metas',
       titulo: 'Metas con Propósito',
       etiqueta: 'Diplomado gratuito · 40 horas · certificado',
