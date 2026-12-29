@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca de Investigación en Salud · Editorial MIELSY®</title>
+<meta name="claude:search" content="Biblioteca digital de ocho libros de investigación en salud: metodología, bioestadística, epidemiología, estadísticas sanitarias, pruebas paramétricas, regresión, series temporales, validación de instrumentos, pruebas diagnósticas, ensayos clínicos y supervivencia. Brújula de tareas que lleva a la página exacta, buscador en todos los libros, lector con subrayado y laboratorio de juegos y calculadoras estadísticas.">
+<meta name="description" content="Ocho libros de metodología, bioestadística y epidemiología con buscador, brújula de necesidades y laboratorio interactivo. Investigar es más fácil.">
+<link rel="icon" href="logo-mielsy.webp">
+<link rel="stylesheet" href="biblioteca-estilo.css">
+<style id="prot-mielsy">
+.wm-mielsy{position:fixed;inset:0;pointer-events:none;z-index:2147483000;background-repeat:repeat}
+body.prot-cubierto>*:not(.wm-mielsy):not(.velo-mielsy),body.prot-fuera>*:not(.wm-mielsy):not(.velo-mielsy){filter:blur(22px) saturate(.4);transition:filter .05s}
+.velo-mielsy{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;background:rgba(11,27,46,.35);cursor:pointer}
+body.prot-cubierto .velo-mielsy{display:flex}
+.velo-mielsy div{background:#fff;color:#1E2530;border-radius:16px;padding:18px 22px;max-width:340px;text-align:center;font:600 16px/1.4 Arial,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+@media print{.wm-mielsy{display:block!important}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="envoltura">
+  <a class="marca" href="#inicio"><img src="logo-mielsy.webp" alt=""><span>Biblioteca de Investigación en Salud</span></a>
+  <nav>
+    <a class="opc" href="#brujula">¿Qué necesitas?</a>
+    <a class="opc" href="#buscar">Buscar</a>
+    <a class="opc" href="#libros">Los 8 libros</a>
+    <a class="opc" href="#laboratorio">Laboratorio</a>
+    <button type="button" id="btn-cuenta" class="opc">Entrar</button>
+    <a id="volver-aula" class="aula-v" href="https://aula.mielsy.org/">← Aula MIELSY</a>
+  </nav>
+</div></header>
+
+<main class="envoltura" id="inicio">
+  <p class="aviso oculto" id="aviso-revision" style="margin-top:16px"></p>
+  <div class="heroe">
+    <div>
+      <p class="dim">Editorial MIELSY · Aula MIELSY</p>
+      <h1>Investigar es más fácil cuando sabes por dónde empezar</h1>
+      <p class="lead">Ocho libros de metodología, bioestadística y epidemiología aplicadas a la salud, conectados entre sí. Dinos qué necesitas hacer y te llevamos a la página exacta, con una actividad para practicarlo en el momento.</p>
+      <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <a class="btn azul" href="#brujula">¿Qué necesitas hacer hoy?</a>
+        <a class="btn claro" href="#buscar">Buscar un concepto</a>
+      </p>
+    </div>
+    <div class="abanico" id="abanico" aria-hidden="true"></div>
+  </div>
+
+  <div id="cinta-venta"></div>
+
+  <div class="pasos">
+    <div class="paso"><span class="n">1</span><b>Dinos qué necesitas</b>Elige tu tarea en la brújula o escribe un concepto en el buscador.</div>
+    <div class="paso"><span class="n">2</span><b>Abre la página exacta</b>Te llevamos al capítulo que lo explica, con su índice siempre a mano.</div>
+    <div class="paso"><span class="n">3</span><b>Practica en el laboratorio</b>Juegos y calculadoras para comprender y aplicar en minutos.</div>
+    <div class="paso"><span class="n">4</span><b>Aplícalo a tu estudio</b>Copia el perfil de tu proyecto, tu tamaño de muestra o tus resultados.</div>
+  </div>
+
+  <section id="brujula" class="pizarra">
+    <p class="dim" style="color:#f3d08c">Brújula del investigador</p>
+    <h2>¿Qué necesitas hacer hoy?</h2>
+    <p>Toca una tarea. Te decimos qué libro, qué página y qué actividad te sirven.</p>
+    <div class="necesidades" id="necesidades" role="group" aria-label="Tareas de investigación"></div>
+    <div id="respuesta" aria-live="polite"></div>
+  </section>
+
+  <section id="buscar" class="cuaderno">
+    <p class="dim">Buscador de los 8 libros</p>
+    <h2>Busca un concepto en toda la biblioteca</h2>
+    <form class="buscador" id="form-buscar" role="search">
+      <input type="search" id="q" placeholder="Ej.: tasa de incidencia, Kruskal-Wallis, alfa de Cronbach, canal endémico" aria-label="Concepto a buscar">
+      <button class="btn azul" type="submit">Buscar</button>
+    </form>
+    <p class="nota" id="sugerencias"></p>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <div class="titulo-sec"><div><p class="dim">Ruta de aprendizaje</p><h2>Del primer paso al análisis avanzado</h2></div></div>
+    <nav class="ruta" id="ruta" aria-label="Ruta de aprendizaje"></nav>
+  </section>
+
+  <section id="libros">
+    <div class="titulo-sec"><div><p class="dim">El estante</p><h2>Los 8 libros</h2></div><p class="nota" id="nota-muestra"></p></div>
+    <div class="estante" id="estante"></div>
+  </section>
+
+  <section id="laboratorio">
+    <div class="titulo-sec"><div><p class="dim">Laboratorio interactivo MIELSY</p><h2>Aprende haciendo</h2></div><p class="nota">Gratis y sin registro. Funcionan en el celular.</p></div>
+    <div class="labs" id="labs"></div>
+  </section>
+</main>
+<p class="pie">Instituto MIELSY® · Editorial MIELSY · <a href="mailto:direccion@mielsy.org">direccion@mielsy.org</a><br>Editores de la biblioteca: Héctor Demetrio Bayarre Vea y Miday Columbié Pileta.<br>Material académico para la docencia y la investigación en salud.</p>
+
+<script src="biblioteca-config.js"></script>
+<script src="biblioteca-datos.js"></script>
+<script src="biblioteca-comun.js"></script>
+<script src="biblioteca-actividades.js"></script>
+<script>
+(async function () {
+'use strict';
+const B = window.BIB, h = B.h, $ = B.$;
+try { await B.acceso(); } catch (e) {}
+B.cinta();
+const L = [...B.LIBROS].sort((a, b) => a.paso - b.paso);
+const portada = l => B.portada(l.id);
+const enlace = (id, extra) => 'libro.html?b=' + id + (extra || '') + (B.REVISION ? '&revision' : '');
+const nMuestra = l => l.paginas.filter(p => p[2] & 1).length;
+if (B.REVISION) { const a = $('#aviso-revision'); a.classList.remove('oculto'); a.textContent = 'Vista de revisión: los 8 libros se abren completos, sin compra. Las páginas se ven en menor calidad para que cargue rápido.'; }
+$('#volver-aula').href = B.AULA_URL || 'https://aula.mielsy.org/';
+
+/* cinta de venta */
+if (!B.REVISION) $('#cinta-venta').append(B.LLAVE
+  ? h('div', { class: 'cinta-venta activa' }, h('div', {}, h('h3', {}, '✓ Tu biblioteca completa está abierta'), h('p', {}, 'Los 8 libros completos, con su buscador, la brújula y el laboratorio.')))
+  : h('div', { class: 'cinta-venta' }, h('div', {}, h('h3', {}, 'La biblioteca completa: los 8 libros'), h('p', {}, 'Unas 1 240 páginas de metodología, bioestadística y epidemiología, de por vida y en hasta 3 dispositivos. La muestra de cada libro, el buscador, la brújula y el laboratorio son gratis.')),
+      h('div', { class: 'fila-b', style: 'margin:0;align-items:center' }, h('span', { class: 'precio' }, 'US$39.99 ', h('small', {}, '· Q312 · pago único')),
+        h('a', { class: 'btn vino', href: B.VENTA.url, onclick: () => B.registrar('clic', 'BIB', 'biblioteca', 'comprar') }, 'Obtener la biblioteca'),
+        h('button', { class: 'btn claro chico', type: 'button', onclick: () => B.entrar() }, 'Ya la compré: entrar'))));
+
+/* abanico de portadas */
+L.slice(0, 5).forEach((l, i) => $('#abanico').append(h('img', { src: portada(l), alt: '', style: `left:${4 + i * 13}%;top:${[30, 12, 0, 12, 30][i]}px;--g:${(i - 2) * 6}deg;transform:rotate(${(i - 2) * 6}deg);z-index:${[1, 2, 3, 2, 1][i]}` })));
+
+/* brújula */
+const cont = $('#necesidades'), resp = $('#respuesta');
+B.NECESIDADES.forEach((n, k) => cont.append(h('button', { class: 'chip', type: 'button', 'aria-pressed': 'false', onclick: e => elegir(k, e.currentTarget) }, n.ico + ' ' + n.t)));
+function elegir(k, btn) {
+  cont.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b === btn))); B.vibrar();
+  const n = B.NECESIDADES[k], l = B.libro(n.libro), libre = B.abierto(l, n.pag);
+  resp.replaceChildren(h('div', { class: 'respuesta', style: '--c:' + l.color }, h('img', { src: portada(l), alt: 'Portada de ' + l.titulo }),
+    h('div', {}, h('p', { class: 'dim', style: 'color:' + l.color }, 'Te recomendamos'), h('h3', {}, l.titulo), h('p', { style: 'margin:.2em 0' }, n.txt),
+      h('div', { class: 'acciones' },
+        h('a', { class: 'btn azul chico', href: enlace(l.id, '&p=' + n.pag), onclick: () => B.registrar('clic', 'BIB', 'biblioteca', 'brujula') }, '📖 Abrir en la página ' + n.pag + (libre ? '' : ' 🔒')),
+        ...n.act.map(a => { const A = B.actividad(a); return h('a', { class: 'btn claro chico', href: enlace(A.libro, '&vista=lab&act=' + a) }, A.icono + ' Practicar: ' + A.titulo); })),
+      libre ? null : h('p', { class: 'nota', style: 'margin:.6em 0 0' }, 'Esa página está en la biblioteca completa. La muestra gratuita y la actividad se abren ahora mismo.'))));
+  resp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* buscador global */
+const sug = ['tasa de incidencia', 'Mann-Whitney', 'alfa de Cronbach', 'canal endémico', 'operacionalización', 'consentimiento informado', 'mínimos cuadrados', 'CIE-10'];
+$('#sugerencias').append('Prueba con: ', ...sug.flatMap((s, i) => [h('button', { class: 'enlace', type: 'button', onclick: () => { $('#q').value = s; buscar(); } }, s), i < sug.length - 1 ? ' · ' : '']));
+$('#form-buscar').onsubmit = e => { e.preventDefault(); buscar(); };
+async function buscar() {
+  const q = $('#q').value.trim(), out = $('#resultados'); if (q.length < 2) return;
+  out.replaceChildren(h('p', {}, h('span', { class: 'girando' }), ' Buscando en los 8 libros…'));
+  const todos = (await Promise.all(L.map(l => B.buscar(l.id, q, 8)))).flat();
+  B.registrar('clic', 'BIBLIOTECA', 'biblioteca', 'buscar');
+  if (!todos.length) { out.replaceChildren(h('p', {}, 'No encontramos «' + q + '». Prueba con una palabra más corta o un sinónimo.')); return; }
+  const porLibro = {}; todos.forEach(r => (porLibro[r.libro] = porLibro[r.libro] || []).push(r));
+  out.replaceChildren(h('p', { class: 'nota' }, todos.length + ' resultados en ' + Object.keys(porLibro).length + ' libro(s).'),
+    ...L.filter(l => porLibro[l.id]).flatMap(l => porLibro[l.id].slice(0, 4).map(r => { const libre = B.abierto(l, r.pag);
+      return h('a', { class: 'hallazgo' + (libre ? '' : ' bloq'), style: '--c:' + l.color, href: enlace(l.id, '&p=' + r.pag) },
+        h('span', { class: 'pg' }, (libre ? '📖' : '🔒') + ' pág. ' + r.pag), h('span', {}, h('span', { class: 'lib' }, l.titulo), h('br'), r.frag ? B.resaltar(r.frag, r.pal) : h('i', {}, libre ? 'Abrir la página' : 'Esta página está en la biblioteca completa.'))); })));
+}
+
+/* ruta */
+L.forEach(l => $('#ruta').append(h('a', { href: enlace(l.id), style: '--c:' + l.color }, h('img', { src: portada(l), alt: '' }), h('span', {}, l.titulo.replace(/ y Metodología.*$/, '')), h('span', { class: 'niv' }, l.nivel))));
+
+/* estante */
+$('#nota-muestra').textContent = B.REVISION ? 'Vista de revisión: todo abierto.' : B.LLAVE ? 'Tu biblioteca completa está abierta.' : 'Gratis: portada, índice, 10 páginas y todas las actividades de cada libro.';
+L.forEach(l => {
+  const acts = B.actividadesDe(l.id);
+  $('#estante').append(h('article', { class: 'libro', style: '--c:' + l.color, id: 'libro-' + l.id },
+    h('div', { class: 'tapa' }, h('a', { href: enlace(l.id) }, h('img', { src: portada(l), alt: 'Portada de ' + l.titulo, loading: 'lazy' })),
+      h('div', {}, h('p', { class: 'dim', style: 'color:' + l.color }, 'Paso ' + l.paso + ' · ' + l.nivel), h('h3', {}, l.titulo), h('p', { class: 'autores' }, l.autores || 'Editorial MIELSY'))),
+    h('div', { class: 'cuerpo' }, h('p', {}, l.resumen), h('p', { class: 'nota' }, h('b', {}, 'Para ti: '), l.para),
+      h('div', { class: 'datos' }, h('span', { class: 'etq' }, l.paginas.length + ' páginas'), h('span', { class: 'etq' }, l.contenido.filter(c => c[0] === 1).length + ' secciones'), h('span', { class: 'etq oro' }, acts.length + ' actividades')),
+      h('div', { class: 'acciones' }, h('a', { class: 'btn azul chico', href: enlace(l.id), onclick: () => B.registrar('clic', 'BIB_' + l.id.toUpperCase(), 'biblioteca', 'abrir') }, B.REVISION || B.LLAVE ? 'Abrir el libro' : 'Leer la muestra gratis'),
+        h('a', { class: 'btn claro chico', href: enlace(l.id, '&vista=indice') }, 'Ver el índice'),
+        B.VENTA.activa && !B.REVISION && !B.LLAVE ? h('a', { class: 'btn vino chico', href: B.VENTA.url }, 'Obtener la biblioteca') : null))));
+});
+
+/* laboratorio */
+L.forEach(l => B.actividadesDe(l.id).forEach(a => $('#labs').append(h('a', { class: 'lab', style: '--c:' + l.color, href: enlace(l.id, '&vista=lab&act=' + a.id) },
+  h('span', { class: 'ico' }, a.icono), h('span', {}, h('span', { class: 'tipo' }, a.tipo), h('b', {}, a.titulo), h('small', {}, a.desc))))));
+
+B.registrar('visita', 'BIBLIOTECA', 'biblioteca');
+})();
+</script>
+<script id="prot-mielsy-js">
+/* Protección MIELSY (como en 365 Fábulas): marca con el correo, velo ante capturas y bloqueo de copia fuera de los campos propios */
+(function(){
+  var NOMBRE='Biblioteca de Investigación en Salud · Editorial MIELSY', TRABAJO=true, CENTRAL='https://script.google.com/macros/s/AKfycby2aHTFEx3BG7csPexzW5NVwz3Tx2Zuj8kMgnrF6YHk-_S8EYxJcY14oEw_WRi00UZE/exec';
+  var campo=function(t){return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable="true"],canvas,.ql-editor,.ProseMirror'));};
+  var ult=0;function avisar(){if(Date.now()-ult<2500)return;ult=Date.now();var d=document.createElement('div');d.textContent='🔒 Contenido protegido: licencia personal';
+    d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0B1B2E;color:#fff;padding:10px 18px;border-radius:999px;font:600 14px Arial,sans-serif;z-index:2147483002';
+    document.body.appendChild(d);setTimeout(function(){d.remove();},2200);}
+  ['copy','cut'].forEach(function(ev){addEventListener(ev,function(e){if(campo(e.target)||campo(document.activeElement))return;var s=String(getSelection()||'');if(!s)return;e.preventDefault();avisar();},true);});
+  addEventListener('contextmenu',function(e){if(!campo(e.target))e.preventDefault();},true);
+  if(!TRABAJO)addEventListener('selectstart',function(e){if(!campo(e.target))e.preventDefault();},true);
+  addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+    if(m&&(k==='s'||k==='u')){e.preventDefault();avisar();}},true);
+  function iniciar(){
+    if(document.querySelector('.velo-mielsy'))return;
+    var vp=document.createElement('div');vp.className='velo-mielsy';vp.innerHTML='<div>🔒 Contenido protegido.<br>Haz clic aquí para seguir.</div>';
+    vp.onclick=function(){document.body.classList.remove('prot-cubierto');};document.body.appendChild(vp);
+    var cubrir=function(){document.body.classList.add('prot-cubierto');};
+    addEventListener('keyup',function(e){if(e.key==='PrintScreen'){cubrir();try{navigator.clipboard.writeText('Contenido protegido · '+NOMBRE+' · licencia personal e intransferible').catch(function(){});}catch(x){}avisar();}},true);
+    addEventListener('keydown',function(e){if(e.key==='PrintScreen'||(e.metaKey&&e.shiftKey&&['3','4','5','s'].indexOf((e.key||'').toLowerCase())>-1))cubrir();},true);
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')cubrir();});
+    if(!TRABAJO){
+      addEventListener('blur',cubrir);
+      if(matchMedia('(pointer:fine)').matches){document.documentElement.addEventListener('mouseleave',function(){document.body.classList.add('prot-fuera');});document.documentElement.addEventListener('mouseenter',function(){document.body.classList.remove('prot-fuera');});}
+    }
+    // Marca en diagonal con el correo de la cuenta (solo si hay sesión abierta)
+    var tok=null;try{tok=localStorage.getItem('mielsy365.session');}catch(e){}
+    if(!tok)return;
+    fetch(CENTRAL,{method:'POST',body:JSON.stringify({action:'sesion',token:tok,deviceId:(function(){try{return localStorage.getItem('mielsy365.device')||'';}catch(e){return '';}})()})})
+      .then(function(r){return r.json();}).then(function(r){
+        var em=r&&r.ok&&r.cuenta&&r.cuenta.email;if(!em||document.querySelector('.wm-mielsy'))return;
+        var t=(em+' · '+NOMBRE+' · Editorial MIELSY®').replace(/[<>&"]/g,'');
+        var svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300"><text x="300" y="155" text-anchor="middle" transform="rotate(-20 300 150)" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#7C6FA3" fill-opacity=".16">'+t+'</text></svg>';
+        var wm=document.createElement('div');wm.className='wm-mielsy';wm.setAttribute('aria-hidden','true');
+        wm.style.backgroundImage='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';document.body.appendChild(wm);
+      }).catch(function(){});
+  }
+  if(document.body)iniciar();else document.addEventListener('DOMContentLoaded',iniciar);
+})();
+</script>
+</body>
+</html>
