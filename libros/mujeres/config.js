@@ -63,7 +63,7 @@ window.MJ_CONFIG = {
   },
   {
    "codigo": "MUJ_TODO",
-   "nombre": "Todo junto",
+   "nombre": "Paquete Mujer que florece",
    "chip": "El más completo",
    "usd": 27.99,
    "gtq": 219,
