@@ -73,7 +73,8 @@ const CENTRAL = "https://script.google.com/macros/s/AKfycby2aHTFEx3BG7csPexzW5NV
 const PROGRAMAS = [
   { prefijo: "MIELSY-NAPH-", accion: "dnaphVerificar" },
   { prefijo: "MIELSY-FPC-",  accion: "fpcVerificar" },
-  { prefijo: "MIELSY-MCP-",  accion: "mcpVerificar" }
+  { prefijo: "MIELSY-MCP-",  accion: "mcpVerificar" },
+  { prefijo: "MIELSY-DDATO-", accion: "ddatoVerificar" }
 ];
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

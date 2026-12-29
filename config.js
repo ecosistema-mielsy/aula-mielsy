@@ -75,7 +75,7 @@ window.AULA_MIELSY = {
       muestra: 'libros/dnaph/#/registro',
       lector: 'libros/dnaph/',
       producto: 'DNAPH', palabra: 'dnaph', accionPrecios: 'dnaphPrecios',
-      espacio: 'general', tipo: 'diplomado'
+      espacio: ['general', 'empresarial'], tipo: 'diplomado'
     },
     {
       id: 'fpc',
@@ -87,7 +87,7 @@ window.AULA_MIELSY = {
       muestra: 'libros/fpc/#inicio',
       lector: 'libros/fpc/',
       producto: 'FPC', palabra: 'fpc',
-      espacio: ['general', 'investigacion'], tipo: 'curso'
+      espacio: 'investigacion', tipo: 'curso'
     },
     {
       id: 'tesis',
@@ -99,7 +99,7 @@ window.AULA_MIELSY = {
       muestra: 'libros/tesis/#inicio',
       lector: 'libros/tesis/',
       producto: 'TCP', palabra: 'tcp',
-      espacio: ['investigacion', 'general'], tipo: 'curso'
+      espacio: 'investigacion', tipo: 'curso'
     }
     ,{
       id: 'amorguerra',
@@ -156,7 +156,18 @@ window.AULA_MIELSY = {
       muestra: 'libros/biblioteca/',
       lector: 'libros/biblioteca/',
       producto: 'BIB', palabra: 'bib',
-      espacio: 'general', tipo: 'libro'
+      espacio: 'investigacion', tipo: 'libro'
+    }
+    ,{
+      id: 'ddato',
+      titulo: 'Del Dato a la Evidencia',
+      etiqueta: 'Diplomado · 310 horas · 11 módulos · certificado verificable',
+      descripcion: '¿Tienes los datos, pero no sabes cómo convertirlos en evidencia que se publique? En 11 módulos recorres todo el camino: del problema al protocolo, la ética, la estadística descriptiva, el muestreo y la validación de instrumentos, las pruebas paramétricas y no paramétricas, la regresión, las pruebas diagnósticas, los ensayos y la supervivencia, la revisión sistemática y la publicación. Con 21 calculadoras «Hazlo con tus datos», laboratorios interactivos, examen final, trabajo final integrador y certificado verificable. Incluye la Biblioteca de Investigación en Salud (8 libros). Gratis: los módulos 0 y 1, el diagnóstico inicial y la calculadora de tamaño de muestra. Diplomado: US$89. Paquete Del Dato al Bienestar (con IEBI-M13, Mis 5 Minutos y Respira): US$99.',
+      portada: 'libros/ddato/portada-ddato.webp',
+      muestra: 'libros/ddato/',
+      lector: 'libros/ddato/',
+      producto: 'DDATO', palabra: 'ddato',
+      espacio: ['investigacion', 'empresarial'], tipo: 'diplomado'
     }
     ,{
       id: 'metas',
