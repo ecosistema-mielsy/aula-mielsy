@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Libro · Biblioteca de Investigación en Salud · Editorial MIELSY®</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo-mielsy.webp">
+<link rel="stylesheet" href="biblioteca-estilo.css">
+<style id="prot-mielsy">
+.wm-mielsy{position:fixed;inset:0;pointer-events:none;z-index:2147483000;background-repeat:repeat}
+body.prot-cubierto>*:not(.wm-mielsy):not(.velo-mielsy),body.prot-fuera>*:not(.wm-mielsy):not(.velo-mielsy){filter:blur(22px) saturate(.4);transition:filter .05s}
+.velo-mielsy{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;background:rgba(11,27,46,.35);cursor:pointer}
+body.prot-cubierto .velo-mielsy{display:flex}
+.velo-mielsy div{background:#fff;color:#1E2530;border-radius:16px;padding:18px 22px;max-width:340px;text-align:center;font:600 16px/1.4 Arial,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+@media print{.wm-mielsy{display:block!important}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="envoltura">
+  <a class="marca" id="a-biblio" href="index.html"><img src="logo-mielsy.webp" alt=""><span>Biblioteca de Investigación en Salud</span></a>
+  <nav>
+    <a class="opc" id="a-libros" href="index.html#libros">Los 8 libros</a>
+    <a class="opc" id="a-brujula" href="index.html#brujula">¿Qué necesitas?</a>
+    <button type="button" id="btn-pausa" title="Un minuto para enfocarte">🌬️ Pausa</button>
+    <button type="button" id="btn-cuenta" class="opc">Entrar</button>
+    <a class="aula-v" href="https://aula.mielsy.org/">← Aula</a>
+  </nav>
+</div></header>
+
+<main class="envoltura">
+  <div class="cabeza">
+    <div><p class="dim" id="nivel"></p><h1 id="titulo">Cargando…</h1></div>
+    <div class="estado" id="estado" role="status"></div>
+  </div>
+  <div class="marco">
+    <aside class="riel" aria-label="Secciones del libro">
+      <img class="portadita" id="portadita" alt="">
+      <button type="button" data-vista="leer"><span class="ico">📖</span>Leer</button>
+      <button type="button" data-vista="indice"><span class="ico">🧭</span>Contenido</button>
+      <button type="button" data-vista="buscar"><span class="ico">🔎</span>Buscar en el libro</button>
+      <button type="button" data-vista="lab"><span class="ico">🧪</span>Laboratorio</button>
+      <button type="button" data-vista="paginas"><span class="ico">🗂️</span>Todas las páginas</button>
+    </aside>
+    <section id="vista" aria-live="polite"></section>
+  </div>
+</main>
+<p class="pie">Instituto MIELSY® · Editorial MIELSY<br>Lo que escribes y subrayas en las páginas se guarda solo en este dispositivo.</p>
+
+<script src="biblioteca-config.js"></script>
+<script src="biblioteca-datos.js"></script>
+<script src="biblioteca-comun.js"></script>
+<script src="biblioteca-actividades.js"></script>
+<script>
+(async function () {
+'use strict';
+const B = window.BIB, h = B.h, $ = B.$;
+try { await B.acceso(); } catch (e) {}
+B.cinta();
+const qs = new URLSearchParams(location.search);
+const LB = B.libro(qs.get('b')) || B.LIBROS.find(l => l.paso === 1);
+const P = LB.paginas.map((p, i) => ({ i: i + 1, w: p[0], h: p[1], m: !!(p[2] & 1) }));
+const R = B.REVISION ? '&revision' : '';
+const K = 'mielsy.bib.' + LB.id;
+const st = { pag: Math.min(P.length, Math.max(1, parseInt(qs.get('p'), 10) || B.LS.get(K + '.pag', 1))), vista: 'leer', herramienta: null, color: '#c4473f', cache: new Map(), act: qs.get('act') };
+const abierto = n => B.abierto(LB, n);
+const ACTS = B.actividadesDe(LB.id);
+
+document.title = LB.titulo + ' · Editorial MIELSY';
+document.documentElement.style.setProperty('--c', LB.color);
+$('#titulo').textContent = LB.titulo;
+$('#nivel').textContent = 'Paso ' + LB.paso + ' · ' + LB.nivel + (LB.autores ? ' · ' + LB.autores : '');
+$('#portadita').src = B.portada(LB.id); $('#portadita').alt = 'Portada de ' + LB.titulo;
+
+const e = $('#estado'), nm = P.filter(p => p.m).length;
+e.className = 'estado' + (B.REVISION || B.LLAVE ? ' completo' : '');
+e.textContent = B.REVISION ? 'Vista de revisión · libro completo · ' + P.length + ' páginas' : B.LLAVE ? 'Biblioteca completa · ' + P.length + ' páginas' : 'Muestra gratuita · ' + nm + ' de ' + P.length + ' páginas · ' + ACTS.length + ' actividades abiertas';
+
+/* capítulo al que pertenece una página */
+const capDe = n => { let c = null; LB.contenido.forEach(x => { if (x[2] <= n) c = x; }); return c; };
+
+/* ---------- páginas ---------- */
+function imagen(i) {
+  if (st.cache.has(i)) return st.cache.get(i);
+  const prom = B.urlPagina(LB.id, i).then(u => new Promise((ok, mal) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = mal; im.src = u; }));
+  st.cache.set(i, prom); if (st.cache.size > 10) st.cache.delete(st.cache.keys().next().value); prom.catch(() => st.cache.delete(i)); return prom;
+}
+function paso(d) { const n = Math.min(P.length, Math.max(1, st.pag + d)); if (n !== st.pag) irA(n, d); }
+function irA(i, dir) {
+  st.pag = Math.min(P.length, Math.max(1, i)); B.LS.set(K + '.pag', st.pag); B.vibrar(6);
+  if (st.vista !== 'leer') return mostrar('leer');
+  const hoja = $('.hoja'); if (!hoja) return mostrar('leer');
+  hoja.classList.add(dir < 0 ? 'gira-der' : 'gira-izq'); setTimeout(() => { pintarHoja(); hoja.classList.remove('gira-der', 'gira-izq'); }, 240);
+}
+
+/* ---------- notas sobre la página (solo en este dispositivo) ---------- */
+const notas = B.LS.get(K + '.notas', {});
+const guardarNotas = () => { if (!B.LS.set(K + '.notas', notas)) avisar('Este dispositivo ya no tiene espacio para más notas.'); };
+function dibujarNotas(cv, i) { const x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height);
+  (notas[i] || []).forEach(t => { x.globalAlpha = t.a; x.strokeStyle = t.c; x.lineWidth = t.w * cv.width / 1000; x.lineCap = x.lineJoin = 'round'; x.globalCompositeOperation = t.borra ? 'destination-out' : 'source-over';
+    x.beginPath(); for (let k = 0; k < t.p.length; k += 2) { const px = t.p[k] * cv.width / 1000, py = t.p[k + 1] * cv.height / 1000; k ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); });
+  x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; }
+function activarNotas(cv, i) { let t = null;
+  const pt = ev => { const r = cv.getBoundingClientRect(); return [Math.round((ev.clientX - r.left) * 1000 / r.width), Math.round((ev.clientY - r.top) * 1000 / r.height)]; };
+  cv.onpointerdown = ev => { if (!st.herramienta) return; cv.setPointerCapture(ev.pointerId); const hl = st.herramienta === 'resaltador', bo = st.herramienta === 'borrador';
+    t = { c: hl ? '#f5d142' : st.color, w: hl ? 22 : bo ? 30 : 4, a: hl ? .38 : 1, borra: bo || undefined, p: pt(ev) }; };
+  cv.onpointermove = ev => { if (!t) return; t.p.push(...pt(ev)); dibujarNotas(cv, i); const x = cv.getContext('2d'); x.globalAlpha = t.a; x.strokeStyle = t.c; x.lineWidth = t.w * cv.width / 1000; x.lineCap = 'round';
+    x.globalCompositeOperation = t.borra ? 'destination-out' : 'source-over'; x.beginPath(); for (let k = 0; k < t.p.length; k += 2) { const px = t.p[k] * cv.width / 1000, py = t.p[k + 1] * cv.height / 1000; k ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; };
+  const fin = () => { if (!t) return; if (t.p.length > 2) { (notas[i] = notas[i] || []).push(t); guardarNotas(); } t = null; dibujarNotas(cv, i); };
+  cv.onpointerup = fin; cv.onpointercancel = fin; }
+
+/* ---------- vistas ---------- */
+function mostrar(v) {
+  st.vista = v;
+  document.querySelectorAll('.riel [data-vista]').forEach(b => b.setAttribute('aria-current', String(b.dataset.vista === v)));
+  const cont = $('#vista'); cont.replaceChildren();
+  ({ leer: vistaLeer, indice: vistaIndice, buscar: vistaBuscar, lab: vistaLab, paginas: vistaPaginas })[v](cont);
+  if (v !== 'leer') window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.riel [data-vista]').forEach(b => b.onclick = () => { B.vibrar(); if (b.dataset.vista === 'lab') st.act = null; mostrar(b.dataset.vista); });
+
+function vistaLeer(cont) {
+  const ir = h('input', { type: 'number', min: 1, max: P.length, 'aria-label': 'Ir a la página' });
+  ir.onchange = () => irA(parseInt(ir.value, 10) || 1, 1);
+  const herr = h('div', { class: 'herr', role: 'toolbar', 'aria-label': 'Escribir sobre la página' }, h('span', { style: 'font:600 13px var(--sans);padding:0 6px' }, 'Estudia:'),
+    ...[['lapiz', '✏️ Anotar'], ['resaltador', '🖍️ Subrayar'], ['borrador', '🧽 Borrar']].map(([k, t]) => { const b = h('button', { type: 'button', 'data-h': k, 'aria-pressed': String(st.herramienta === k) }, t);
+      b.onclick = () => { st.herramienta = st.herramienta === k ? null : k; herr.querySelectorAll('[data-h]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.h === st.herramienta))); $('.papel')?.classList.toggle('dibujando', !!st.herramienta); }; return b; }),
+    ...['#c4473f', '#09275d', '#4c6b2b', '#7b5aa6'].map(c => { const b = h('button', { type: 'button', class: 'pt', style: 'background:' + c, 'aria-label': 'Color', 'aria-pressed': String(st.color === c) });
+      b.onclick = () => { st.color = c; herr.querySelectorAll('.pt').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); if (!st.herramienta || st.herramienta === 'borrador') herr.querySelector('[data-h=lapiz]').click(); }; return b; }),
+    h('button', { type: 'button', onclick: () => { if (notas[st.pag]) { delete notas[st.pag]; guardarNotas(); pintarHoja(); } } }, '↺ Limpiar'));
+  cont.append(h('p', { class: 'capitulo-actual', id: 'cap' }), h('div', { class: 'escena' }, h('div', { class: 'hoja' })),
+    h('div', { class: 'controles' }, h('button', { class: 'btn claro flecha', type: 'button', 'aria-label': 'Página anterior', onclick: () => paso(-1) }, '‹'),
+      h('span', { class: 'num', id: 'num' }), h('button', { class: 'btn claro flecha', type: 'button', 'aria-label': 'Página siguiente', onclick: () => paso(1) }, '›'), h('label', { style: 'display:flex;gap:6px;align-items:center;font-size:14px' }, 'Ir a', ir)), herr);
+  pintarHoja();
+}
+async function pintarHoja() {
+  const hoja = $('.hoja'); if (!hoja) return; const p = P[st.pag - 1];
+  $('#num').textContent = 'Página ' + p.i + ' de ' + P.length; const c = capDe(p.i); $('#cap').textContent = c ? c[1] : '';
+  const herr = $('.herr'); if (herr) herr.style.visibility = abierto(p.i) ? '' : 'hidden';
+  if (!abierto(p.i)) { hoja.replaceChildren(candado(p)); return; }
+  const base = h('canvas', { width: p.w, height: p.h, role: 'img', 'aria-label': 'Página ' + p.i + ' de ' + LB.titulo }), capa = h('canvas', { class: 'notas', width: p.w, height: p.h, 'aria-hidden': 'true' });
+  const carga = h('div', { class: 'cargando' }, h('span', {}, h('span', { class: 'girando' }), '  Abriendo la página…'));
+  const papel = h('div', { class: 'papel' + (st.herramienta ? ' dibujando' : '') }, base, capa, carga); papel.oncontextmenu = ev => ev.preventDefault(); hoja.replaceChildren(papel);
+  try { const img = await imagen(p.i); if (P[st.pag - 1] !== p) return; base.getContext('2d').drawImage(img, 0, 0, p.w, p.h); carga.remove(); dibujarNotas(capa, p.i); activarNotas(capa, p.i);
+    [p.i + 1, p.i + 2].forEach(n => n <= P.length && abierto(n) && imagen(n).catch(() => {})); }
+  catch (err) { carga.textContent = 'No se pudo abrir la página. Revisa tu conexión e inténtalo de nuevo.'; st.cache.delete(p.i); }
+}
+function candado(p) {
+  const c = capDe(p.i), act = ACTS[0];
+  return h('div', { class: 'candado' },
+    h('div', { class: 'velo' }, h('div', { class: 'caja' }, h('div', { class: 'sello', 'aria-hidden': 'true' }, '🔒'),
+      h('h2', {}, 'Esta página está en la biblioteca completa'), c ? h('p', {}, 'Pertenece a: ', h('b', {}, c[1]), '.') : null,
+      h('p', {}, 'La muestra gratuita incluye la portada, el índice y 10 páginas de cada libro. Las actividades del laboratorio están abiertas para todos.'),
+      h('p', {}, h('a', { class: 'btn vino', href: B.VENTA.url, onclick: () => B.registrar('clic', 'BIB', 'libro', 'comprar') }, 'Obtener la biblioteca completa · US$39.99 · Q312')),
+      h('p', { class: 'nota' }, 'Los 8 libros completos, de por vida y en hasta 3 dispositivos. ', h('button', { class: 'enlace', type: 'button', onclick: () => B.entrar() }, 'Ya la compré: entrar')),
+      act ? h('p', {}, h('button', { class: 'btn azul chico', type: 'button', onclick: () => { st.act = act.id; mostrar('lab'); } }, act.icono + ' Mientras tanto, practica: ' + act.titulo)) : null,
+      h('p', {}, h('button', { class: 'enlace', type: 'button', onclick: () => irA(1, -1) }, 'Volver a la muestra')))));
+}
+
+function vistaIndice(cont) {
+  cont.append(h('div', { class: 'cuaderno liso' }, h('h2', {}, 'Contenido'), h('p', { class: 'nota' }, 'Toca un capítulo para ir directo a su página.' + (B.REVISION ? '' : ' 🔒 = en la biblioteca completa.')),
+    h('ol', { class: 'indice-cap' }, LB.contenido.map(([n, t, p]) => h('li', { class: 'n' + n + (abierto(p) ? '' : ' bloq') }, h('button', { type: 'button', onclick: () => irA(p, 1) }, h('span', {}, t), h('span', { class: 'lleno' }), h('span', { class: 'pg' }, p))))),
+    ACTS.length ? h('div', { style: 'margin-top:22px' }, h('h3', {}, 'Para practicar lo que lees'), h('div', { class: 'labs' }, ACTS.map(tarjetaLab))) : null));
+}
+const tarjetaLab = a => h('button', { class: 'lab', type: 'button', style: '--c:' + LB.color, onclick: () => { st.act = a.id; mostrar('lab'); } }, h('span', { class: 'ico' }, a.icono), h('span', {}, h('span', { class: 'tipo' }, a.tipo), h('b', {}, a.titulo), h('small', {}, a.desc)));
+
+function vistaBuscar(cont) {
+  const q = h('input', { type: 'search', placeholder: 'Escribe un concepto: p. ej., ' + ({ investigar: 'muestreo', descriptiva: 'mediana', sanitarias: 'mortalidad infantil', parametricos: 'Kruskal', regresion: 'coeficiente de determinación', series: 'canal endémico', instrumentos: 'validez de contenido', diagnosticar: 'sensibilidad' })[LB.id], 'aria-label': 'Buscar en el libro' });
+  const out = h('div', { class: 'resultados' });
+  const buscar = async () => { if (q.value.trim().length < 2) return; out.replaceChildren(h('p', {}, h('span', { class: 'girando' }), ' Buscando…'));
+    const r = await B.buscar(LB.id, q.value, 60); B.LS.set('mielsy.bib.ultima', q.value);
+    out.replaceChildren(h('p', { style: 'color:#fff' }, r.length ? r.length + ' página(s) con «' + q.value + '»' : 'Sin resultados. Prueba con otra palabra o un sinónimo.'),
+      ...r.map(x => { const c = capDe(x.pag), libre = abierto(x.pag); return h('button', { type: 'button', class: 'hallazgo', style: 'text-align:left;border-top:0;border-right:0;border-bottom:0;cursor:pointer;font:inherit;--c:' + LB.color, onclick: () => irA(x.pag, 1) },
+        h('span', { class: 'pg' }, (libre ? '📖' : '🔒') + ' pág. ' + x.pag), h('span', {}, c ? h('span', { class: 'lib' }, c[1]) : null, c ? h('br') : null, x.frag ? B.resaltar(x.frag, x.pal) : h('i', {}, libre ? 'Abrir la página' : 'En la biblioteca completa.'))); })); };
+  const f = h('form', { class: 'buscador', role: 'search', onsubmit: ev => { ev.preventDefault(); buscar(); } }, q, h('button', { class: 'btn azul', type: 'submit' }, 'Buscar'));
+  cont.append(h('div', { class: 'pizarra' }, h('h2', {}, 'Buscar en este libro'), h('p', {}, 'Encuentra en segundos la página donde se explica un concepto.'), f, out)); q.focus();
+}
+
+function vistaLab(cont) {
+  if (!ACTS.length) { cont.append(h('p', {}, 'Este libro todavía no tiene actividades.')); return; }
+  const a = ACTS.find(x => x.id === st.act);
+  if (!a) { cont.append(h('div', { class: 'cuaderno liso' }, h('p', { class: 'dim' }, 'Laboratorio interactivo MIELSY'), h('h2', {}, 'Aprende haciendo'),
+      h('p', {}, 'Los juegos te ayudan a comprender; las calculadoras, a aplicar con tus propios datos. Todo es gratis y se queda en tu dispositivo.'), h('div', { class: 'labs' }, ACTS.map(tarjetaLab)),
+      h('h3', { style: 'margin-top:26px' }, 'Más actividades en la biblioteca'), h('div', { class: 'labs' }, B.ACTIVIDADES.filter(x => x.libro !== LB.id).map(x => { const l = B.libro(x.libro);
+        return h('a', { class: 'lab', style: '--c:' + l.color, href: 'libro.html?b=' + l.id + '&vista=lab&act=' + x.id + R }, h('span', { class: 'ico' }, x.icono), h('span', {}, h('span', { class: 'tipo' }, x.tipo + ' · ' + l.titulo.split(' ').slice(0, 3).join(' ')), h('b', {}, x.titulo))); })))); return; }
+  const caja = h('div');
+  cont.append(h('div', { class: 'actividad', style: '--c:' + LB.color }, h('p', { class: 'dim', style: 'color:' + LB.color }, a.tipo + ' · Laboratorio MIELSY'), h('h2', {}, a.icono + ' ' + a.titulo), h('p', { class: 'nota' }, a.desc), caja,
+    h('p', { style: 'margin-top:20px;display:flex;gap:10px;flex-wrap:wrap' }, h('button', { class: 'btn claro chico', type: 'button', onclick: () => { st.act = null; mostrar('lab'); } }, '← Todas las actividades'),
+      ...ACTS.filter(x => x !== a).map(x => h('button', { class: 'btn claro chico', type: 'button', onclick: () => { st.act = x.id; mostrar('lab'); } }, x.icono + ' ' + x.titulo)))));
+  B.registrar('clic', 'BIB_' + LB.id.toUpperCase(), 'libro', 'actividad:' + a.id);
+  try { a.run(caja); } catch (err) { caja.append(h('p', { class: 'aviso mal' }, 'La actividad no pudo abrirse en este navegador.')); }
+}
+
+function vistaPaginas(cont) {
+  const grid = h('div', { class: 'miniaturas' }, P.map(p => { const bl = !abierto(p.i);
+    return h('button', { type: 'button', class: 'miniatura' + (bl ? ' bloq' : '') + (p.i === st.pag ? ' actual' : ''), onclick: () => irA(p.i, 1), 'aria-label': 'Página ' + p.i },
+      bl ? h('span', { class: 'hueco' }) : (im => (B.imgDiferida(im, LB.id, p.i), im))(h('img', { alt: '' })), bl ? h('span', { class: 'marca-b' }, '🔒') : null, 'Pág. ' + p.i); }));
+  cont.append(h('div', { class: 'cuaderno liso' }, h('h2', {}, 'Todas las páginas'), h('p', { class: 'nota' }, B.REVISION || B.LLAVE ? 'Toca una página para abrirla.' : 'Las páginas con 🔒 están en la biblioteca completa.'), grid));
+}
+
+function avisar(t) { const prev = e.textContent; e.textContent = t; setTimeout(() => { if (e.textContent === t) e.textContent = prev; }, 4000); }
+$('#btn-pausa').onclick = B.pausa;
+document.addEventListener('keydown', ev => { if (st.vista !== 'leer' || /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return; if (ev.key === 'ArrowRight') paso(1); if (ev.key === 'ArrowLeft') paso(-1); });
+let x0 = null; document.addEventListener('touchstart', ev => { if (!st.herramienta && st.vista === 'leer') x0 = ev.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', ev => { if (x0 == null || st.vista !== 'leer') return; const dx = ev.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 70) paso(dx < 0 ? 1 : -1); });
+
+B.registrar('visita', 'BIB_' + LB.id.toUpperCase(), 'libro');
+const v = qs.get('vista'); mostrar(['indice', 'buscar', 'lab', 'paginas'].includes(v) ? v : 'leer');
+})();
+</script>
+<script id="prot-mielsy-js">
+/* Protección MIELSY (como en 365 Fábulas): marca con el correo, velo ante capturas y bloqueo de copia fuera de los campos propios */
+(function(){
+  var NOMBRE='Biblioteca de Investigación en Salud · Editorial MIELSY', TRABAJO=true, CENTRAL='https://script.google.com/macros/s/AKfycby2aHTFEx3BG7csPexzW5NVwz3Tx2Zuj8kMgnrF6YHk-_S8EYxJcY14oEw_WRi00UZE/exec';
+  var campo=function(t){return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable="true"],canvas,.ql-editor,.ProseMirror'));};
+  var ult=0;function avisar(){if(Date.now()-ult<2500)return;ult=Date.now();var d=document.createElement('div');d.textContent='🔒 Contenido protegido: licencia personal';
+    d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0B1B2E;color:#fff;padding:10px 18px;border-radius:999px;font:600 14px Arial,sans-serif;z-index:2147483002';
+    document.body.appendChild(d);setTimeout(function(){d.remove();},2200);}
+  ['copy','cut'].forEach(function(ev){addEventListener(ev,function(e){if(campo(e.target)||campo(document.activeElement))return;var s=String(getSelection()||'');if(!s)return;e.preventDefault();avisar();},true);});
+  addEventListener('contextmenu',function(e){if(!campo(e.target))e.preventDefault();},true);
+  if(!TRABAJO)addEventListener('selectstart',function(e){if(!campo(e.target))e.preventDefault();},true);
+  addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+    if(m&&(k==='s'||k==='u')){e.preventDefault();avisar();}},true);
+  function iniciar(){
+    if(document.querySelector('.velo-mielsy'))return;
+    var vp=document.createElement('div');vp.className='velo-mielsy';vp.innerHTML='<div>🔒 Contenido protegido.<br>Haz clic aquí para seguir.</div>';
+    vp.onclick=function(){document.body.classList.remove('prot-cubierto');};document.body.appendChild(vp);
+    var cubrir=function(){document.body.classList.add('prot-cubierto');};
+    addEventListener('keyup',function(e){if(e.key==='PrintScreen'){cubrir();try{navigator.clipboard.writeText('Contenido protegido · '+NOMBRE+' · licencia personal e intransferible').catch(function(){});}catch(x){}avisar();}},true);
+    addEventListener('keydown',function(e){if(e.key==='PrintScreen'||(e.metaKey&&e.shiftKey&&['3','4','5','s'].indexOf((e.key||'').toLowerCase())>-1))cubrir();},true);
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')cubrir();});
+    if(!TRABAJO){
+      addEventListener('blur',cubrir);
+      if(matchMedia('(pointer:fine)').matches){document.documentElement.addEventListener('mouseleave',function(){document.body.classList.add('prot-fuera');});document.documentElement.addEventListener('mouseenter',function(){document.body.classList.remove('prot-fuera');});}
+    }
+    // Marca en diagonal con el correo de la cuenta (solo si hay sesión abierta)
+    var tok=null;try{tok=localStorage.getItem('mielsy365.session');}catch(e){}
+    if(!tok)return;
+    fetch(CENTRAL,{method:'POST',body:JSON.stringify({action:'sesion',token:tok,deviceId:(function(){try{return localStorage.getItem('mielsy365.device')||'';}catch(e){return '';}})()})})
+      .then(function(r){return r.json();}).then(function(r){
+        var em=r&&r.ok&&r.cuenta&&r.cuenta.email;if(!em||document.querySelector('.wm-mielsy'))return;
+        var t=(em+' · '+NOMBRE+' · Editorial MIELSY®').replace(/[<>&"]/g,'');
+        var svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300"><text x="300" y="155" text-anchor="middle" transform="rotate(-20 300 150)" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#7C6FA3" fill-opacity=".16">'+t+'</text></svg>';
+        var wm=document.createElement('div');wm.className='wm-mielsy';wm.setAttribute('aria-hidden','true');
+        wm.style.backgroundImage='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';document.body.appendChild(wm);
+      }).catch(function(){});
+  }
+  if(document.body)iniciar();else document.addEventListener('DOMContentLoaded',iniciar);
+})();
+</script>
+</body>
+</html>
