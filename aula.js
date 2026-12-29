@@ -422,9 +422,96 @@ $('period').onchange = cargarPanel; $('admin-refresh').onclick = cargarPanel;
 function renderAdminAccess() {
   const on = REV || !!SS.get(K_PANEL);
   $('admin-gate').hidden = on; $('admin-content').hidden = !on; $('admin-logout').hidden = !on || REV;
-  $('pub-admin').hidden = !REV && FUENTE !== 'central';
-  if (on && !PANEL) { cargarPanel(); if (REV || FUENTE === 'central') cargarPubs(); }
+  $('pub-admin').hidden = !REV && FUENTE !== 'central'; $('rend-admin').hidden = !REV && FUENTE !== 'central';
+  if (on && !PANEL) { cargarPanel(); if (REV || FUENTE === 'central') { cargarPubs(); cargarRend(); } }
 }
+/* ---------- rendimiento académico de los estudiantes (solo la dirección) ---------- */
+// Cada programa con seguimiento envía sus datos a la central; aquí se leen con la sesión del panel.
+const REND_PRODUCTOS = [['DDATO', 'Del Dato a la Evidencia', 'ddatoPanel']];
+let REND = null;
+const rMedia = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : NaN;
+const rDE = a => { if (a.length < 2) return NaN; const m = rMedia(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); };
+const rF = (x, d = 1) => isFinite(x) ? x.toLocaleString('es-GT', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
+const rNum = v => v === '' || v == null || !isFinite(Number(v)) ? null : Number(v);
+function rPhi(z) { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989422804 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }
+/** Prueba de rangos con signo de Wilcoxon (bilateral, aproximación normal con corrección por empates y por continuidad). */
+function rWilcoxon(pares) {
+  const d = pares.map(([a, b]) => b - a).filter(x => x !== 0), n = d.length;
+  if (n < 1) return { n, p: NaN };
+  const ord = d.map((x, i) => [Math.abs(x), i]).sort((a, b) => a[0] - b[0]), rk = new Array(n); let ties = 0;
+  for (let i = 0; i < n;) { let j = i; while (j + 1 < n && ord[j + 1][0] === ord[i][0]) j++; const r = (i + j + 2) / 2, t = j - i + 1; ties += t ** 3 - t; for (let k = i; k <= j; k++) rk[ord[k][1]] = r; i = j + 1; }
+  const wpos = d.reduce((s, x, i) => s + (x > 0 ? rk[i] : 0), 0), mu = n * (n + 1) / 4, sd = Math.sqrt(n * (n + 1) * (2 * n + 1) / 24 - ties / 48);
+  const z = sd > 0 ? (Math.abs(wpos - mu) - 0.5) / sd : 0;
+  return { n, wpos, z, p: Math.min(1, 2 * (1 - rPhi(Math.max(0, z)))) };
+}
+function muestraRend() {
+  const cols = ['email', 'nombre', 'primer_registro', 'actualizado', 'avance_pct', 'diag_ini', 'diag_ini_fecha', 'diag_ini_aciertos', 'diag_ini_respuestas', 'diag_fin', 'diag_fin_fecha', 'diag_fin_aciertos', 'diag_fin_respuestas', 'cambio_diag', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'prom_cuestionarios', 'prom_productos', 'examen_final', 'tfi', 'nota_global', 'certificado'];
+  const filas = []; let s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 24; i++) {
+    const av = i < 9 ? 100 : Math.round(15 + rnd() * 80), ini = Array.from({ length: 9 }, () => rnd() < 0.5 ? '1' : '0').join(''), fin = av === 100 ? ini.split('').map(c => c === '1' || rnd() < 0.7 ? '1' : '0').join('') : '';
+    const sc = x => x ? x.split('').filter(c => c === '1').length : '', mods = Array.from({ length: 9 }, (_, k) => av >= (k + 1) * 11 ? Math.round(70 + rnd() * 30) : '');
+    const ex = av === 100 ? Math.round(72 + rnd() * 28) : '', nota = av === 100 ? Math.round(75 + rnd() * 22) : Math.round(av * 0.6);
+    filas.push(['estudiante' + (i + 1) + '@ejemplo.com', 'Estudiante de ejemplo ' + (i + 1), '2027-01-0' + (1 + i % 9) + 'T10:00:00Z', new Date(Date.now() - i * 864e5).toISOString(), av, sc(ini), '2027-01-05T10:00:00Z', ini, '', sc(fin), fin ? '2027-06-20T10:00:00Z' : '', fin, '', fin ? sc(fin) - sc(ini) : '', ...mods, 85, 80, ex, av === 100 ? 90 : 0, nota, av === 100 && i < 7 ? 'MIELSY-DDATO-27-EJEM0' + i : '']);
+  }
+  return { ok: true, ejemplo: true, generado: new Date().toISOString(), columnas: cols, filas, preguntas: 9 };
+}
+async function cargarRend() {
+  const p = REND_PRODUCTOS.find(x => x[0] === $('rend-prod').value) || REND_PRODUCTOS[0];
+  $('rend-resumen').textContent = 'Cargando los datos de los estudiantes…';
+  const r = REV ? muestraRend() : await apiP(p[2], { token: SS.get(K_PANEL) });
+  if (!r.ok) { if (r.error === 'PANEL_SESION') { SS.del(K_PANEL); renderAdminAccess(); $('admin-auth-status').textContent = pmsg(r.error); return; } $('rend-resumen').textContent = r.error === 'ACCION_DESCONOCIDA' || r.error === 'ACCION_INVALIDA' ? 'La central aún no tiene el seguimiento de este programa (instale su módulo actualizado).' : pmsg(r.error); return; }
+  REND = { p, generado: r.generado, ejemplo: !!r.ejemplo, columnas: r.columnas, nPreg: r.preguntas || 9, filas: r.filas.map(f => Object.fromEntries(r.columnas.map((c, i) => [c, f[i]]))) };
+  renderRend();
+}
+function renderRend() {
+  if (!REND) return;
+  const F = REND.filas, col = c => F.map(f => rNum(f[c])).filter(x => x != null), n = REND.nPreg;
+  const pares = F.filter(f => rNum(f.diag_ini) != null && rNum(f.diag_fin) != null).map(f => [Number(f.diag_ini), Number(f.diag_fin)]);
+  const conExamen = F.filter(f => rNum(f.examen_final) != null), W = rWilcoxon(pares), dif = pares.map(([a, b]) => b - a);
+  const mej = dif.filter(x => x > 0).length, cert = F.filter(f => f.certificado).length;
+  $('rend-resumen').textContent = (REND.ejemplo ? 'DATOS DE EJEMPLO (vista de revisión). ' : 'Datos reales · central de pagos · solo lectura. ') + 'Actualizado: ' + new Date(REND.generado).toLocaleString('es-GT');
+  const m = [
+    ['Estudiantes con registro', num(F.length), 'Compradores que abrieron el programa'],
+    ['Avance medio', rF(rMedia(col('avance_pct'))) + ' %', 'Porcentaje del programa completado'],
+    ['Diagnóstico inicial', rF(rMedia(col('diag_ini')), 2) + ' / ' + n, col('diag_ini').length + ' estudiantes · DE ' + rF(rDE(col('diag_ini')), 2)],
+    ['Diagnóstico final', rF(rMedia(col('diag_fin')), 2) + ' / ' + n, col('diag_fin').length + ' estudiantes · DE ' + rF(rDE(col('diag_fin')), 2)],
+    ['Cambio inicial → final', (rMedia(dif) >= 0 ? '+' : '') + rF(rMedia(dif), 2), pares.length + ' pares · DE ' + rF(rDE(dif), 2)],
+    ['Mejoran', pares.length ? mej + ' de ' + pares.length : '—', pares.length ? Math.round(100 * mej / pares.length) + ' % con diagnóstico final mayor que el inicial' : 'Diagnóstico final mayor que el inicial'],
+    ['Wilcoxon (pares)', W.n >= 10 ? 'p = ' + (W.p < 0.001 ? '< 0,001' : rF(W.p, 3)) : 'n insuficiente', W.n >= 10 ? 'Rangos con signo, bilateral, aprox. normal (n = ' + W.n + ' sin empates en 0)' : 'Se calcula con 10 pares o más con cambio'],
+    ['Examen final', conExamen.length ? rF(rMedia(col('examen_final'))) : '—', conExamen.length + ' estudiantes lo presentaron'],
+    ['Nota global', conExamen.length ? rF(rMedia(conExamen.map(f => Number(f.nota_global) || 0))) : '—', 'Media de quienes presentaron el examen final'],
+    ['Aprobados (≥ 70)', conExamen.length ? conExamen.filter(f => Number(f.nota_global) >= 70).length + ' de ' + conExamen.length : '—', 'Entre quienes presentaron el examen final'],
+    ['Certificados emitidos', num(cert), F.length ? Math.round(100 * cert / F.length) + ' % de los estudiantes con registro' : ''],
+    ['Completaron el programa', num(F.filter(f => Number(f.avance_pct) >= 100).length), 'Avance del 100 %']
+  ];
+  $('rend-metrics').replaceChildren(...m.map(([l, v, d]) => h('div', { class: 'metric' }, h('span', {}, l), h('b', {}, v), h('small', {}, d))));
+  // aciertos por pregunta: inicial frente a final
+  const pct = (campo, i) => { const v = F.map(f => String(f[campo] || '')).filter(s => s.length === n); return v.length ? [Math.round(100 * v.filter(s => s[i] === '1').length / v.length), v.length] : [null, 0]; };
+  $('rend-items').replaceChildren(...Array.from({ length: n }, (_, i) => { const [a, na] = pct('diag_ini_aciertos', i), [b, nb] = pct('diag_fin_aciertos', i);
+    return [h('div', { class: 'methodline' }, h('b', {}, 'Pregunta ' + (i + 1)), h('span', {}, 'inicial ' + (a == null ? '—' : a + ' %') + ' → final ' + (b == null ? '—' : b + ' %'))),
+      h('div', { class: 'progress' }, h('i', { style: `width:${a || 0}%;background:#9aa9c2` })), h('div', { class: 'progress', style: 'margin-top:3px' }, h('i', { style: `width:${b || 0}%` }))]; }).flat());
+  // nota media de cada cuestionario
+  $('rend-modulos').replaceChildren(...Array.from({ length: 9 }, (_, k) => { const v = col('M' + (k + 1)), mm = rMedia(v);
+    return [h('div', { class: 'methodline' }, h('b', {}, 'Módulo ' + (k + 1)), h('span', {}, v.length ? rF(mm) + ' · ' + v.length + (v.length === 1 ? ' estudiante' : ' estudiantes') : 'sin datos')), h('div', { class: 'progress paypal' }, h('i', { style: `width:${v.length ? mm : 0}%` }))]; }).flat());
+  // tabla de estudiantes
+  const q = ($('rend-buscar').value || '').toLowerCase().trim(), lista = F.filter(f => !q || (String(f.nombre) + ' ' + String(f.email)).toLowerCase().includes(q))
+    .sort((a, b) => String(b.actualizado).localeCompare(String(a.actualizado)));
+  const fecha = v => v ? new Date(v).toLocaleDateString('es-GT', { dateStyle: 'short' }) : '—', d = v => rNum(v) == null ? '—' : String(v);
+  $('rend-rows').replaceChildren(...(lista.length ? lista.map(f => h('tr', {}, h('td', {}, f.nombre || '—'), h('td', {}, f.email), h('td', { class: 'num' }, d(f.avance_pct) + (rNum(f.avance_pct) != null ? ' %' : '')),
+    h('td', { class: 'num' }, d(f.diag_ini)), h('td', { class: 'num' }, d(f.diag_fin)), h('td', { class: 'num' }, rNum(f.cambio_diag) == null ? '—' : (f.cambio_diag > 0 ? '+' : '') + f.cambio_diag),
+    h('td', { class: 'num' }, d(f.examen_final)), h('td', { class: 'num' }, d(f.nota_global)), h('td', {}, f.certificado || '—'), h('td', {}, fecha(f.actualizado))))
+    : [h('tr', {}, h('td', { colspan: '10', class: 'empty' }, F.length ? 'Ningún estudiante coincide con la búsqueda.' : 'Aún no hay estudiantes con registro en este programa.'))]));
+}
+function rendExport() {
+  if (!REND) return;
+  const R = REND, cols = R.columnas, fil = R.filas.map(f => cols.map(c => f[c] == null ? '' : f[c]));
+  const resumen = [['Indicador', 'Valor', 'Detalle'], ...[...$('rend-metrics').children].map(m => [...m.children].map(x => x.textContent))];
+  downloadBlob(xlsx([['Estudiantes', [cols, ...fil], cols.map(c => c === 'email' || c === 'nombre' ? 30 : 14)], ['Resumen', resumen, [28, 22, 50]],
+    ['Información', [['Campo', 'Valor'], ['Programa', R.p[1]], ['Origen', R.ejemplo ? 'DATOS DE EJEMPLO' : 'Central de pagos · hoja ' + R.p[0] + '_Seguimiento'], ['Generado', R.generado], ['Aciertos', 'Un dígito por pregunta del diagnóstico: 1 = correcta, 0 = incorrecta'], ['Respuestas', 'Opción elegida en cada pregunta: 0 = a, 1 = b, 2 = c, 3 = d']], [18, 70]]]),
+    'mielsy-rendimiento-' + R.p[0].toLowerCase() + '-' + new Date().toISOString().slice(0, 10) + (R.ejemplo ? '-EJEMPLO' : '') + '.xlsx');
+}
+$('rend-prod').replaceChildren(...REND_PRODUCTOS.map(p => new Option(p[1], p[0])));
+$('rend-prod').onchange = cargarRend; $('rend-refresh').onclick = cargarRend; $('rend-buscar').oninput = renderRend; $('rend-export').onclick = rendExport;
 /* ---------- publicaciones científicas: moderación de la dirección ---------- */
 let PUBS = [];
 const MUESTRA_PUBS = () => (CFG.PUBLICACIONES || []).map((p, i) => ({ id: 'E' + i, anio: p.year, tema: p.category, titulo: p.title, revista: p.journal, url: p.url, estado: 'APROBADA', origen: 'Inicial' }))
