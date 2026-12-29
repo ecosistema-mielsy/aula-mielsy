@@ -283,7 +283,7 @@ function vistaPortada() {
       <details><summary>¿Dónde se guardan mis respuestas?</summary><p>Solo en tu dispositivo y en tu navegador. Nadie más las ve. Desde «Mi cuaderno» puedes descargarlas o imprimirlas cuando quieras.</p></details>
       <details><summary>¿Puedo leer en el teléfono y en la computadora?</summary><p>Sí, en hasta 3 dispositivos con el mismo correo. Ten en cuenta que las respuestas de tu cuaderno se guardan por separado en cada uno; descárgalo en PDF cuando quieras.</p></details>
       <details><summary>¿Qué incluyen los paquetes?</summary><p>Mis 5 Minutos MIELSY® y 365 Fábulas MIELSY® se abren en el Aula con el mismo correo. El IEBI-M13 es una evaluación de tu bienestar en 13 dimensiones, con un plan personal de 30 días y una reevaluación al final; lo haces con el mismo correo en los 3 meses siguientes a la compra. No es un diagnóstico médico.</p></details>
-      <details><summary>¿Cómo funciona la Edición Facilitadora?</summary><p>Es para quien guía un grupo: incluye el libro completo y la guía de 8 sesiones para círculos de lectura. Cada participante lee con su propio libro.</p></details>
+      <details><summary>¿Cómo funciona la Edición Facilitadora?</summary><p>Es para quien guía un grupo: incluye el libro completo y la guía de 8 sesiones para círculos de lectura. Cada participante compra su propio libro.</p></details>
       <details><summary>¿Este libro sustituye una consulta profesional?</summary><p>No. Propone reflexión y desarrollo personal; no sustituye atención médica, psicológica, legal, financiera ni de otra especialidad cuando una situación lo requiera.</p></details>
     </div>
   </section>

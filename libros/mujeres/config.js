@@ -85,7 +85,7 @@ window.MJ_CONFIG = {
     "Todo el libro, de por vida",
     "Guía para círculos de lectura: 8 sesiones listas para facilitar",
     "Para quien guía grupos de mujeres, aulas o equipos",
-    "Cada participante tiene su propio libro"
+    "Cada participante compra su propio libro"
    ]
   }
  ]
