@@ -191,6 +191,17 @@ window.AULA_MIELSY = {
       producto: 'FIN', palabra: 'fin',
       espacio: 'general', tipo: 'libro'
     }
+    ,{
+      id: 'aventuras',
+      titulo: 'Aventuras Científicas MIELSY®',
+      etiqueta: 'Libro digital interactivo · niños de 9 a 12 años · para la familia y el docente',
+      descripcion: '¿Y si la ciencia se aprendiera atravesando puertas mágicas? Amira, Tomás y Leo entran al Laboratorio MIELSY para investigar emociones, respiración, plantas, luz, sonido, empatía y bienestar. Diez aventuras ilustradas con narración en voz alta, juegos, misiones, un pasaporte de sellos, un diploma por cada misión cumplida y el certificado final. Con guía para la familia y, en el plan Docente, 10 planes de clase, glosario y rúbrica. En el Plan Aula cada estudiante entra con el código de su clase, sin comprar, y su avance le llega al docente, que imprime los diplomas de toda la clase. La Aventura 1 es gratis. Familia: US$9.99 · Docente: US$29 · Aula (35 estudiantes, 12 meses): US$99 · con 365 Fábulas: US$17.99. Colegios: cotización a direccion@mielsy.org.',
+      portada: 'libros/aventuras/portada-aventuras.webp',
+      muestra: 'libros/aventuras/muestra/',
+      lector: 'libros/aventuras/',
+      producto: 'AVENTURAS', palabra: 'aventuras',
+      espacio: 'infantil', tipo: 'libro'
+    }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
     ,{
       id: 'aventuras',
