@@ -202,6 +202,17 @@ window.AULA_MIELSY = {
       producto: 'AVENTURAS', palabra: 'aventuras',
       espacio: 'infantil', tipo: 'libro'
     }
+    ,{
+      id: 'laboratorio',
+      titulo: 'El Laboratorio del Corazón',
+      etiqueta: 'Libro infantil interactivo · 10 aventuras · gratis',
+      descripcion: '¿Por qué late más rápido el corazón cuando corremos? ¿Por qué una planta pliega sus hojas de noche? ¿Qué vive dentro de una gota de agua? Diez aventuras ilustradas para que niñas y niños descubran la ciencia del cuerpo y de la naturaleza sin separar la razón de la sensibilidad. Cada aventura trae una historia completa, una ventana científica, un experimento interactivo en pantalla, preguntas, su bitácora y una pluma del Fénix MIELSY. Y al terminarla, ¡su propio certificado verificable! Gratis y completo, para leer en casa o en la escuela.',
+      isbn: '',
+      portada: 'libros/laboratorio/portada-laboratorio.webp',
+      muestra: 'libros/laboratorio/',
+      sinVenta: true, notaVenta: 'Gratis y completo. Cada aventura termina con un certificado para el niño o la niña.',
+      espacio: 'infantil', tipo: 'libro'
+    }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
     ,{
       id: 'aventuras',

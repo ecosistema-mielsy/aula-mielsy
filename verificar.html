@@ -74,7 +74,8 @@ const PROGRAMAS = [
   { prefijo: "MIELSY-NAPH-", accion: "dnaphVerificar" },
   { prefijo: "MIELSY-FPC-",  accion: "fpcVerificar" },
   { prefijo: "MIELSY-MCP-",  accion: "mcpVerificar" },
-  { prefijo: "MIELSY-DDATO-", accion: "ddatoVerificar" }
+  { prefijo: "MIELSY-DDATO-", accion: "ddatoVerificar" },
+  { prefijo: "MIELSY-LDC-",  accion: "ldcVerificar" }
 ];
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
