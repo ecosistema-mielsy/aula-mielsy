@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aventuras Científicas MIELSY · Mi libro</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Diez aventuras científico-fantásticas para lectores de 9 a 12 años: lectura ilustrada, juegos, pasaporte de investigador y guías para la familia y el docente. Editorial MIELSY.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=2">
+<style id="prot-mielsy">
+.wm-mielsy{position:fixed;inset:0;pointer-events:none;z-index:2147483000;background-repeat:repeat}
+body.prot-cubierto>*:not(.wm-mielsy):not(.velo-mielsy),body.prot-fuera>*:not(.wm-mielsy):not(.velo-mielsy){filter:blur(22px) saturate(.4);transition:filter .05s}
+.velo-mielsy{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;background:rgba(11,27,46,.35);cursor:pointer}
+body.prot-cubierto .velo-mielsy{display:flex}
+.velo-mielsy div{background:#fff;color:#1E2530;border-radius:16px;padding:18px 22px;max-width:340px;text-align:center;font:600 16px/1.4 Arial,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+@media print{.wm-mielsy{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img src="img/logo.png" alt=""><span><b>Aventuras Científicas</b><small>Editorial MIELSY®</small></span></a>
+    <nav class="nav" id="nav" aria-label="Secciones del libro">
+      <a href="#inicio" data-v="inicio">Inicio</a>
+      <a href="#aventuras" data-v="aventuras">Aventuras</a>
+      <a href="#juegos" data-v="juegos">Juegos</a>
+      <a href="#pasaporte" data-v="pasaporte">Pasaporte</a>
+      <a href="#libreta" data-v="libreta">Mi libreta</a>
+      <a href="#familia" data-v="familia">Familia</a>
+      <a href="#docente" data-v="docente">Docente</a>
+      <a href="#aula" data-v="aula" hidden>Mi aula</a>
+    </nav>
+    <button class="icobtn" id="sonidoBtn" type="button" aria-label="Activar o silenciar efectos de sonido"></button>
+    <button class="quien" id="quienBtn" type="button" aria-label="Cambiar de investigador"><i class="av" id="quienAv"></i><span id="quienNom">Investigador</span></button>
+  </div>
+</header>
+
+<a class="aula-v" href="https://aula.mielsy.org/">← Aula</a>
+<main id="app" class="protegido"></main>
+
+<div class="licav" id="licAv" hidden></div>
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Editorial MIELSY® · Concepto y dirección: Dra. C. Miday Columbié Pileta · Todos los derechos reservados.</span>
+    <span>Recurso educativo y de bienestar; no sustituye la atención profesional de salud. · <a href="#familia">Zona de adultos</a> · <a href="https://mielsy.org">mielsy.org</a></span>
+  </div>
+</footer>
+
+<dialog id="dlgP"><form class="dlg" method="dialog" id="formP">
+  <h3>¿Quién investiga hoy?</h3>
+  <p class="note">Cada persona tiene su propio pasaporte, su libreta y sus juegos. Se guarda en este dispositivo.</p>
+  <div class="plist" id="plist"></div>
+  <div style="border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px">
+    <b>Agregar investigador</b>
+    <input type="text" id="pNom" maxlength="30" placeholder="Nombre o apodo" autocomplete="off">
+    <div class="roles">
+      <label><input type="radio" name="rol" value="nino" checked>Niño o niña</label>
+      <label><input type="radio" name="rol" value="familia">Familia</label>
+      <label><input type="radio" name="rol" value="docente">Docente</label>
+    </div>
+    <div class="row"><button class="btn oro" type="button" id="pAdd">Agregar y entrar</button><button class="btn ghost" value="cerrar">Cerrar</button></div>
+  </div>
+</form></dialog>
+
+<dialog id="dlgClase"><div class="dlg">
+  <h3>Unirme a mi clase</h3>
+  <p class="note">Escribe el código de 5 letras y números que te dio tu docente.</p>
+  <input type="text" id="clCod" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="Ej.: K7Q-2X" aria-label="Código de la clase" class="pin" style="letter-spacing:6px">
+  <div id="clNomWrap"><input type="text" id="clNom" maxlength="40" autocomplete="off" placeholder="Tu nombre y apellido" aria-label="Tu nombre y apellido"></div>
+  <p class="fbpin" id="clMsg" role="alert"></p>
+  <div class="row"><button class="btn oro" type="button" id="clOk">Unirme</button><button class="btn ghost" type="button" id="clNo">Cancelar</button></div>
+</div></dialog>
+
+<dialog id="dlgPin"><div class="dlg">
+  <h3 id="pinTit">PIN de adultos</h3>
+  <p class="note" id="pinTxt"></p>
+  <input type="password" id="pin1" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 números" aria-label="PIN" class="pin">
+  <div id="pin2Wrap"><input type="password" id="pin2" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Repita el PIN" aria-label="Repita el PIN" class="pin"></div>
+  <p class="fbpin" id="pinMsg" role="alert"></p>
+  <div class="row"><button class="btn oro" type="button" id="pinOk">Continuar</button><button class="btn ghost" type="button" id="pinNo">Cancelar</button><button class="btn sm ghost" type="button" id="pinOlv" style="border:0">Olvidé el PIN</button></div>
+  <div id="pinRec" class="dlg" style="padding:0" hidden></div>
+</div></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="config.js?v=2"></script>
+<script src="acceso.js?v=2"></script>
+<script id="prot-mielsy-js">
+/* Protección MIELSY (como en 365 Fábulas): marca con el correo, velo ante capturas y bloqueo de copia fuera de los campos propios */
+(function(){
+  var NOMBRE='Aventuras Científicas MIELSY®', TRABAJO=true, CENTRAL='https://script.google.com/macros/s/AKfycby2aHTFEx3BG7csPexzW5NVwz3Tx2Zuj8kMgnrF6YHk-_S8EYxJcY14oEw_WRi00UZE/exec';
+  var campo=function(t){return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable="true"],canvas,.ql-editor,.ProseMirror'));};
+  var ult=0;function avisar(){if(Date.now()-ult<2500)return;ult=Date.now();var d=document.createElement('div');d.textContent='🔒 Contenido protegido: licencia personal';
+    d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0B1B2E;color:#fff;padding:10px 18px;border-radius:999px;font:600 14px Arial,sans-serif;z-index:2147483002';
+    document.body.appendChild(d);setTimeout(function(){d.remove();},2200);}
+  ['copy','cut'].forEach(function(ev){addEventListener(ev,function(e){if(campo(e.target)||campo(document.activeElement))return;var s=String(getSelection()||'');if(!s)return;e.preventDefault();avisar();},true);});
+  addEventListener('contextmenu',function(e){if(!campo(e.target))e.preventDefault();},true);
+  if(!TRABAJO)addEventListener('selectstart',function(e){if(!campo(e.target))e.preventDefault();},true);
+  addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+    if(m&&(k==='s'||k==='u')){e.preventDefault();avisar();}},true);
+  function iniciar(){
+    if(document.querySelector('.velo-mielsy'))return;
+    var vp=document.createElement('div');vp.className='velo-mielsy';vp.innerHTML='<div>🔒 Contenido protegido.<br>Haz clic aquí para seguir.</div>';
+    vp.onclick=function(){document.body.classList.remove('prot-cubierto');};document.body.appendChild(vp);
+    var cubrir=function(){document.body.classList.add('prot-cubierto');};
+    addEventListener('keyup',function(e){if(e.key==='PrintScreen'){cubrir();try{navigator.clipboard.writeText('Contenido protegido · '+NOMBRE+' · licencia personal e intransferible').catch(function(){});}catch(x){}avisar();}},true);
+    addEventListener('keydown',function(e){if(e.key==='PrintScreen'||(e.metaKey&&e.shiftKey&&['3','4','5','s'].indexOf((e.key||'').toLowerCase())>-1))cubrir();},true);
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')cubrir();});
+    if(!TRABAJO){
+      addEventListener('blur',cubrir);
+      if(matchMedia('(pointer:fine)').matches){document.documentElement.addEventListener('mouseleave',function(){document.body.classList.add('prot-fuera');});document.documentElement.addEventListener('mouseenter',function(){document.body.classList.remove('prot-fuera');});}
+    }
+  }
+  if(document.body)iniciar();else document.addEventListener('DOMContentLoaded',iniciar);
+})();
+</script>
+</body>
+</html>
