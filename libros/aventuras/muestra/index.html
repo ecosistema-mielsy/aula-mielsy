@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aventuras Científicas MIELSY</title>
+<meta name="description" content="Diez aventuras científico-fantásticas para lectores de 9 a 12 años: lectura ilustrada, juegos, pasaporte de investigador y guías para la familia y el docente. Editorial MIELSY.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=202611291257">
+</head>
+<body>
+<a class="aula-v" href="https://aula.mielsy.org/">← Aula</a>
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img src="img/logo.png" alt=""><span><b>Aventuras Científicas</b><small>Editorial MIELSY®</small></span></a>
+    <nav class="nav" id="nav" aria-label="Secciones del libro">
+      <a href="#inicio" data-v="inicio">Inicio</a>
+      <a href="#aventuras" data-v="aventuras">Aventuras</a>
+      <a href="#juegos" data-v="juegos">Juegos</a>
+      <a href="#pasaporte" data-v="pasaporte">Pasaporte</a>
+      <a href="#libreta" data-v="libreta">Mi libreta</a>
+      <a href="#familia" data-v="familia">Familia</a>
+      <a href="#docente" data-v="docente">Docente</a>
+      <a href="#aula" data-v="aula" hidden>Mi aula</a>
+    </nav>
+    <button class="icobtn" id="sonidoBtn" type="button" aria-label="Activar o silenciar efectos de sonido"></button>
+    <button class="quien" id="quienBtn" type="button" aria-label="Cambiar de investigador"><i class="av" id="quienAv"></i><span id="quienNom">Investigador</span></button>
+  </div>
+</header>
+
+<main id="app" class="protegido"></main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Editorial MIELSY® · Concepto y dirección: Dra. C. Miday Columbié Pileta · Todos los derechos reservados.</span>
+    <span>Recurso educativo y de bienestar; no sustituye la atención profesional de salud. · <a href="#familia">Zona de adultos</a> · <a href="https://mielsy.org">mielsy.org</a></span>
+  </div>
+</footer>
+
+<dialog id="dlgP"><form class="dlg" method="dialog" id="formP">
+  <h3>¿Quién investiga hoy?</h3>
+  <p class="note">Cada persona tiene su propio pasaporte, su libreta y sus juegos. Se guarda en este dispositivo.</p>
+  <div class="plist" id="plist"></div>
+  <div style="border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px">
+    <b>Agregar investigador</b>
+    <input type="text" id="pNom" maxlength="30" placeholder="Nombre o apodo" autocomplete="off">
+    <div class="roles">
+      <label><input type="radio" name="rol" value="nino" checked>Niño o niña</label>
+      <label><input type="radio" name="rol" value="familia">Familia</label>
+      <label><input type="radio" name="rol" value="docente">Docente</label>
+    </div>
+    <div class="row"><button class="btn oro" type="button" id="pAdd">Agregar y entrar</button><button class="btn ghost" value="cerrar">Cerrar</button></div>
+  </div>
+</form></dialog>
+
+<dialog id="dlgClase"><div class="dlg">
+  <h3>Unirme a mi clase</h3>
+  <p class="note">Escribe el código de 5 letras y números que te dio tu docente.</p>
+  <input type="text" id="clCod" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="Ej.: K7Q-2X" aria-label="Código de la clase" class="pin" style="letter-spacing:6px">
+  <div id="clNomWrap"><input type="text" id="clNom" maxlength="40" autocomplete="off" placeholder="Tu nombre y apellido" aria-label="Tu nombre y apellido"></div>
+  <p class="fbpin" id="clMsg" role="alert"></p>
+  <div class="row"><button class="btn oro" type="button" id="clOk">Unirme</button><button class="btn ghost" type="button" id="clNo">Cancelar</button></div>
+</div></dialog>
+
+<dialog id="dlgPin"><div class="dlg">
+  <h3 id="pinTit">PIN de adultos</h3>
+  <p class="note" id="pinTxt"></p>
+  <input type="password" id="pin1" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 números" aria-label="PIN" class="pin">
+  <div id="pin2Wrap"><input type="password" id="pin2" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Repita el PIN" aria-label="Repita el PIN" class="pin"></div>
+  <p class="fbpin" id="pinMsg" role="alert"></p>
+  <div class="row"><button class="btn oro" type="button" id="pinOk">Continuar</button><button class="btn ghost" type="button" id="pinNo">Cancelar</button><button class="btn sm ghost" type="button" id="pinOlv" style="border:0">Olvidé el PIN</button></div>
+  <div id="pinRec" class="dlg" style="padding:0" hidden></div>
+</div></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="config.js?v=202611291257"></script>
+<script src="datos.js?v=202611291257"></script>
+<script src="extras.js?v=202611291257"></script>
+<script src="app.js?v=202611291257"></script>
+</body>
+</html>
