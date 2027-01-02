@@ -213,6 +213,18 @@ window.AULA_MIELSY = {
       sinVenta: true, notaVenta: 'Gratis y completo. Cada aventura termina con un certificado para el niño o la niña.',
       espacio: 'infantil', tipo: 'libro'
     }
+    ,{
+      id: 'ipp',
+      titulo: 'Investigar y Publicar con Propósito',
+      etiqueta: 'Diplomado · 60 horas · 2 cursos · 3 certificados verificables',
+      descripcion: '¿Tienes una idea de investigación, pero se te escapa el tiempo, se te queda la hoja en blanco o no sabes a qué revista enviarla? En este diplomado recorres todo el camino, de la primera chispa al artículo publicado, en dos cursos unidos como dos orillas por un puente. En el curso Investigar con propósito aprendes a sostener la investigación: tu porqué, metas SMART, hábitos, creatividad, el bloqueo del escritor, la motivación, tu red y la inteligencia artificial usada con criterio. En el curso Publicar con propósito conviertes tu trabajo en un artículo publicable: estructura, redacción clara, ética, envío y revisión por pares, elección de revista, acceso abierto, visibilidad, métricas y las normas de 2026 sobre IA. Más de 50 juegos y talleres que no se repiten, tu avance guardado en tu cuenta y 3 certificados verificables: uno por cada curso y el del diplomado. Gratis: el módulo 1. Diplomado completo: US$39.',
+      isbn: '',
+      portada: 'libros/ipp/portada-ipp.webp',
+      muestra: 'libros/ipp/#modulo-1',
+      lector: 'libros/ipp/',
+      producto: 'IPP', palabra: 'ipp',
+      espacio: 'investigacion', tipo: 'diplomado'
+    }
     /* MODELO para un libro nuevo: copie desde la coma, quite estas dos líneas de comentario y complete los datos.
     ,{
       id: 'aventuras',
